@@ -1,0 +1,160 @@
+"""Tests for extraction chunking/merging, pipeline orchestration, and POST /extract."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Sequence, Type
+
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.extract import extract_documents
+from app.kb import SchemaKB
+from app.llm import LLMClient, PromptPart
+from app.main import app
+from app.models import (
+    DocumentGroup,
+    ExtractionResponse,
+    LLMCell,
+    LLMExtraction,
+    LLMField,
+    LLMLineItem,
+    PageData,
+    PageMode,
+)
+
+
+def test_chunking_merges_headers_by_confidence_and_concatenates_lines(tmp_path: Path) -> None:
+    """Multi-page chunking keeps highest-confidence headers, merges collisions, and concats rows."""
+
+    class TwoChunkStubClient(LLMClient):
+        def __init__(self) -> None:
+            super().__init__("stub", "stub-1", cache_enabled=False)
+            self.calls = 0
+
+        def _call_uncached(self, system: str, parts: Sequence[PromptPart], response_model: Type[Any]) -> Any:
+            self.calls += 1
+            if self.calls == 1:
+                return LLMExtraction(
+                    fields=[
+                        LLMField(name="invoice_number", value="INV-100", page=1, evidence="Inv No: INV-100", confidence=0.95),
+                        LLMField(name="total_amount", value=None, page=None, evidence=None, confidence=0.0),
+                    ],
+                    discovered_fields=[
+                        LLMField(name="salesperson", value="Alice", page=1, evidence="Salesperson: Alice", confidence=0.90),
+                    ],
+                    line_items=[
+                        LLMLineItem(
+                            page=1,
+                            evidence="Widget A 2 100.00 200.00",
+                            confidence=0.92,
+                            cells=[LLMCell(name="description", value="Widget A"), LLMCell(name="amount", value="200.00")],
+                        )
+                    ],
+                )
+            return LLMExtraction(
+                fields=[
+                    LLMField(name="invoice_number", value="INV-100-LOW", page=2, evidence="INV-100-LOW", confidence=0.40),
+                    LLMField(name="total_amount", value="500.00", page=2, evidence="Total Amount: 500.00", confidence=0.93),
+                ],
+                discovered_fields=[
+                    # Collides with canonical header field currency -> should merge into schema field
+                    LLMField(name="currency", value="USD", page=2, evidence="Currency: USD", confidence=0.88),
+                ],
+                line_items=[
+                    LLMLineItem(
+                        page=2,
+                        evidence="Widget B 3 100.00 300.00",
+                        confidence=0.91,
+                        cells=[LLMCell(name="description", value="Widget B"), LLMCell(name="amount", value="300.00")],
+                    )
+                ],
+            )
+
+    cfg = Settings(max_pages_per_llm_call=1, conf_ok=0.80)
+    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    group = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.93,
+        pages=[
+            PageData(page_no=1, mode=PageMode.text, text="Inv No: INV-100 Salesperson: Alice"),
+            PageData(page_no=2, mode=PageMode.text, text="Currency: USD Total Amount: 500.00"),
+        ],
+    )
+    stub = TwoChunkStubClient()
+    artifacts = extract_documents([group], kb=kb, llm_client=stub, settings=cfg, debug=True)
+
+    assert stub.calls == 2
+    doc = artifacts.documents[0]
+    assert doc.fields["invoice_number"].value == "INV-100"
+    assert doc.fields["total_amount"].value == "500.00"
+    assert doc.fields["total_amount"].page == 2
+    assert doc.fields["currency"].value == "USD"
+    assert "currency" not in doc.discovered_fields
+    assert doc.discovered_fields["salesperson"].value == "Alice"
+    assert [li.row for li in doc.line_items] == [1, 2]
+    assert [li.cells["description"] for li in doc.line_items] == ["Widget A", "Widget B"]
+    assert len(artifacts.prompts_debug) == 2
+
+
+def test_unknown_document_group_skips_extraction(tmp_path: Path) -> None:
+    """Unknown document groups return empty fields and needs_review=True."""
+    cfg = Settings(mock_llm=True)
+    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    stub = LLMClient  # not called
+    _ = stub
+    from app.llm import MockClient
+
+    group = DocumentGroup(
+        doc_index=0,
+        doc_type="unknown",
+        type_confidence=0.20,
+        pages=[PageData(page_no=1, mode=PageMode.text, text="random gibberish")],
+    )
+    artifacts = extract_documents([group], kb=kb, llm_client=MockClient(settings=cfg), settings=cfg)
+    doc = artifacts.documents[0]
+    assert doc.document_type == "unknown"
+    assert doc.needs_review is True
+    assert doc.fields == {}
+    assert any("unknown" in w.lower() for w in doc.warnings)
+
+
+def test_post_extract_endpoint_offline_and_errors(monkeypatch: Any) -> None:
+    """POST /extract works offline with MOCK_LLM=true and returns 400 with request_id on bad file."""
+    monkeypatch.setenv("MOCK_LLM", "true")
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    try:
+        with TestClient(app) as client:
+            sample_bytes = Path("eval/dataset/pdfs/inv_clean_01.pdf").read_bytes()
+            resp = client.post(
+                "/extract?debug=true",
+                files={"file": ("inv_clean_01.pdf", sample_bytes, "application/pdf")},
+            )
+            assert resp.status_code == 200
+            body = resp.json()
+            parsed = ExtractionResponse.model_validate(body)
+            assert parsed.filename == "inv_clean_01.pdf"
+            assert parsed.num_pages == 1
+            assert parsed.request_id
+            assert len(parsed.documents) == 1
+            doc = parsed.documents[0]
+            assert doc.document_type == "invoice"
+            assert "invoice_number" in doc.fields
+            assert doc.fields["invoice_number"].value is not None
+            assert doc.fields["invoice_number"].page == 1
+            assert parsed.debug is not None
+            assert 0 in parsed.debug.retrieved_fields
+            assert len(parsed.debug.prompts) >= 1
+
+            bad_resp = client.post(
+                "/extract",
+                files={"file": ("bad.txt", b"hello not a pdf", "text/plain")},
+            )
+            assert bad_resp.status_code == 400
+            bad_json = bad_resp.json()
+            assert "request_id" in bad_json and bad_json["request_id"]
+    finally:
+        get_settings.cache_clear()

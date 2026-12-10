@@ -26,6 +26,10 @@ from app.config import Settings, get_settings
 from app.models import (
     ClassificationLabel,
     ClassificationResult,
+    LLMCell,
+    LLMExtraction,
+    LLMField,
+    LLMLineItem,
     PageClassification,
 )
 from app.utils import sha256_bytes
@@ -354,6 +358,151 @@ class MockClient(LLMClient):
 
         return ClassificationResult(pages=page_results)
 
+    def _extract_from_text(self, full_text: str) -> LLMExtraction:
+        """Generic offline extractor matching prompt field synonyms against page lines."""
+        field_def_re = re.compile(
+            r"^- (\w+) \[(header|line_item)\] \|.*?\| synonyms: ([^|]+) \|",
+            re.MULTILINE,
+        )
+        header_defs: List[tuple[str, List[str]]] = []
+        line_cols: List[str] = []
+        for m in field_def_re.finditer(full_text):
+            fname, section, syns_str = m.group(1), m.group(2), m.group(3)
+            syns = [s.strip() for s in syns_str.split(",") if s.strip()]
+            if section == "header":
+                header_defs.append((fname, syns))
+            else:
+                line_cols.append(fname)
+
+        doc_match = re.search(r"<document>(.*?)</document>", full_text, re.DOTALL)
+        doc_body = doc_match.group(1) if doc_match else full_text
+        matches = list(_PAGE_SPLIT_RE.finditer(doc_body))
+
+        pages_lines: List[tuple[int, List[str]]] = []
+        for idx, match in enumerate(matches):
+            pno = int(match.group(1))
+            start = match.end()
+            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(doc_body)
+            lines = [ln.strip() for ln in doc_body[start:end].splitlines() if ln.strip()]
+            pages_lines.append((pno, lines))
+
+        extracted_fields: List[LLMField] = []
+        matched_line_keys: set[tuple[int, int]] = set()
+        all_syn_lower: set[str] = set()
+
+        for fname, syns in header_defs:
+            for s in syns:
+                all_syn_lower.add(s.lower().rstrip(":# "))
+            found: Optional[LLMField] = None
+            for syn in syns:
+                clean_syn = syn.rstrip(":")
+                same_line_pat = re.compile(rf"(?i)\b{re.escape(clean_syn)}\s*[:#]?\s+(.+)$")
+                exact_lbl_pat = re.compile(rf"(?i)^{re.escape(clean_syn)}\s*[:#]?\s*$")
+                for pno, lines in pages_lines:
+                    for li, ln in enumerate(lines):
+                        hit = same_line_pat.search(ln)
+                        if hit and hit.group(1).strip():
+                            val = hit.group(1).strip()
+                            found = LLMField(
+                                name=fname,
+                                value=val,
+                                page=pno,
+                                evidence=ln[:120],
+                                confidence=0.88,
+                            )
+                            matched_line_keys.add((pno, li))
+                            break
+                        if exact_lbl_pat.match(ln) and li + 1 < len(lines):
+                            nxt = lines[li + 1]
+                            if nxt and not nxt.endswith(":"):
+                                found = LLMField(
+                                    name=fname,
+                                    value=nxt,
+                                    page=pno,
+                                    evidence=f"{ln} {nxt}"[:120],
+                                    confidence=0.86,
+                                )
+                                matched_line_keys.add((pno, li))
+                                matched_line_keys.add((pno, li + 1))
+                                break
+                    if found is not None:
+                        break
+                if found is not None:
+                    break
+            extracted_fields.append(
+                found
+                if found is not None
+                else LLMField(name=fname, value=None, page=None, evidence=None, confidence=0.0)
+            )
+
+        # Generic key:value discovery for lines not matched by schema synonyms
+        discovered: List[LLMField] = []
+        seen_disc: set[str] = {fname for fname, _ in header_defs}
+        kv_re = re.compile(r"^([A-Za-z][A-Za-z0-9 /\-]{2,28}):\s+(.+)$")
+        lbl_only_re = re.compile(r"^([A-Za-z][A-Za-z0-9 /\-]{2,28}):\s*$")
+        for pno, lines in pages_lines:
+            for li, ln in enumerate(lines):
+                if (pno, li) in matched_line_keys:
+                    continue
+                m = kv_re.match(ln)
+                if m:
+                    raw_k, raw_v = m.group(1).strip(), m.group(2).strip()
+                    ev = ln[:120]
+                else:
+                    lm = lbl_only_re.match(ln)
+                    if lm and li + 1 < len(lines) and (pno, li + 1) not in matched_line_keys:
+                        nxt = lines[li + 1]
+                        if not nxt.endswith(":"):
+                            raw_k, raw_v = lm.group(1).strip(), nxt
+                            ev = f"{ln} {nxt}"[:120]
+                        else:
+                            continue
+                    else:
+                        continue
+                if raw_k.lower().rstrip(":# ") in all_syn_lower:
+                    continue
+                snake = re.sub(r"[^a-z0-9]+", "_", raw_k.lower()).strip("_")
+                if not snake or snake in seen_disc:
+                    continue
+                seen_disc.add(snake)
+                discovered.append(
+                    LLMField(
+                        name=snake,
+                        value=raw_v,
+                        page=pno,
+                        evidence=ev,
+                        confidence=0.82,
+                    )
+                )
+
+        # Generic minimal line-item plumbing (first few numeric-ending lines if line_cols exist)
+        line_items: List[LLMLineItem] = []
+        if line_cols:
+            row_re = re.compile(r"^(.+?)\s+(\d+(?:\.\d+)?)\s+[A-Z]{2,5}\s+.*?(\d[\d,]*\.\d{2})$")
+            for pno, lines in pages_lines:
+                for ln in lines:
+                    rm = row_re.match(ln)
+                    if rm and ":" not in ln[:20]:
+                        cells = [
+                            LLMCell(name="description", value=rm.group(1).strip()),
+                            LLMCell(name="quantity", value=rm.group(2).strip()),
+                            LLMCell(name="amount", value=rm.group(3).strip()),
+                        ]
+                        line_items.append(
+                            LLMLineItem(
+                                page=pno,
+                                evidence=ln[:120],
+                                cells=cells,
+                                confidence=0.84,
+                            )
+                        )
+
+        return LLMExtraction(
+            fields=extracted_fields,
+            discovered_fields=discovered,
+            line_items=line_items,
+        )
+
     def _call_uncached(
         self,
         system: str,
@@ -364,6 +513,8 @@ class MockClient(LLMClient):
         joined_text = "\n".join(p for p in parts if isinstance(p, str))
         if response_model is ClassificationResult:
             return self._classify_pages_from_text(joined_text)  # type: ignore[return-value]
+        if response_model is LLMExtraction:
+            return self._extract_from_text(joined_text)  # type: ignore[return-value]
         raise NotImplementedError(
             f"MockClient does not yet implement {response_model.__name__}."
         )

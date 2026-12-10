@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
@@ -156,3 +156,145 @@ class DocumentGroup(BaseModel):
     type_confidence: float
     pages: List[PageData]
     votes: List[PageClassificationVotes] = Field(default_factory=list)
+
+
+class LLMField(BaseModel):
+    """List-based field output returned by the extraction LLM."""
+
+    name: str
+    value: Optional[str] = None
+    page: Optional[int] = None
+    evidence: Optional[str] = None
+    confidence: float = 0.0
+
+
+class LLMCell(BaseModel):
+    """Single table cell returned inside LLMLineItem."""
+
+    name: str
+    value: Optional[str] = None
+
+
+class LLMLineItem(BaseModel):
+    """Single extracted table row returned by the extraction LLM."""
+
+    page: Optional[int] = None
+    evidence: Optional[str] = None
+    cells: List[LLMCell] = Field(default_factory=list)
+    confidence: float = 0.0
+
+
+class LLMExtraction(BaseModel):
+    """Structured extraction output returned by the LLM for one document chunk."""
+
+    fields: List[LLMField] = Field(default_factory=list)
+    discovered_fields: List[LLMField] = Field(default_factory=list)
+    line_items: List[LLMLineItem] = Field(default_factory=list)
+
+
+class FieldStatus(str, Enum):
+    """Confidence and validation status for an extracted field."""
+
+    ok = "ok"
+    low_confidence = "low_confidence"
+    missing = "missing"
+    rejected_ungrounded = "rejected_ungrounded"
+
+
+class ExtractedField(BaseModel):
+    """Final per-field JSON structure exposed in ExtractionResponse."""
+
+    value: Optional[str] = None
+    normalized_value: Optional[str] = None
+    confidence: float = 0.0
+    status: FieldStatus = FieldStatus.missing
+    page: Optional[int] = None
+    evidence: Optional[str] = None
+    bbox: Optional[List[float]] = None
+    source: str = "schema"
+    checks: Dict[str, Any] = Field(default_factory=dict)
+
+
+class ExtractedLineItem(BaseModel):
+    """Final per-row line item exposed in ExtractionResponse."""
+
+    row: int
+    page: Optional[int] = None
+    confidence: float = 0.0
+    evidence: Optional[str] = None
+    cells: Dict[str, Optional[str]] = Field(default_factory=dict)
+
+
+class RejectedField(BaseModel):
+    """Record of an ungrounded LLM value rejected by guardrails."""
+
+    name: str
+    raw_llm_value: Optional[str] = None
+    reason: str
+
+
+class ValidationCheck(BaseModel):
+    """Result of one cross-field or arithmetic validation check."""
+
+    name: str
+    passed: Optional[bool] = None
+    detail: str = ""
+
+
+class ValidationResult(BaseModel):
+    """Container for document-level validation checks."""
+
+    checks: List[ValidationCheck] = Field(default_factory=list)
+
+
+class DocumentExtraction(BaseModel):
+    """Extracted fields, discovered fields, line items, and review flags for one document."""
+
+    document_index: int
+    document_type: str
+    type_confidence: float
+    pages: List[int]
+    needs_review: bool = False
+    fields: Dict[str, ExtractedField] = Field(default_factory=dict)
+    discovered_fields: Dict[str, ExtractedField] = Field(default_factory=dict)
+    line_items: List[ExtractedLineItem] = Field(default_factory=list)
+    missing_required_fields: List[str] = Field(default_factory=list)
+    low_confidence_fields: List[str] = Field(default_factory=list)
+    rejected_fields: List[RejectedField] = Field(default_factory=list)
+    validation: ValidationResult = Field(default_factory=ValidationResult)
+    warnings: List[str] = Field(default_factory=list)
+
+
+class PageSummary(BaseModel):
+    """Per-page metadata summary returned at the top level of ExtractionResponse."""
+
+    page: int
+    mode: str
+    rotation_applied: int = 0
+    deskew_angle: float = 0.0
+    border_cropped: bool = False
+    document_index: Optional[int] = None
+
+
+class DebugInfo(BaseModel):
+    """Optional diagnostics returned only when debug=true."""
+
+    retrieved_fields: Dict[int, List[str]] = Field(default_factory=dict)
+    prompts: List[Dict[str, Any]] = Field(default_factory=list)
+    raw_llm_outputs: List[Dict[str, Any]] = Field(default_factory=list)
+    classification_votes: List[PageClassificationVotes] = Field(default_factory=list)
+    debug_images: List[str] = Field(default_factory=list)
+
+
+class ExtractionResponse(BaseModel):
+    """Top-level response payload returned by POST /extract."""
+
+    request_id: str
+    filename: str
+    num_pages: int
+    processing_ms: int
+    timings_ms: Dict[str, int] = Field(default_factory=dict)
+    pages: List[PageSummary] = Field(default_factory=list)
+    documents: List[DocumentExtraction] = Field(default_factory=list)
+    warnings: List[str] = Field(default_factory=list)
+    debug: Optional[DebugInfo] = None

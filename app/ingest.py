@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import List, Optional
+import time
+from typing import Dict, List, Optional
 
 import cv2
 import numpy as np
@@ -103,6 +104,7 @@ def ingest_pdf(
     debug: bool = False,
     use_vision_for_text_pages: Optional[bool] = None,
     request_id: Optional[str] = None,
+    timings_out: Optional[Dict[str, int]] = None,
 ) -> List[PageData]:
     """Validate PDF bytes and triage each page into text mode or preprocessed image mode."""
     cfg = settings or get_settings()
@@ -148,6 +150,7 @@ def ingest_pdf(
         )
 
         pages: List[PageData] = []
+        preprocess_ms = 0
         for idx, page in enumerate(doc):
             page_no = idx + 1
             raw_text = page.get_text("text") or ""
@@ -175,8 +178,10 @@ def ingest_pdf(
                     )
                 )
             else:
+                t_prep = time.perf_counter()
                 bgr = _render_page_bgr(page, dpi=cfg.render_dpi)
                 prep = preprocess_page(bgr, page_no=page_no, debug_dir=debug_dir)
+                preprocess_ms += int(round((time.perf_counter() - t_prep) * 1000))
                 pages.append(
                     PageData(
                         page_no=page_no,
@@ -190,6 +195,8 @@ def ingest_pdf(
                     )
                 )
 
+        if timings_out is not None:
+            timings_out["preprocess"] = preprocess_ms
         return pages
     finally:
         doc.close()

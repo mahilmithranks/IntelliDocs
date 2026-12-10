@@ -1,15 +1,20 @@
-"""FastAPI application entrypoint, health, and schema KB endpoints."""
+"""FastAPI application entrypoint, schema KB routes, and POST /extract endpoint."""
 
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from typing import Any, AsyncIterator, Dict, List
+from typing import Any, AsyncIterator, Dict, List, Optional
+import uuid
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.responses import JSONResponse
 
 from app.config import get_settings, setup_logging
+from app.ingest import IngestError
 from app.kb import get_kb
-from app.models import DocumentSchema, SchemaSummary
+from app.llm import LLMResponseError, RateLimitQuotaError
+from app.models import DocumentSchema, ExtractionResponse, SchemaSummary
+from app.pipeline import run_pipeline
 
 settings = get_settings()
 logger = setup_logging(settings.log_level)
@@ -71,3 +76,48 @@ def reindex_kb() -> Dict[str, Any]:
     """Rebuild ChromaDB collections idempotently from schemas/*.json."""
     counts = get_kb().reindex()
     return {"status": "reindexed", **counts}
+
+
+@app.post("/extract", response_model=ExtractionResponse)
+def extract_pdf(
+    file: UploadFile = File(...),
+    debug: bool = Query(False, description="Include prompts, retrieved fields, and raw LLM outputs."),
+    use_vision_for_text_pages: Optional[bool] = Query(
+        None, description="Optional override to also pass rendered page images on digital pages."
+    ),
+) -> Any:
+    """Accept a multi-page PDF upload and return structured extracted JSON with citations."""
+    request_id = uuid.uuid4().hex[:12]
+    try:
+        pdf_bytes = file.file.read()
+        return run_pipeline(
+            pdf_bytes=pdf_bytes,
+            filename=file.filename or "upload.pdf",
+            debug=debug,
+            use_vision_for_text_pages=use_vision_for_text_pages,
+            request_id=request_id,
+        )
+    except IngestError as exc:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"request_id": request_id, "detail": exc.detail},
+        )
+    except RateLimitQuotaError as exc:
+        return JSONResponse(
+            status_code=429,
+            content={
+                "request_id": request_id,
+                "detail": f"{exc} Please retry after a brief pause.",
+            },
+        )
+    except LLMResponseError as exc:
+        return JSONResponse(
+            status_code=502,
+            content={"request_id": request_id, "detail": str(exc)},
+        )
+    except Exception:
+        logger.exception("request_id=%s unhandled error during /extract", request_id)
+        return JSONResponse(
+            status_code=500,
+            content={"request_id": request_id, "detail": "Internal extraction error."},
+        )
