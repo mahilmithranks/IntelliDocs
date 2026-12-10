@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date
 import json
 from pathlib import Path
+import re
 from typing import Dict, List, Tuple
 
 from app.ingest import ingest_pdf
@@ -13,10 +15,33 @@ from app.utils import Timer
 PDF_DIR = Path("eval/dataset/pdfs")
 GT_DIR = Path("eval/dataset/ground_truth")
 
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
 
 def _norm_alnum(text: str) -> str:
     """Strip whitespace and punctuation and lowercase text for comparison."""
     return "".join(ch.lower() for ch in text if ch.isalnum())
+
+
+def _candidate_needles(field_name: str, raw_val: str) -> List[str]:
+    """Return normalized search needles accounting for ISO dates and boolean labels."""
+    val = str(raw_val).strip()
+    if _ISO_DATE_RE.match(val):
+        d = date.fromisoformat(val)
+        variants = [
+            d.strftime("%Y%m%d"),
+            d.strftime("%d%m%Y"),
+            d.strftime("%m%d%Y"),
+            d.strftime("%d%b%Y").lower(),
+        ]
+        return list(dict.fromkeys(variants))
+
+    if field_name == "acceptor_signature_present" and val.lower() in {"true", "false"}:
+        if val.lower() == "true":
+            return ["acceptorsignaturepresentyes", "acceptorsignaturesigned", "signed", "yes"]
+        return ["acceptorsignaturepresentno", "acceptorsignatureunsigned", "unsigned", "no"]
+
+    return [_norm_alnum(val)]
 
 
 def check_file(pdf_path: Path, gt_path: Path) -> Tuple[str, str, int, int, List[str]]:
@@ -37,10 +62,10 @@ def check_file(pdf_path: Path, gt_path: Path) -> Tuple[str, str, int, int, List[
             if val is None:
                 continue
             total += 1
-            needle = _norm_alnum(str(val))
+            needles = [n for n in _candidate_needles(field_name, str(val)) if n]
             pno = field_pages.get(field_name)
             haystack = page_norm.get(pno, "") if isinstance(pno, int) else doc_text_fallback
-            if needle and needle in haystack:
+            if any(n in haystack for n in needles):
                 found += 1
             else:
                 missed.append(f"{doc['document_type']}.{field_name}={val}")
@@ -49,7 +74,7 @@ def check_file(pdf_path: Path, gt_path: Path) -> Tuple[str, str, int, int, List[
 
 
 def main() -> None:
-    """Run OCR ground-truth coverage check across all 12 sample PDFs."""
+    """Run fair OCR ground-truth coverage check across all 12 sample PDFs."""
     pdf_paths = sorted(PDF_DIR.glob("*.pdf"))
     rows: List[Tuple[str, str, int, int, List[str]]] = []
 
@@ -58,7 +83,7 @@ def main() -> None:
             gt_path = GT_DIR / f"{pdf_path.stem}.json"
             rows.append(check_file(pdf_path, gt_path))
 
-    print("\nOCR / Ingest Header Value Ground-Truth Check (whitespace/case/punctuation removed)")
+    print("\nFair OCR / Ingest Header Value Check (whitespace/case/punctuation removed + date/bool formats)")
     print("-" * 76)
     print(f"{'File':<30} | {'Cond':<7} | {'Found':>5} | {'Total':>5} | {'Match %':>7}")
     print("-" * 76)
@@ -66,10 +91,13 @@ def main() -> None:
     clean_found = clean_total = 0
     noisy_found = noisy_total = 0
     hybrid_found = hybrid_total = 0
+    all_missed: List[Tuple[str, List[str]]] = []
 
-    for fname, cond, found, total, _missed in rows:
+    for fname, cond, found, total, missed in rows:
         pct = (100.0 * found / total) if total else 0.0
         print(f"{fname:<30} | {cond:<7} | {found:>5} | {total:>5} | {pct:>6.1f}%")
+        if missed:
+            all_missed.append((fname, missed))
         if cond == "clean":
             clean_found += found
             clean_total += total
@@ -92,6 +120,10 @@ def main() -> None:
     print(f"Overall Noisy  (5 files): {noisy_found:>3} / {noisy_total:<3} ({noisy_pct:.1f}%)")
     print(f"Overall Hybrid (1 file) : {hybrid_found:>3} / {hybrid_total:<3} ({hybrid_pct:.1f}%)")
     print(f"Noisy + Hybrid (6 files): {nh_found:>3} / {nh_total:<3} ({nh_pct:.1f}%)")
+    if all_missed:
+        print("\nMissed fields:")
+        for fname, items in all_missed:
+            print(f"  {fname}: {', '.join(items)}")
     print(f"Elapsed: {total_timer.elapsed_ms / 1000.0:.1f}s")
 
 

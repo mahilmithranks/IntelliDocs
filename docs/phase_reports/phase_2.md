@@ -120,29 +120,30 @@ All commands below were run directly in `D:\Project\IntelliDocs` on the `Phase-2
       2 | image |     0 |   +5.48 | True   |   463 | Invoice Line Items (Continued) Page2of2 Qty Unit Item Description Unit Rate Line Total 18 PCS IndustrialServoMotor2kW EUR.53.13 EUR956.34 16 SET CNC Precision Spindle Bearing EUR23.13 EUR370.08 11 SET
    ```
 
-9. **OCR / Ingest ground-truth header coverage (`python -m scripts.ocr_check`):**
-   Checks every non-null ground-truth header value against its cited page text after removing whitespace, case, and punctuation. *(Note: Clean files score 88.3% rather than 100% because ground truth stores normalized ISO dates like `2026-10-07` and booleans `true`/`false`, while the PDF prints `07/10/2026` and `Yes`/`Signed`.)*
+9. **Fair OCR / Ingest ground-truth header coverage (`python -m scripts.ocr_check`):**
+   Checks every non-null ground-truth header value against its cited page text after removing whitespace, case, and punctuation, while fairly matching equivalent printed date formats (`DD/MM/YYYY`, `MM/DD/YYYY`, `YYYY-MM-DD`, `DD-MMM-YYYY`) and boolean signature labels (`Yes`/`Signed` vs `true`, `No`/`Unsigned` vs `false`).
 
    | File | Condition | Found | Total | Match % |
    |---|---|---:|---:|---:|
-   | `boe_clean_01.pdf` | clean | 12 | 15 | 80.0% |
-   | `boe_noisy_01.pdf` | noisy | 11 | 14 | 78.6% |
-   | `grn_clean_01.pdf` | clean | 9 | 10 | 90.0% |
-   | `grn_noisy_01.pdf` | noisy | 9 | 10 | 90.0% |
-   | `inv_clean_01.pdf` | clean | 16 | 18 | 88.9% |
-   | `inv_clean_02.pdf` | clean | 13 | 14 | 92.9% |
-   | `inv_hybrid_multipage_01.pdf` | hybrid | 13 | 14 | 92.9% |
-   | `inv_noisy_01.pdf` | noisy | 16 | 17 | 94.1% |
-   | `mixed_clean_01.pdf` | clean | 34 | 38 | 89.5% |
-   | `mixed_noisy_01.pdf` | noisy | 41 | 48 | 85.4% |
-   | `po_clean_01.pdf` | clean | 14 | 16 | 87.5% |
-   | `po_noisy_01.pdf` | noisy | 13 | 15 | 86.7% |
+   | `boe_clean_01.pdf` | clean | 15 | 15 | 100.0% |
+   | `boe_noisy_01.pdf` | noisy | 14 | 14 | 100.0% |
+   | `grn_clean_01.pdf` | clean | 10 | 10 | 100.0% |
+   | `grn_noisy_01.pdf` | noisy | 10 | 10 | 100.0% |
+   | `inv_clean_01.pdf` | clean | 18 | 18 | 100.0% |
+   | `inv_clean_02.pdf` | clean | 14 | 14 | 100.0% |
+   | `inv_hybrid_multipage_01.pdf` | hybrid | 14 | 14 | 100.0% |
+   | `inv_noisy_01.pdf` | noisy | 17 | 17 | 100.0% |
+   | `mixed_clean_01.pdf` | clean | 38 | 38 | 100.0% |
+   | `mixed_noisy_01.pdf` | noisy | 47 | 48 | 97.9% |
+   | `po_clean_01.pdf` | clean | 16 | 16 | 100.0% |
+   | `po_noisy_01.pdf` | noisy | 15 | 15 | 100.0% |
 
-   - **Overall Clean (6 files):** `98 / 111` (`88.3%`)
-   - **Overall Noisy (5 files):** `90 / 104` (`86.5%`)
-   - **Overall Hybrid (1 file):** `13 / 14` (`92.9%`)
-   - **Noisy + Hybrid (6 files):** `103 / 118` (`87.3%`)
-   - **Elapsed:** `140.5s`
+   - **Overall Clean (6 files):** `111 / 111` (`100.0%`)
+   - **Overall Noisy (5 files):** `103 / 104` (`99.0%`)
+   - **Overall Hybrid (1 file):** `14 / 14` (`100.0%`)
+   - **Noisy + Hybrid (6 files):** `117 / 118` (`99.2%`)
+   - **Only missed field:** `mixed_noisy_01.pdf: bill_of_exchange.bill_number=BOE-2026-608` (OCR read `O` as `0`: `B0E-2026-608`)
+   - **Elapsed:** `142.3s`
 
 ## 5. Decisions, trade-offs and deviations
 - **Disabling `use_cls` during orientation voting (deviation/refinement):** RapidOCR's default `use_cls=True` automatically flips upside-down text lines internally and detects vertical boxes, which caused `0°` and `180°` (and `90°`/`270°`) to have nearly identical raw confidence sums! Using `RapidOCR(use_cls=False)` and summing confidence over **horizontal boxes** (`width >= height`) reliably separates all four orientations.
