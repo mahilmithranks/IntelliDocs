@@ -259,19 +259,23 @@ _PAGE_SPLIT_RE = re.compile(r"===\s*PAGE\s+(\d+)\s*===.*?\n", re.IGNORECASE)
 
 
 class MockClient(LLMClient):
-    """Deterministic offline LLM client for tests and MOCK_LLM=true mode."""
+    """Deterministic offline LLM client for tests and MOCK_LLM=true mode.
+
+    Note: MockClient only exists for offline plumbing tests; keep it generic and
+    never tune it to sample files.
+    """
 
     def __init__(
         self,
         settings: Optional[Settings] = None,
         schemas_dir: Optional[Path] = None,
     ) -> None:
-        cfg = settings or get_settings()
+        # Bypass the disk cache so MockClient never shares cache entries with GeminiClient.
         super().__init__(
             provider_name="mock",
             model_name="mock-deterministic-v1",
-            cache_enabled=cfg.cache_enabled,
-            cache_dir=cfg.cache_dir,
+            cache_enabled=False,
+            cache_dir=None,
         )
         self.schemas_dir = schemas_dir or Path("schemas")
         self._keywords_cache: Optional[Dict[str, List[tuple[str, float]]]] = None
@@ -317,33 +321,15 @@ class MockClient(LLMClient):
                         total_w += weight
                 scores[dt] = total_w
 
-            is_continuation = any(
-                marker in body_clean or marker.replace(" ", "") in body_compact
-                for marker in ("continued", "page 2 of", "page2of", "line items (continued)")
-            )
-            has_primary_header = any(
-                hdr in body_clean or hdr.replace(" ", "") in body_compact
-                for hdr in (
-                    "tax invoice #",
-                    "inv no",
-                    "invoice no",
-                    "po number",
-                    "p.o. #",
-                    "grn no",
-                    "grn ref",
-                    "bill of exchange",
-                    "commercial draft",
-                )
-            )
-
+            is_continuation = "continued" in body_clean
             best_dt = max(scores, key=lambda k: scores[k]) if scores else "other"
             best_score = scores.get(best_dt, 0.0)
 
-            if is_continuation and not has_primary_header and prev_type is not None:
+            if is_continuation and prev_type is not None and best_score < 5.0:
                 chosen_type = prev_type
                 starts_new = False
-                conf = 0.86
-                reason = f"Mock continuation page inheriting {chosen_type.value}."
+                conf = 0.85
+                reason = f"Generic offline continuation inheriting {chosen_type.value}."
             elif best_score >= 2.0:
                 chosen_type = ClassificationLabel(best_dt)
                 starts_new = True

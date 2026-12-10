@@ -181,3 +181,71 @@ def test_gemini_client_repair_and_retry_logic(tmp_path: Path, monkeypatch: objec
     res = client.generate_structured("sys", ["=== PAGE 1 ===\nGRN"], ClassificationResult)
     assert attempts["count"] == 3
     assert res.pages[0].doc_type == ClassificationLabel.grn
+
+
+def test_mock_never_shares_cache_with_gemini(tmp_path: Path, monkeypatch: object) -> None:
+    """MockClient answer must never be returned to GeminiClient sharing the same cache_dir."""
+    shared_cache_dir = tmp_path / "shared_cache"
+    parts: List[PromptPart] = ["=== PAGE 1 ===\nTAX INVOICE Invoice No: INV-101"]
+
+    mock_cfg = Settings(mock_llm=True, cache_enabled=True, cache_dir=shared_cache_dir)
+    mock_client = MockClient(settings=mock_cfg)
+    mock_res = mock_client.generate_structured("sys", parts, ClassificationResult)
+    assert mock_client.cache_enabled is False
+    assert mock_res.pages[0].doc_type == ClassificationLabel.invoice
+
+    gemini_cfg = Settings(
+        gemini_api_key="dummy-test-key-not-real",
+        gemini_model="gemini-2.5-flash",
+        cache_enabled=True,
+        cache_dir=shared_cache_dir,
+    )
+    gemini_client = GeminiClient(settings=gemini_cfg)
+
+    # Cache keys differ by provider/model/schema even for identical inputs
+    assert mock_client._build_cache_key("sys", parts, ClassificationResult) != (
+        gemini_client._build_cache_key("sys", parts, ClassificationResult)
+    )
+    other_model_cfg = Settings(
+        gemini_api_key="dummy-test-key-not-real",
+        gemini_model="gemini-3.5-flash",
+        cache_enabled=True,
+        cache_dir=shared_cache_dir,
+    )
+    other_gemini = GeminiClient(settings=other_model_cfg)
+    assert gemini_client._build_cache_key("sys", parts, ClassificationResult) != (
+        other_gemini._build_cache_key("sys", parts, ClassificationResult)
+    )
+    assert gemini_client._build_cache_key("sys", parts, ClassificationResult) != (
+        gemini_client._build_cache_key("sys", parts, PageClassification)
+    )
+
+    # GeminiClient must actually invoke its own API call (not hit any mock cache entry)
+    gemini_calls = {"count": 0}
+    gemini_json = ClassificationResult(
+        pages=[
+            PageClassification(
+                page=1,
+                doc_type=ClassificationLabel.purchase_order,
+                confidence=0.99,
+                starts_new_document=True,
+                reason="real gemini call",
+            )
+        ]
+    ).model_dump_json()
+
+    def _fake_gemini(model: str, contents: Any, config: Any) -> Any:
+        gemini_calls["count"] += 1
+        return type("Resp", (), {"text": gemini_json})()
+
+    monkeypatch.setattr(gemini_client._client.models, "generate_content", _fake_gemini)  # type: ignore[attr-defined]
+    res1 = gemini_client.generate_structured("sys", parts, ClassificationResult)
+    assert gemini_calls["count"] == 1
+    assert gemini_client.last_cache_hit is False
+    assert res1.pages[0].doc_type == ClassificationLabel.purchase_order
+
+    # Second GeminiClient call hits Gemini's own cache entry
+    res2 = gemini_client.generate_structured("sys", parts, ClassificationResult)
+    assert gemini_calls["count"] == 1
+    assert gemini_client.last_cache_hit is True
+    assert res2 == res1
