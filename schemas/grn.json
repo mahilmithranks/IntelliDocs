@@ -1,0 +1,212 @@
+{
+  "doc_type": "grn",
+  "display_name": "Goods Received Note",
+  "profile": "A warehouse receiving document (Goods Received Note / GRN or Goods Receipt Voucher) confirming physical arrival, count, and quality inspection of goods delivered by a supplier against a purchase order. Contains GRN number, receipt date, PO reference, supplier name, supplier invoice number, delivery note number, receiver name, warehouse location, vehicle number, inspection status, and item quantities (ordered, received, accepted, rejected).",
+  "classification_keywords": [
+    ["goods received note", 3],
+    ["goods receipt voucher", 3],
+    ["grn", 3],
+    ["grn no", 3],
+    ["grn ref", 3],
+    ["received by", 2],
+    ["receiver name", 2],
+    ["against po", 2],
+    ["ordered", 1],
+    ["received", 1],
+    ["accepted", 2],
+    ["rejected", 2],
+    ["inspection", 2]
+  ],
+  "fields": [
+    {
+      "name": "grn_number",
+      "section": "header",
+      "description": "Unique identifier of the Goods Received Note",
+      "synonyms": ["GRN No.", "GRN Ref #", "GRN Number", "Receipt No", "Voucher No"],
+      "value_type": "string",
+      "format_hint": "alphanumeric GRN ID",
+      "validation_regex": "^[A-Za-z0-9][A-Za-z0-9\\-/]{2,30}$",
+      "required": true
+    },
+    {
+      "name": "grn_date",
+      "section": "header",
+      "description": "Date on which the goods were received at the warehouse",
+      "synonyms": ["GRN Date", "Date Received", "Receipt Date", "Received Date"],
+      "value_type": "date",
+      "format_hint": "DD/MM/YYYY, MM/DD/YYYY, or YYYY-MM-DD",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "po_reference",
+      "section": "header",
+      "description": "Purchase order number against which the shipment was received",
+      "synonyms": ["Against PO", "Purchase Order", "PO Reference", "PO No", "PO #"],
+      "value_type": "string",
+      "format_hint": "alphanumeric PO identifier",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "supplier_name",
+      "section": "header",
+      "description": "Name of the supplier or vendor who delivered the goods",
+      "synonyms": ["Supplier", "Vendor Name", "Supplier Name", "Consignor", "Vendor"],
+      "value_type": "string",
+      "format_hint": "company name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "supplier_invoice_number",
+      "section": "header",
+      "description": "Supplier's invoice or challan number accompanying the delivery",
+      "synonyms": ["Supplier Inv #", "Vendor Inv No", "Supplier Invoice No", "Challan No"],
+      "value_type": "string",
+      "format_hint": "alphanumeric invoice reference",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "delivery_note_number",
+      "section": "header",
+      "description": "Delivery note or packing slip reference number",
+      "synonyms": ["Delivery Note", "DN No", "Packing Slip No", "Dispatch Note"],
+      "value_type": "string",
+      "format_hint": "alphanumeric delivery note ID",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "received_by",
+      "section": "header",
+      "description": "Name of the storekeeper or staff member who received the goods",
+      "synonyms": ["Received By", "Receiver Name", "Checked By", "Storekeeper"],
+      "value_type": "string",
+      "format_hint": "person name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "warehouse_location",
+      "section": "header",
+      "description": "Warehouse, dock, or storage location where goods were received",
+      "synonyms": ["Warehouse", "Dock / Store", "Warehouse Location", "Receiving Dock", "Store"],
+      "value_type": "string",
+      "format_hint": "warehouse or dock name",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "vehicle_number",
+      "section": "header",
+      "description": "Registration number of the delivery truck or vehicle",
+      "synonyms": ["Vehicle No", "Truck / Vehicle", "Vehicle Number", "Transport Reg No"],
+      "value_type": "string",
+      "format_hint": "vehicle registration plate",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "inspection_status",
+      "section": "header",
+      "description": "Quality control inspection outcome for the received shipment",
+      "synonyms": ["Inspection", "QC Status", "Inspection Status", "Quality Check"],
+      "value_type": "string",
+      "format_hint": "e.g. Passed, Passed with minor remarks, Rejected",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "remarks",
+      "section": "header",
+      "description": "Overall receiving notes, damage observations, or general remarks",
+      "synonyms": ["Remarks", "Notes", "Comments", "Receiving Remarks"],
+      "value_type": "text",
+      "format_hint": "free-text note",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "item_code",
+      "section": "line_item",
+      "description": "SKU or catalog item code for the received item",
+      "synonyms": ["Code", "Item Code", "SKU", "Material Code"],
+      "value_type": "string",
+      "format_hint": "alphanumeric code",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "description",
+      "section": "line_item",
+      "description": "Name or description of the received item",
+      "synonyms": ["Description", "Item Description", "Material", "Particulars"],
+      "value_type": "string",
+      "format_hint": "item description text",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "ordered_quantity",
+      "section": "line_item",
+      "description": "Quantity originally ordered on the purchase order",
+      "synonyms": ["Ordered", "Ordered Qty", "PO Qty", "Order Quantity"],
+      "value_type": "decimal",
+      "format_hint": "numeric quantity",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "received_quantity",
+      "section": "line_item",
+      "description": "Total physical quantity received at the dock",
+      "synonyms": ["Received", "Received Qty", "Recd Qty", "Qty Received"],
+      "value_type": "decimal",
+      "format_hint": "numeric quantity",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "accepted_quantity",
+      "section": "line_item",
+      "description": "Quantity passing quality inspection and accepted into stock",
+      "synonyms": ["Accepted", "Accepted Qty", "Approved Qty", "Ok Qty"],
+      "value_type": "decimal",
+      "format_hint": "numeric quantity",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "rejected_quantity",
+      "section": "line_item",
+      "description": "Quantity rejected due to damage or defect",
+      "synonyms": ["Rejected", "Rejected Qty", "Damaged Qty", "Short/Rejected"],
+      "value_type": "decimal",
+      "format_hint": "numeric quantity",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "uom",
+      "section": "line_item",
+      "description": "Unit of measure such as PCS, NOS, SET, or ROLL",
+      "synonyms": ["UOM", "Unit", "Unit of Measure", "Measure"],
+      "value_type": "string",
+      "format_hint": "short unit code",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "remarks",
+      "section": "line_item",
+      "description": "Line-level inspection remark such as damaged seal or OK",
+      "synonyms": ["Remarks", "Line Remarks", "Notes", "Condition"],
+      "value_type": "string",
+      "format_hint": "short text note",
+      "validation_regex": null,
+      "required": false
+    }
+  ]
+}

@@ -3,9 +3,72 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from pydantic import BaseModel, Field
+
+
+class FieldSection(str, Enum):
+    """Whether a schema field belongs to the document header or line-item table."""
+
+    header = "header"
+    line_item = "line_item"
+
+
+class ValueType(str, Enum):
+    """Allowed semantic value types in schema definitions."""
+
+    string = "string"
+    date = "date"
+    amount = "amount"
+    integer = "integer"
+    decimal = "decimal"
+    currency = "currency"
+    percent = "percent"
+    boolean = "boolean"
+    text = "text"
+
+
+class SchemaField(BaseModel):
+    """Definition of one extractable field in a document schema."""
+
+    name: str
+    section: FieldSection = FieldSection.header
+    description: str
+    synonyms: List[str] = Field(default_factory=list)
+    value_type: ValueType = ValueType.string
+    format_hint: Optional[str] = None
+    validation_regex: Optional[str] = None
+    required: bool = False
+
+
+class DocumentSchema(BaseModel):
+    """Complete schema and classification metadata for one document type."""
+
+    doc_type: str
+    display_name: str
+    profile: str
+    classification_keywords: List[Tuple[str, float]] = Field(default_factory=list)
+    fields: List[SchemaField] = Field(default_factory=list)
+
+
+class SchemaSummary(BaseModel):
+    """Compact summary of a loaded document schema for GET /schemas."""
+
+    doc_type: str
+    display_name: str
+    total_fields: int
+    header_fields: int
+    line_item_fields: int
+    required_fields: int
+
+
+class RetrievedFieldHit(BaseModel):
+    """One field definition returned by a semantic KB search query."""
+
+    doc_type: str
+    field: SchemaField
+    similarity: float
 
 
 class PageMode(str, Enum):
