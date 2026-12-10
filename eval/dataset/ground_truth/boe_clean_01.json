@@ -1,0 +1,50 @@
+{
+  "file": "boe_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "bill_of_exchange",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "bill_number": "BOE-2026-419",
+        "issue_date": "2026-06-19",
+        "place_of_issue": "Beverlyville",
+        "drawer": "Collins PLC",
+        "drawee": "Carter-Horn",
+        "payee": "Potter and Sons Bank",
+        "amount_figures": "79500.00",
+        "amount_words": "Seventy Nine Thousand Five Hundred Indian Rupees Only",
+        "currency": "INR",
+        "tenor": "60 days after sight",
+        "maturity_date": "2026-08-18",
+        "place_of_payment": "Lake Randyburgh",
+        "drawn_under_reference": "LC-53869",
+        "acceptance_status": "Pending Acceptance",
+        "acceptor_signature_present": "false",
+        "endorsements": null
+      },
+      "field_pages": {
+        "bill_number": 1,
+        "issue_date": 1,
+        "place_of_issue": 1,
+        "drawer": 1,
+        "drawee": 1,
+        "payee": 1,
+        "amount_figures": 1,
+        "amount_words": 1,
+        "currency": 1,
+        "tenor": 1,
+        "maturity_date": 1,
+        "place_of_payment": 1,
+        "drawn_under_reference": 1,
+        "acceptance_status": 1,
+        "acceptor_signature_present": 1,
+        "endorsements": null
+      },
+      "line_items": [],
+      "line_item_pages": []
+    }
+  ]
+}

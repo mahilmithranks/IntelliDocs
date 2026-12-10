@@ -1,0 +1,86 @@
+{
+  "file": "grn_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "grn",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-273",
+        "grn_date": "2026-09-22",
+        "po_reference": "PO-2026-5685",
+        "supplier_name": "Sandoval, Jackson and Johnston",
+        "supplier_invoice_number": "SINV-2496",
+        "delivery_note_number": "DN-828",
+        "received_by": "Michael Miller",
+        "warehouse_location": "WH-Central Dock 2",
+        "vehicle_number": null,
+        "inspection_status": "Passed",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 1,
+        "grn_date": 1,
+        "po_reference": 1,
+        "supplier_name": 1,
+        "supplier_invoice_number": 1,
+        "delivery_note_number": 1,
+        "received_by": 1,
+        "warehouse_location": 1,
+        "vehicle_number": null,
+        "inspection_status": 1,
+        "remarks": 1
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-110",
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "ordered_quantity": "7",
+          "received_quantity": "7",
+          "accepted_quantity": "6",
+          "rejected_quantity": "1",
+          "uom": "ROLL",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "ordered_quantity": "5",
+          "received_quantity": "4",
+          "accepted_quantity": "4",
+          "rejected_quantity": "0",
+          "uom": "ROLL",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-108",
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "ordered_quantity": "9",
+          "received_quantity": "9",
+          "accepted_quantity": "9",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "ordered_quantity": "12",
+          "received_quantity": "12",
+          "accepted_quantity": "12",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

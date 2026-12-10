@@ -1,0 +1,333 @@
+{
+  "file": "mixed_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV/26-6467",
+        "invoice_date": "2026-10-12",
+        "due_date": null,
+        "vendor_name": "Howard, Allen and Edwards",
+        "vendor_address": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
+        "vendor_tax_id": "27IYOXQ5564N3ZX",
+        "buyer_name": "Winters and Sons",
+        "buyer_address": "78916 Lewis Gateway, Kennedyville 86818",
+        "buyer_tax_id": "29RNFTJ2469F8Z7",
+        "po_reference": "PO-2026-778",
+        "currency": "INR",
+        "subtotal": "353200.00",
+        "tax_total": "63576.00",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "417226.00",
+        "amount_due": "417226.00",
+        "payment_terms": "Net 15 Days",
+        "bank_details": "HDFC Bank, A/C 6354753650, IFSC HDFC0000376"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": 2,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": 2
+      },
+      "line_items": [
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": "8544",
+          "quantity": "18",
+          "unit": "ROLL",
+          "unit_price": "1420.00",
+          "tax_rate": "18%",
+          "amount": "25560.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": "9031",
+          "quantity": "8",
+          "unit": "PCS",
+          "unit_price": "890.00",
+          "tax_rate": "18%",
+          "amount": "7120.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "10",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "56000.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": "8504",
+          "quantity": "9",
+          "unit": "UNIT",
+          "unit_price": "9400.00",
+          "tax_rate": "18%",
+          "amount": "84600.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "15",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "27750.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": "8501",
+          "quantity": "11",
+          "unit": "PCS",
+          "unit_price": "4250.00",
+          "tax_rate": "18%",
+          "amount": "46750.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": "3920",
+          "quantity": "3",
+          "unit": "ROLL",
+          "unit_price": "640.00",
+          "tax_rate": "18%",
+          "amount": "1920.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": "8412",
+          "quantity": "10",
+          "unit": "PCS",
+          "unit_price": "2190.00",
+          "tax_rate": "18%",
+          "amount": "21900.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "15",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "7200.00"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": "8536",
+          "quantity": "12",
+          "unit": "SET",
+          "unit_price": "6200.00",
+          "tax_rate": "18%",
+          "amount": "74400.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "document_type": "bill_of_exchange",
+      "pages": [
+        3
+      ],
+      "fields": {
+        "bill_number": "BOE-2026-803",
+        "issue_date": "2026-06-24",
+        "place_of_issue": "Donaldtown",
+        "drawer": "Romero-Adams",
+        "drawee": "Riley Group",
+        "payee": "Turner, Schmidt and Williams Bank",
+        "amount_figures": "94500.00",
+        "amount_words": "Ninety Four Thousand Five Hundred Indian Rupees Only",
+        "currency": "INR",
+        "tenor": "90 days after sight",
+        "maturity_date": "2026-09-22",
+        "place_of_payment": "Morganbury",
+        "drawn_under_reference": "LC-83778",
+        "acceptance_status": "Accepted",
+        "acceptor_signature_present": "true",
+        "endorsements": null
+      },
+      "field_pages": {
+        "bill_number": 3,
+        "issue_date": 3,
+        "place_of_issue": 3,
+        "drawer": 3,
+        "drawee": 3,
+        "payee": 3,
+        "amount_figures": 3,
+        "amount_words": 3,
+        "currency": 3,
+        "tenor": 3,
+        "maturity_date": 3,
+        "place_of_payment": 3,
+        "drawn_under_reference": 3,
+        "acceptance_status": 3,
+        "acceptor_signature_present": 3,
+        "endorsements": null
+      },
+      "line_items": [],
+      "line_item_pages": []
+    },
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        4,
+        5
+      ],
+      "fields": {
+        "po_number": "PO-2026-6461",
+        "po_date": "2026-08-08",
+        "buyer_name": "Nelson-Bell",
+        "buyer_address": "9173 Mathew Overpass Apt. 569, Jessicaview 28799",
+        "supplier_name": "Le, Salazar and Lawrence",
+        "supplier_address": "0083 Lane Harbor, West Monica 04114",
+        "bill_to": "9173 Mathew Overpass Apt. 569, Jessicaview 28799",
+        "ship_to": "Warehouse 1, Port Dustinborough Industrial Park",
+        "delivery_date": "2026-08-25",
+        "payment_terms": "Net 30 Days",
+        "incoterms": null,
+        "currency": "INR",
+        "requisition_number": "REQ-900",
+        "subtotal": "327630.00",
+        "tax_total": "58973.40",
+        "total_amount": "386603.40",
+        "approved_by": "Mark Alexander"
+      },
+      "field_pages": {
+        "po_number": 4,
+        "po_date": 4,
+        "buyer_name": 4,
+        "buyer_address": 4,
+        "supplier_name": 4,
+        "supplier_address": 4,
+        "bill_to": 4,
+        "ship_to": 4,
+        "delivery_date": 4,
+        "payment_terms": 4,
+        "incoterms": null,
+        "currency": 4,
+        "requisition_number": 4,
+        "subtotal": 5,
+        "tax_total": 5,
+        "total_amount": 5,
+        "approved_by": 5
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "6",
+          "uom": "PCS",
+          "unit_price": "4250.00",
+          "amount": "25500.00"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "16",
+          "uom": "UNIT",
+          "unit_price": "9400.00",
+          "amount": "150400.00"
+        },
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "4",
+          "uom": "PCS",
+          "unit_price": "2750.00",
+          "amount": "11000.00"
+        },
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "3",
+          "uom": "SET",
+          "unit_price": "1850.00",
+          "amount": "5550.00"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "19",
+          "uom": "PCS",
+          "unit_price": "890.00",
+          "amount": "16910.00"
+        },
+        {
+          "item_code": "ITM-108",
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "9",
+          "uom": "PCS",
+          "unit_price": "2190.00",
+          "amount": "19710.00"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "15",
+          "uom": "NOS",
+          "unit_price": "320.00",
+          "amount": "4800.00"
+        },
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "18",
+          "uom": "ROLL",
+          "unit_price": "1420.00",
+          "amount": "25560.00"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "11",
+          "uom": "SET",
+          "unit_price": "6200.00",
+          "amount": "68200.00"
+        }
+      ],
+      "line_item_pages": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  ]
+}

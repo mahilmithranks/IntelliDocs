@@ -1,0 +1,86 @@
+{
+  "file": "grn_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "grn",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-500",
+        "grn_date": "2026-01-07",
+        "po_reference": "PO-2026-6417",
+        "supplier_name": "Wiggins Ltd",
+        "supplier_invoice_number": "SINV-1110",
+        "delivery_note_number": "DN-865",
+        "received_by": "Jeanne Smith",
+        "warehouse_location": "WH-North Dock 1",
+        "vehicle_number": null,
+        "inspection_status": "Passed",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 1,
+        "grn_date": 1,
+        "po_reference": 1,
+        "supplier_name": 1,
+        "supplier_invoice_number": 1,
+        "delivery_note_number": 1,
+        "received_by": 1,
+        "warehouse_location": 1,
+        "vehicle_number": null,
+        "inspection_status": 1,
+        "remarks": 1
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "ordered_quantity": "15",
+          "received_quantity": "15",
+          "accepted_quantity": "14",
+          "rejected_quantity": "1",
+          "uom": "ROLL",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "ordered_quantity": "24",
+          "received_quantity": "23",
+          "accepted_quantity": "23",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "ordered_quantity": "10",
+          "received_quantity": "10",
+          "accepted_quantity": "10",
+          "rejected_quantity": "0",
+          "uom": "BOX",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "ordered_quantity": "25",
+          "received_quantity": "25",
+          "accepted_quantity": "25",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
