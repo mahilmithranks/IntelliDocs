@@ -1,6 +1,6 @@
 {
-  "file": "inv_noisy_multipage_01.pdf",
-  "condition": "noisy",
+  "file": "inv_hybrid_multipage_01.pdf",
+  "condition": "hybrid",
   "documents": [
     {
       "document_type": "invoice",
@@ -49,6 +49,11 @@
         "amount_due": 2,
         "payment_terms": 1,
         "bank_details": null
+      },
+      "discovered_fields": {
+        "salesperson": "Candace Hansen",
+        "project_code": "PRJ-697",
+        "customer_ref": "CUST-3636"
       },
       "line_items": [
         {

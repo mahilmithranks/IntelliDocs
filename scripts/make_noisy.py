@@ -126,6 +126,43 @@ def _rotate_90_multiples(img: np.ndarray, rot90_clockwise: int) -> np.ndarray:
     return img
 
 
+def _append_degraded_page(
+    dst_doc: pymupdf.Document,
+    page: pymupdf.Page,
+    profile: PageNoiseProfile,
+    rng: np.random.Generator,
+    dpi: int,
+    page_num: int,
+) -> None:
+    """Render one clean page, apply profile noise, and insert as an image-only page."""
+    pix = page.get_pixmap(dpi=dpi, alpha=False)
+    img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, 3)
+    bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
+
+    if profile.perspective:
+        bgr = _apply_perspective(bgr, rng)
+    if abs(profile.skew_deg) >= 0.05:
+        bgr = _apply_skew(bgr, profile.skew_deg)
+    if profile.add_border:
+        bgr = _apply_scanner_border(bgr, rng)
+    bgr = _apply_noise_and_blur(bgr, profile, rng)
+    bgr = _rotate_90_multiples(bgr, profile.rot90_clockwise)
+
+    ok, enc = cv2.imencode(
+        ".jpg",
+        bgr,
+        [int(cv2.IMWRITE_JPEG_QUALITY), int(profile.jpeg_quality)],
+    )
+    if not ok:
+        raise RuntimeError(f"Failed to JPEG-encode noisy page {page_num}")
+
+    h_out, w_out = bgr.shape[:2]
+    w_pt = w_out * 72.0 / dpi
+    h_pt = h_out * 72.0 / dpi
+    new_page = dst_doc.new_page(width=w_pt, height=h_pt)
+    new_page.insert_image(new_page.rect, stream=enc.tobytes())
+
+
 def degrade_pdf(
     src_pdf: Path,
     dst_pdf: Path,
@@ -142,46 +179,47 @@ def degrade_pdf(
     try:
         for idx, page in enumerate(src_doc):
             profile = profiles[idx] if idx < len(profiles) else profiles[-1]
-            pix = page.get_pixmap(dpi=dpi, alpha=False)
-            img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, 3)
-            # PyMuPDF pixmap is RGB; convert to BGR for OpenCV
-            bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
-
-            if profile.perspective:
-                bgr = _apply_perspective(bgr, rng)
-            if abs(profile.skew_deg) >= 0.05:
-                bgr = _apply_skew(bgr, profile.skew_deg)
-            if profile.add_border:
-                bgr = _apply_scanner_border(bgr, rng)
-            bgr = _apply_noise_and_blur(bgr, profile, rng)
-            bgr = _rotate_90_multiples(bgr, profile.rot90_clockwise)
-
-            ok, enc = cv2.imencode(
-                ".jpg",
-                bgr,
-                [int(cv2.IMWRITE_JPEG_QUALITY), int(profile.jpeg_quality)],
-            )
-            if not ok:
-                raise RuntimeError(f"Failed to JPEG-encode noisy page {idx + 1}")
-
-            h_out, w_out = bgr.shape[:2]
-            # Convert pixel dimensions to PDF points (72 pt/in)
-            w_pt = w_out * 72.0 / dpi
-            h_pt = h_out * 72.0 / dpi
-            new_page = dst_doc.new_page(width=w_pt, height=h_pt)
-            new_page.insert_image(new_page.rect, stream=enc.tobytes())
-
+            _append_degraded_page(dst_doc, page, profile, rng, dpi=dpi, page_num=idx + 1)
         dst_doc.save(str(dst_pdf), garbage=4, deflate=True)
     finally:
         src_doc.close()
         dst_doc.close()
 
 
-def make_noisy_ground_truth(clean_gt: Dict[str, Any], noisy_filename: str) -> Dict[str, Any]:
-    """Copy clean ground truth unchanged for a noisy PDF, updating file and condition."""
+def build_hybrid_pdf(
+    src_pdf: Path,
+    dst_pdf: Path,
+    noisy_page_profiles: Dict[int, PageNoiseProfile],
+    seed: int,
+    dpi: int = 200,
+) -> None:
+    """Build a hybrid PDF keeping unlabelled pages digital and degrading specified 0-based pages."""
+    dst_pdf.parent.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(seed)
+
+    src_doc = pymupdf.open(str(src_pdf))
+    dst_doc = pymupdf.open()
+    try:
+        for idx, page in enumerate(src_doc):
+            if idx in noisy_page_profiles:
+                _append_degraded_page(
+                    dst_doc, page, noisy_page_profiles[idx], rng, dpi=dpi, page_num=idx + 1
+                )
+            else:
+                dst_doc.insert_pdf(src_doc, from_page=idx, to_page=idx)
+        dst_doc.save(str(dst_pdf), garbage=4, deflate=True)
+    finally:
+        src_doc.close()
+        dst_doc.close()
+
+
+def make_noisy_ground_truth(
+    clean_gt: Dict[str, Any], noisy_filename: str, condition: str = "noisy"
+) -> Dict[str, Any]:
+    """Copy clean ground truth unchanged for a degraded PDF, updating file and condition."""
     import copy
 
     gt = copy.deepcopy(clean_gt)
     gt["file"] = noisy_filename
-    gt["condition"] = "noisy"
+    gt["condition"] = condition
     return gt

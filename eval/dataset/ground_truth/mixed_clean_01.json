@@ -50,6 +50,11 @@
         "payment_terms": 1,
         "bank_details": null
       },
+      "discovered_fields": {
+        "salesperson": "Christian Thomas",
+        "project_code": "PRJ-855",
+        "customer_ref": "CUST-6257"
+      },
       "line_items": [
         {
           "description": "Industrial Servo Motor 2kW",
@@ -161,22 +166,22 @@
         3
       ],
       "fields": {
-        "po_number": "PO-2026-7118",
-        "po_date": "2026-06-04",
-        "buyer_name": "Allen-Vance",
-        "buyer_address": "23359 Tracey Island Suite 295, Herreraborough 86035",
-        "supplier_name": "Allen-Mills",
-        "supplier_address": "622 Jessica Plain Apt. 187, Blackbury 72527",
-        "bill_to": "23359 Tracey Island Suite 295, Herreraborough 86035",
-        "ship_to": "Warehouse 4, East Paigeville Industrial Park",
-        "delivery_date": "2026-06-22",
+        "po_number": "PO-2026-8246",
+        "po_date": "2026-02-24",
+        "buyer_name": "Moore and Sons",
+        "buyer_address": "832 Adams Curve Suite 878, Lewischester 31883",
+        "supplier_name": "Mills, Price and Barnett",
+        "supplier_address": "90588 Jennifer Trafficway, Simpsonbury 72527",
+        "bill_to": "832 Adams Curve Suite 878, Lewischester 31883",
+        "ship_to": "Warehouse 5, East Paigeville Industrial Park",
+        "delivery_date": "2026-03-05",
         "payment_terms": "50% Advance, 50% on Delivery",
-        "incoterms": "DDP",
+        "incoterms": "CIF",
         "currency": "USD",
         "requisition_number": null,
-        "subtotal": "2746.79",
-        "tax_total": "219.74",
-        "total_amount": "2966.53",
+        "subtotal": "3210.16",
+        "tax_total": "256.81",
+        "total_amount": "3466.97",
         "approved_by": null
       },
       "field_pages": {
@@ -198,50 +203,46 @@
         "total_amount": 3,
         "approved_by": null
       },
+      "discovered_fields": {
+        "department_code": "DEPT-MFG",
+        "project_code": "PRJ-235",
+        "buyer_contact": "Ashley Perez"
+      },
       "line_items": [
         {
           "item_code": "ITM-112",
           "description": "Safety Light Curtain Pair",
-          "quantity": "9",
+          "quantity": "20",
           "uom": "SET",
           "unit_price": "77.50",
-          "amount": "697.50"
+          "amount": "1550.00"
         },
         {
-          "item_code": "ITM-103",
-          "description": "CNC Precision Spindle Bearing",
-          "quantity": "13",
-          "uom": "SET",
-          "unit_price": "23.13",
-          "amount": "300.69"
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "9",
+          "uom": "UNIT",
+          "unit_price": "117.50",
+          "amount": "1057.50"
         },
         {
           "item_code": "ITM-101",
           "description": "Industrial Servo Motor 2kW",
-          "quantity": "20",
+          "quantity": "7",
           "uom": "PCS",
           "unit_price": "53.13",
-          "amount": "1062.60"
+          "amount": "371.91"
         },
         {
-          "item_code": "ITM-106",
-          "description": "PLC I/O Expansion Module",
-          "quantity": "9",
-          "uom": "NOS",
-          "unit_price": "70.00",
-          "amount": "630.00"
-        },
-        {
-          "item_code": "ITM-110",
-          "description": "Heavy Duty Pallet Wrapping Film",
-          "quantity": "7",
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "13",
           "uom": "ROLL",
-          "unit_price": "8.00",
-          "amount": "56.00"
+          "unit_price": "17.75",
+          "amount": "230.75"
         }
       ],
       "line_item_pages": [
-        3,
         3,
         3,
         3,
@@ -254,16 +255,16 @@
         4
       ],
       "fields": {
-        "grn_number": "GRN-2026-704",
-        "grn_date": "2026-06-09",
-        "po_reference": "PO-2026-6854",
-        "supplier_name": "Barnes, Watson and Shepherd",
-        "supplier_invoice_number": "SINV-8421",
+        "grn_number": "GRN-2026-663",
+        "grn_date": "2026-10-25",
+        "po_reference": "PO-2026-8421",
+        "supplier_name": "Lewis-Martinez",
+        "supplier_invoice_number": "SINV-9781",
         "delivery_note_number": null,
-        "received_by": "Cameron Johnson",
-        "warehouse_location": "WH-Central Dock 4",
-        "vehicle_number": "MH-12-AB-4495",
-        "inspection_status": "Passed with minor remarks",
+        "received_by": "Joshua Preston",
+        "warehouse_location": "WH-West Dock 2",
+        "vehicle_number": "MH-12-AB-7901",
+        "inspection_status": "Passed",
         "remarks": null
       },
       "field_pages": {
@@ -279,31 +280,26 @@
         "inspection_status": 4,
         "remarks": null
       },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-9828",
+        "carrier_name": "Powers Logistics",
+        "shift_code": "SHIFT-C"
+      },
       "line_items": [
         {
-          "item_code": "ITM-105",
-          "description": "Shielded Power Cable 4-Core (50m)",
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
           "ordered_quantity": "16",
           "received_quantity": "16",
           "accepted_quantity": "15",
           "rejected_quantity": "1",
-          "uom": "ROLL",
+          "uom": "PCS",
           "remarks": "1 damaged seal"
-        },
-        {
-          "item_code": "ITM-103",
-          "description": "CNC Precision Spindle Bearing",
-          "ordered_quantity": "22",
-          "received_quantity": "21",
-          "accepted_quantity": "21",
-          "rejected_quantity": "0",
-          "uom": "SET",
-          "remarks": "OK"
         },
         {
           "item_code": "ITM-101",
           "description": "Industrial Servo Motor 2kW",
-          "ordered_quantity": "21",
+          "ordered_quantity": "22",
           "received_quantity": "21",
           "accepted_quantity": "21",
           "rejected_quantity": "0",
@@ -311,23 +307,33 @@
           "remarks": "OK"
         },
         {
-          "item_code": "ITM-102",
-          "description": "Stainless Steel Flange 50mm",
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "ordered_quantity": "21",
+          "received_quantity": "21",
+          "accepted_quantity": "21",
+          "rejected_quantity": "0",
+          "uom": "SET",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
           "ordered_quantity": "7",
           "received_quantity": "7",
           "accepted_quantity": "7",
           "rejected_quantity": "0",
-          "uom": "NOS",
+          "uom": "ROLL",
           "remarks": "OK"
         },
         {
-          "item_code": "ITM-112",
-          "description": "Safety Light Curtain Pair",
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
           "ordered_quantity": "8",
           "received_quantity": "8",
           "accepted_quantity": "8",
           "rejected_quantity": "0",
-          "uom": "SET",
+          "uom": "NOS",
           "remarks": "OK"
         }
       ],

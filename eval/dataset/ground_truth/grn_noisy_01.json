@@ -33,6 +33,11 @@
         "inspection_status": 1,
         "remarks": 1
       },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-8253",
+        "carrier_name": "Martin Logistics",
+        "shift_code": "SHIFT-C"
+      },
       "line_items": [
         {
           "item_code": "ITM-110",

@@ -49,6 +49,12 @@
         "payment_terms": 1,
         "bank_details": 1
       },
+      "discovered_fields": {
+        "salesperson": "Abigail Marshall",
+        "project_code": "PRJ-167",
+        "customer_ref": "CUST-3470",
+        "e_way_bill_no": "EWB-64314515"
+      },
       "line_items": [
         {
           "description": "Hydraulic Control Valve HV-40",

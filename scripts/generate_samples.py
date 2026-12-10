@@ -5,9 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
+import logging
 from pathlib import Path
 import random
 from typing import Any, Dict, List, Optional, Tuple
+import warnings
 
 from faker import Faker
 from reportlab.lib import colors
@@ -21,25 +23,46 @@ from reportlab.pdfgen import canvas
 PAGE_WIDTH, PAGE_HEIGHT = A4
 MARGIN = 16 * mm
 
+logger = logging.getLogger(__name__)
+
 _FONT_REG = "Helvetica"
 _FONT_BOLD = "Helvetica-Bold"
 _RUPEE_SYMBOL = "Rs. "
+_FONT_WARNED = False
 
 
 def _init_fonts() -> None:
-    """Register a Unicode TTF font with Rupee glyph support when available."""
-    global _FONT_REG, _FONT_BOLD, _RUPEE_SYMBOL
+    """Register Segoe UI TTF fonts for Rupee support, or fall back to Helvetica with a warning."""
+    global _FONT_REG, _FONT_BOLD, _RUPEE_SYMBOL, _FONT_WARNED
     win_fonts = Path("C:/Windows/Fonts")
     reg_path = win_fonts / "segoeui.ttf"
     bold_path = win_fonts / "segoeuib.ttf"
     if reg_path.exists() and bold_path.exists():
-        if "SegoeUI" not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont("SegoeUI", str(reg_path)))
-        if "SegoeUI-Bold" not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont("SegoeUI-Bold", str(bold_path)))
-        _FONT_REG = "SegoeUI"
-        _FONT_BOLD = "SegoeUI-Bold"
-        _RUPEE_SYMBOL = "\u20b9"
+        try:
+            if "SegoeUI" not in pdfmetrics.getRegisteredFontNames():
+                pdfmetrics.registerFont(TTFont("SegoeUI", str(reg_path)))
+            if "SegoeUI-Bold" not in pdfmetrics.getRegisteredFontNames():
+                pdfmetrics.registerFont(TTFont("SegoeUI-Bold", str(bold_path)))
+            _FONT_REG = "SegoeUI"
+            _FONT_BOLD = "SegoeUI-Bold"
+            _RUPEE_SYMBOL = "\u20b9"
+            return
+        except Exception as exc:
+            if not _FONT_WARNED:
+                msg = f"Failed to load Segoe UI TTF ({exc}); falling back to built-in Helvetica."
+                logger.warning(msg)
+                warnings.warn(msg, RuntimeWarning, stacklevel=2)
+                _FONT_WARNED = True
+    else:
+        if not _FONT_WARNED:
+            msg = "Segoe UI font not found; falling back to built-in Helvetica."
+            logger.warning(msg)
+            warnings.warn(msg, RuntimeWarning, stacklevel=2)
+            _FONT_WARNED = True
+
+    _FONT_REG = "Helvetica"
+    _FONT_BOLD = "Helvetica-Bold"
+    _RUPEE_SYMBOL = "Rs. "
 
 
 def _d(val: float | str | Decimal) -> Decimal:
@@ -352,6 +375,14 @@ def _build_invoice_data(
         else f"HDFC Bank, A/C {rng.randint(1000000000, 9999999999)}, IFSC HDFC0000{rng.randint(100, 999)}"
     )
 
+    discovered: Dict[str, str] = {
+        "salesperson": fake.name(),
+        "project_code": f"PRJ-{rng.randint(100, 999)}",
+        "customer_ref": f"CUST-{rng.randint(1000, 9999)}",
+    }
+    if is_indian:
+        discovered["e_way_bill_no"] = f"EWB-{rng.randint(10000000, 99999999)}"
+
     return {
         "layout": layout,
         "is_indian": is_indian,
@@ -366,7 +397,7 @@ def _build_invoice_data(
         "shipping_dec": None if omit_shipping else shipping,
         "total_dec": total_amount,
         "amount_due_dec": amount_due,
-        "eway_bill": f"EWB-{rng.randint(10000000, 99999999)}" if is_indian else None,
+        "discovered_fields": discovered,
         "fields": {
             "invoice_number": inv_num,
             "invoice_date": inv_date.isoformat(),
@@ -446,8 +477,15 @@ def draw_invoice(
             meta_pairs.append(("Due Date", _format_date(data["due_date_obj"], date_style)))
         if f["po_reference"]:
             meta_pairs.append(("P.O. Ref", f["po_reference"]))
-        if data["eway_bill"]:
-            meta_pairs.append(("E-Way Bill No", data["eway_bill"]))
+        meta_pairs.extend(
+            [
+                ("Salesperson", data["discovered_fields"]["salesperson"]),
+                ("Project Code", data["discovered_fields"]["project_code"]),
+                ("Customer Ref", data["discovered_fields"]["customer_ref"]),
+            ]
+        )
+        if "e_way_bill_no" in data["discovered_fields"]:
+            meta_pairs.append(("E-Way Bill No", data["discovered_fields"]["e_way_bill_no"]))
         _draw_kv_block(c, PAGE_WIDTH / 2 + 10, y, meta_pairs, label_w=95)
 
         y = min(ay, y - len(meta_pairs) * 14) - 22
@@ -525,6 +563,13 @@ def draw_invoice(
         ]
         if f["due_date"]:
             meta_pairs.append(("Payment Due", _format_date(data["due_date_obj"], date_style)))
+        meta_pairs.extend(
+            [
+                ("Salesperson", data["discovered_fields"]["salesperson"]),
+                ("Project Code", data["discovered_fields"]["project_code"]),
+                ("Customer Ref", data["discovered_fields"]["customer_ref"]),
+            ]
+        )
         y = _draw_kv_block(c, MARGIN, y, meta_pairs, label_w=90) - 14
 
         headers = ["Qty", "Unit", "Item Description", "Unit Rate", "Line Total"]
@@ -652,6 +697,7 @@ def draw_invoice(
             "pages": [1, 2] if multipage else [1],
             "fields": f,
             "field_pages": field_pages,
+            "discovered_fields": data["discovered_fields"],
             "line_items": items,
             "line_item_pages": line_item_pages,
         },
@@ -731,6 +777,11 @@ def draw_purchase_order(
         "approved_by": approved_by,
     }
     field_pages: Dict[str, Optional[int]] = {k: (1 if v is not None else None) for k, v in fields.items()}
+    discovered_po = {
+        "department_code": f"DEPT-{rng.choice(['OPS', 'ENG', 'MFG', 'LOG'])}",
+        "project_code": f"PRJ-{rng.randint(100, 999)}",
+        "buyer_contact": fake.name(),
+    }
     items_p1 = items[:5] if multipage else items
     items_p2 = items[5:] if multipage else []
     line_item_pages = [1] * len(items_p1) + [2] * len(items_p2)
@@ -754,6 +805,13 @@ def draw_purchase_order(
             meta.append(("Requisition No", req_num))
         if incoterms:
             meta.append(("Incoterms", incoterms))
+        meta.extend(
+            [
+                ("Department Code", discovered_po["department_code"]),
+                ("Project Code", discovered_po["project_code"]),
+                ("Buyer Contact", discovered_po["buyer_contact"]),
+            ]
+        )
     else:
         c.setFillColor(colors.HexColor("#111111"))
         c.setFont(_FONT_BOLD, 17)
@@ -770,6 +828,13 @@ def draw_purchase_order(
         ]
         if incoterms:
             meta.append(("Incoterms", incoterms))
+        meta.extend(
+            [
+                ("Department Code", discovered_po["department_code"]),
+                ("Project Code", discovered_po["project_code"]),
+                ("Buyer Contact", discovered_po["buyer_contact"]),
+            ]
+        )
 
     y_meta_end = _draw_kv_block(c, MARGIN, y, meta, label_w=105)
     y = y_meta_end - 12
@@ -875,6 +940,7 @@ def draw_purchase_order(
             "pages": [1, 2] if multipage else [1],
             "fields": fields,
             "field_pages": field_pages,
+            "discovered_fields": discovered_po,
             "line_items": items,
             "line_item_pages": line_item_pages,
         },
@@ -938,6 +1004,11 @@ def draw_grn(
         "remarks": remarks,
     }
     field_pages = {k: (1 if v is not None else None) for k, v in fields.items()}
+    discovered_grn = {
+        "gate_entry_no": f"GATE-{rng.randint(1000, 9999)}",
+        "carrier_name": f"{fake.last_name()} Logistics",
+        "shift_code": rng.choice(["SHIFT-A", "SHIFT-B", "SHIFT-C"]),
+    }
 
     y = PAGE_HEIGHT - MARGIN
     if layout == "A":
@@ -963,6 +1034,13 @@ def draw_grn(
             pairs_right.append(("Delivery Note", delivery_note))
         if vehicle:
             pairs_right.append(("Vehicle No", vehicle))
+        pairs_right.extend(
+            [
+                ("Gate Entry No", discovered_grn["gate_entry_no"]),
+                ("Carrier Name", discovered_grn["carrier_name"]),
+                ("Shift Code", discovered_grn["shift_code"]),
+            ]
+        )
         hbg = colors.HexColor("#4A2C6D")
     else:
         c.setFillColor(colors.HexColor("#111111"))
@@ -985,6 +1063,13 @@ def draw_grn(
         ]
         if vehicle:
             pairs_right.append(("Truck / Vehicle", vehicle))
+        pairs_right.extend(
+            [
+                ("Gate Entry No", discovered_grn["gate_entry_no"]),
+                ("Carrier Name", discovered_grn["carrier_name"]),
+                ("Shift Code", discovered_grn["shift_code"]),
+            ]
+        )
         hbg = colors.HexColor("#333333")
 
     y1 = _draw_kv_block(c, MARGIN, y, pairs_left, label_w=95)
@@ -1018,6 +1103,7 @@ def draw_grn(
             "pages": [1],
             "fields": fields,
             "field_pages": field_pages,
+            "discovered_fields": discovered_grn,
             "line_items": items,
             "line_item_pages": [1] * len(items),
         },
@@ -1073,6 +1159,11 @@ def draw_bill_of_exchange(
         "endorsements": endorsements,
     }
     field_pages = {k: (1 if v is not None else None) for k, v in fields.items()}
+    discovered_boe = {
+        "protest_instructions": rng.choice(["No Protest", "Protest if Dishonored"]),
+        "bank_branch_code": f"BR-{rng.randint(100, 999)}",
+        "customer_ref": f"CUST-{rng.randint(1000, 9999)}",
+    }
 
     y = PAGE_HEIGHT - MARGIN
     if layout == "A":
@@ -1122,6 +1213,13 @@ def draw_bill_of_exchange(
         ]
         if drawn_under:
             pairs.append(("Drawn Under LC", drawn_under))
+        pairs.extend(
+            [
+                ("Protest Instructions", discovered_boe["protest_instructions"]),
+                ("Bank Branch Code", discovered_boe["bank_branch_code"]),
+                ("Customer Ref", discovered_boe["customer_ref"]),
+            ]
+        )
         _draw_kv_block(c, MARGIN + 16, y, pairs, label_w=145, line_h=16, font_size=9.5)
     else:
         c.setFillColor(colors.HexColor("#111111"))
@@ -1145,6 +1243,9 @@ def draw_bill_of_exchange(
             ("Payable At", place_payment),
             ("Acceptance Status", acceptance_status),
             ("Acceptor Signature", "Signed" if acceptor_sig == "true" else "Unsigned"),
+            ("Protest Instructions", discovered_boe["protest_instructions"]),
+            ("Bank Branch Code", discovered_boe["bank_branch_code"]),
+            ("Customer Ref", discovered_boe["customer_ref"]),
         ]
         _draw_kv_block(c, MARGIN, y, pairs, label_w=135, line_h=18, font_size=9.5)
 
@@ -1157,6 +1258,7 @@ def draw_bill_of_exchange(
             "pages": [1],
             "fields": fields,
             "field_pages": field_pages,
+            "discovered_fields": discovered_boe,
             "line_items": [],
             "line_item_pages": [],
         },
