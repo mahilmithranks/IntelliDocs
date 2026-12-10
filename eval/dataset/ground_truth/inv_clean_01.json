@@ -1,0 +1,98 @@
+{
+  "file": "inv_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV/26-4754",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "vendor_name": "Boone, Kerr and Ryan",
+        "vendor_address": "0839 Samantha Oval Apt. 571, Jamesland 58855",
+        "vendor_tax_id": "27RFFHS2901C8Z8",
+        "buyer_name": "Richardson, Ruiz and Nguyen",
+        "buyer_address": "3167 Lewis Run Suite 466, South Chase 98080",
+        "buyer_tax_id": "07EUGUK0426T6ZR",
+        "po_reference": "PO-2026-901",
+        "currency": "INR",
+        "subtotal": "104130.00",
+        "tax_total": "18743.40",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "123323.40",
+        "amount_due": "123323.40",
+        "payment_terms": "Net 30 Days",
+        "bank_details": "HDFC Bank, A/C 2854515713, IFSC HDFC0000384"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": 1,
+        "total_amount": 1,
+        "amount_due": 1,
+        "payment_terms": 1,
+        "bank_details": 1
+      },
+      "line_items": [
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": "8481",
+          "quantity": "13",
+          "unit": "PCS",
+          "unit_price": "2750.00",
+          "tax_rate": "18%",
+          "amount": "35750.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": "3920",
+          "quantity": "2",
+          "unit": "ROLL",
+          "unit_price": "640.00",
+          "tax_rate": "18%",
+          "amount": "1280.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "10",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "56000.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "6",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "11100.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

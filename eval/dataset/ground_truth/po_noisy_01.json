@@ -1,0 +1,99 @@
+{
+  "file": "po_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "po_number": "PO-2026-1915",
+        "po_date": "2026-05-17",
+        "buyer_name": "Fox-Gonzalez",
+        "buyer_address": "974 Cooper Fall Apt. 348, South Kevin 34606",
+        "supplier_name": "Harris, Mendez and Thomas",
+        "supplier_address": "09753 Margaret Forest Apt. 049, East Juliehaven 61951",
+        "bill_to": "974 Cooper Fall Apt. 348, South Kevin 34606",
+        "ship_to": "Warehouse 5, Michaelbury Industrial Park",
+        "delivery_date": "2026-06-05",
+        "payment_terms": "50% Advance, 50% on Delivery",
+        "incoterms": "DDP",
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "2027.18",
+        "tax_total": "162.17",
+        "total_amount": "2189.35",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 1,
+        "po_date": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "supplier_name": 1,
+        "supplier_address": 1,
+        "bill_to": 1,
+        "ship_to": 1,
+        "delivery_date": 1,
+        "payment_terms": 1,
+        "incoterms": 1,
+        "currency": 1,
+        "requisition_number": null,
+        "subtotal": 1,
+        "tax_total": 1,
+        "total_amount": 1,
+        "approved_by": null
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "15",
+          "uom": "SET",
+          "unit_price": "23.13",
+          "amount": "346.95"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "12",
+          "uom": "PCS",
+          "unit_price": "53.13",
+          "amount": "637.56"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "15",
+          "uom": "BOX",
+          "unit_price": "6.00",
+          "amount": "90.00"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "11",
+          "uom": "SET",
+          "unit_price": "77.50",
+          "amount": "852.50"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "9",
+          "uom": "PCS",
+          "unit_price": "11.13",
+          "amount": "100.17"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

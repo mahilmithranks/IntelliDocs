@@ -5,4 +5,9 @@ pydantic-settings
 python-dotenv
 pytest
 httpx
-
+reportlab
+faker
+pymupdf
+opencv-python-headless
+numpy
+pillow

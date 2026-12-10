@@ -1,0 +1,159 @@
+{
+  "file": "inv_noisy_multipage_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-27769",
+        "invoice_date": "2026-10-02",
+        "due_date": null,
+        "vendor_name": "Lynch-Williams",
+        "vendor_address": "8220 Summers Trace, Danielleberg 12327",
+        "vendor_tax_id": "DE705108956",
+        "buyer_name": "Roberts-Jones",
+        "buyer_address": "07404 Mark Ports, Phillipsside 69235",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "4180.42",
+        "tax_total": "418.04",
+        "discount_total": "25.00",
+        "shipping_charges": null,
+        "total_amount": "4573.46",
+        "amount_due": "4573.46",
+        "payment_terms": "Immediate on Receipt",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": 2,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "line_items": [
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": null,
+          "quantity": "3",
+          "unit": "PCS",
+          "unit_price": "34.38",
+          "tax_rate": "10%",
+          "amount": "103.14"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": null,
+          "quantity": "10",
+          "unit": "PCS",
+          "unit_price": "11.13",
+          "tax_rate": "10%",
+          "amount": "111.30"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": null,
+          "quantity": "8",
+          "unit": "ROLL",
+          "unit_price": "8.00",
+          "tax_rate": "10%",
+          "amount": "64.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": null,
+          "quantity": "12",
+          "unit": "NOS",
+          "unit_price": "70.00",
+          "tax_rate": "10%",
+          "amount": "840.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": null,
+          "quantity": "12",
+          "unit": "PCS",
+          "unit_price": "27.38",
+          "tax_rate": "10%",
+          "amount": "328.56"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": null,
+          "quantity": "18",
+          "unit": "PCS",
+          "unit_price": "53.13",
+          "tax_rate": "10%",
+          "amount": "956.34"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": null,
+          "quantity": "16",
+          "unit": "SET",
+          "unit_price": "23.13",
+          "tax_rate": "10%",
+          "amount": "370.08"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": null,
+          "quantity": "11",
+          "unit": "SET",
+          "unit_price": "77.50",
+          "tax_rate": "10%",
+          "amount": "852.50"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": null,
+          "quantity": "2",
+          "unit": "UNIT",
+          "unit_price": "117.50",
+          "tax_rate": "10%",
+          "amount": "235.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": null,
+          "quantity": "18",
+          "unit": "ROLL",
+          "unit_price": "17.75",
+          "tax_rate": "10%",
+          "amount": "319.50"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "file": "inv_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV/26-1949",
+        "invoice_date": "2026-09-22",
+        "due_date": null,
+        "vendor_name": "Hopkins, Lawson and Harding",
+        "vendor_address": "52710 Richardson Falls, West Ashleymouth 26997",
+        "vendor_tax_id": "19ERJSW0313O4ZY",
+        "buyer_name": "Long-Lee",
+        "buyer_address": "50821 Hodge Vista, Tyroneberg 51201",
+        "buyer_tax_id": "33VOVIN1188V5Z5",
+        "po_reference": "PO-2026-496",
+        "currency": "INR",
+        "subtotal": "75330.00",
+        "tax_total": "13559.40",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "89339.40",
+        "amount_due": "89339.40",
+        "payment_terms": "Net 15 Days",
+        "bank_details": "HDFC Bank, A/C 7808783599, IFSC HDFC0000436"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": 1,
+        "total_amount": 1,
+        "amount_due": 1,
+        "payment_terms": 1,
+        "bank_details": 1
+      },
+      "line_items": [
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": "7307",
+          "quantity": "9",
+          "unit": "NOS",
+          "unit_price": "320.00",
+          "tax_rate": "18%",
+          "amount": "2880.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": "8501",
+          "quantity": "9",
+          "unit": "PCS",
+          "unit_price": "4250.00",
+          "tax_rate": "18%",
+          "amount": "38250.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": "8544",
+          "quantity": "18",
+          "unit": "ROLL",
+          "unit_price": "1420.00",
+          "tax_rate": "18%",
+          "amount": "25560.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "18",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "8640.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
