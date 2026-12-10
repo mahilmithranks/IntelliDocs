@@ -16,9 +16,10 @@ GT_DIR = Path("eval/dataset/ground_truth")
 
 
 def _write_gt(gt_path: Path, payload: Dict[str, Any]) -> None:
-    """Write formatted ground-truth JSON ending with a single trailing newline."""
+    """Write formatted ground-truth JSON with LF endings and a single trailing newline."""
     gt_path.parent.mkdir(parents=True, exist_ok=True)
-    gt_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    gt_path.write_bytes(text.encode("utf-8"))
 
 
 def build_all(pdf_dir: Path = PDF_DIR, gt_dir: Path = GT_DIR) -> List[Path]:
