@@ -32,3 +32,4 @@ def health() -> Dict[str, Any]:
         "kb_loaded": False,
         "kb_doc_types": [],
     }
+

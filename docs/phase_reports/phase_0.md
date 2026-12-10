@@ -133,3 +133,4 @@ Run these checks in PowerShell from `D:\Project\IntelliDocs`:
 ## 10. Next phase preview
 - **Phase 1 — Sample data and ground truth:** We will write Python scripts (`reportlab` + `faker` + OpenCV) to generate 12 realistic business PDFs (clean, noisy/scanned, rotated, and mixed multi-document files) along with exact **ground-truth** JSON files so we can objectively measure accuracy later.
 - **Needed from you:** Only your explicit approval (`APPROVED: proceed to Phase 1`) after reviewing Phase 0. No API key is needed yet for Phase 1.
+
