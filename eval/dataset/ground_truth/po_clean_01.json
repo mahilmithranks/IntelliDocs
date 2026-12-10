@@ -45,6 +45,11 @@
         "total_amount": 1,
         "approved_by": 1
       },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-863",
+        "buyer_contact": "David Campbell"
+      },
       "line_items": [
         {
           "item_code": "ITM-112",

@@ -43,6 +43,11 @@
         "acceptor_signature_present": 1,
         "endorsements": null
       },
+      "discovered_fields": {
+        "protest_instructions": "No Protest",
+        "bank_branch_code": "BR-140",
+        "customer_ref": "CUST-3223"
+      },
       "line_items": [],
       "line_item_pages": []
     }

@@ -8,7 +8,12 @@ import tempfile
 from typing import Any, Dict, List
 
 from scripts.generate_samples import generate_mixed_pdf, generate_single_pdf
-from scripts.make_noisy import PageNoiseProfile, degrade_pdf, make_noisy_ground_truth
+from scripts.make_noisy import (
+    PageNoiseProfile,
+    build_hybrid_pdf,
+    degrade_pdf,
+    make_noisy_ground_truth,
+)
 
 
 PDF_DIR = Path("eval/dataset/pdfs")
@@ -26,6 +31,9 @@ def build_all(pdf_dir: Path = PDF_DIR, gt_dir: Path = GT_DIR) -> List[Path]:
     """Generate all 12 sample PDFs and their matching ground-truth JSON files."""
     pdf_dir.mkdir(parents=True, exist_ok=True)
     gt_dir.mkdir(parents=True, exist_ok=True)
+    for stale in [pdf_dir / "inv_noisy_multipage_01.pdf", gt_dir / "inv_noisy_multipage_01.json"]:
+        if stale.exists():
+            stale.unlink()
     created: List[Path] = []
 
     # 1-6: Clean digital PDFs
@@ -125,29 +133,6 @@ def build_all(pdf_dir: Path = PDF_DIR, gt_dir: Path = GT_DIR) -> List[Path]:
                     )
                 ],
             ),
-            (
-                "inv_noisy_multipage_01.pdf",
-                "invoice",
-                "B",
-                True,
-                212,
-                [
-                    PageNoiseProfile(
-                        skew_deg=4.5,
-                        blur_ksize=3,
-                        add_border=True,
-                        gaussian_sigma=4.0,
-                        jpeg_quality=66,
-                    ),
-                    PageNoiseProfile(
-                        skew_deg=-5.0,
-                        speckle_prob=0.0025,
-                        contrast_alpha=0.80,
-                        perspective=True,
-                        jpeg_quality=66,
-                    ),
-                ],
-            ),
         ]
 
         for filename, doc_type, layout, multipage, seed, profiles in noisy_single_specs:
@@ -159,6 +144,33 @@ def build_all(pdf_dir: Path = PDF_DIR, gt_dir: Path = GT_DIR) -> List[Path]:
             degrade_pdf(clean_tmp, out_pdf, profiles=profiles, seed=seed)
             _write_gt(gt_dir / f"{out_pdf.stem}.json", make_noisy_ground_truth(clean_gt, filename))
             created.append(out_pdf)
+
+        # 12: inv_hybrid_multipage_01.pdf — page 1 clean digital, page 2 scanned noisy
+        hybrid_tmp = tmp_dir / "clean_inv_hybrid_multipage_01.pdf"
+        hybrid_clean = generate_single_pdf(
+            hybrid_tmp, doc_type="invoice", seed=212, layout="B", multipage=True
+        )
+        hybrid_pdf = pdf_dir / "inv_hybrid_multipage_01.pdf"
+        build_hybrid_pdf(
+            hybrid_tmp,
+            hybrid_pdf,
+            noisy_page_profiles={
+                1: PageNoiseProfile(
+                    skew_deg=-5.0,
+                    speckle_prob=0.0025,
+                    contrast_alpha=0.80,
+                    perspective=True,
+                    add_border=True,
+                    jpeg_quality=66,
+                )
+            },
+            seed=212,
+        )
+        _write_gt(
+            gt_dir / "inv_hybrid_multipage_01.json",
+            make_noisy_ground_truth(hybrid_clean, "inv_hybrid_multipage_01.pdf", condition="hybrid"),
+        )
+        created.append(hybrid_pdf)
 
         # 11: mixed_noisy_01.pdf — Invoice (2p, A) + BoE (1p, A) + PO (2p, A) = 5 pages
         mixed_tmp = tmp_dir / "clean_mixed_noisy_01.pdf"

@@ -33,6 +33,11 @@
         "inspection_status": 1,
         "remarks": 1
       },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-5900",
+        "carrier_name": "Martinez Logistics",
+        "shift_code": "SHIFT-B"
+      },
       "line_items": [
         {
           "item_code": "ITM-105",

@@ -49,6 +49,11 @@
         "payment_terms": 1,
         "bank_details": null
       },
+      "discovered_fields": {
+        "salesperson": "Barry Carr",
+        "project_code": "PRJ-736",
+        "customer_ref": "CUST-7750"
+      },
       "line_items": [
         {
           "description": "Shielded Power Cable 4-Core (50m)",

@@ -45,6 +45,11 @@
         "total_amount": 1,
         "approved_by": null
       },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-728",
+        "buyer_contact": "Jennifer Thompson"
+      },
       "line_items": [
         {
           "item_code": "ITM-103",
