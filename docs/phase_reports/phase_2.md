@@ -82,6 +82,68 @@ All commands below were run directly in `D:\Project\IntelliDocs` on the `Phase-2
       1 | text  |     0 |   +0.00 | False  |   902 | TAX INVOICE Original for Recipient Supplier: Boone, Kerr and Ryan ...
    ```
 
+6. **Inspector on `inv_noisy_01.pdf` (+7.0° skew corrected by -7.00°):**
+   ```text
+   .\.venv\Scripts\python.exe -m scripts.inspect_pages eval/dataset/pdfs/inv_noisy_01.pdf
+   File: eval\dataset\pdfs\inv_noisy_01.pdf (1 pages, 18690 ms)
+   Debug images (for image-mode pages): debug_out/inspect_inv_noisy_01/
+   ----------------------------------------------------------------------------------------------------
+   Page | Mode  | RotCW |  Deskew | Border | Chars | First 200 chars
+   ----------------------------------------------------------------------------------------------------
+      1 | image |     0 |   -7.00 | False  |   879 | TAXINVOICE Original for Recipient Supplier: Tax Invoice#: INV/26-1949 Hopkins,Lawson and Harding Invoice Date: 22/09/2026 52710RichardsonFalls,WestAshleymouth26997 Currency: INR GSTIN:19ERJSW0313O4ZY
+   ```
+
+7. **Inspector on `mixed_noisy_01.pdf` (5 scanned pages across Invoice, BoE, and PO with mixed rotations):**
+   ```text
+   .\.venv\Scripts\python.exe -m scripts.inspect_pages eval/dataset/pdfs/mixed_noisy_01.pdf
+   File: eval\dataset\pdfs\mixed_noisy_01.pdf (5 pages, 76564 ms)
+   Debug images (for image-mode pages): debug_out/inspect_mixed_noisy_01/
+   ----------------------------------------------------------------------------------------------------
+   Page | Mode  | RotCW |  Deskew | Border | Chars | First 200 chars
+   ----------------------------------------------------------------------------------------------------
+      1 | image |     0 |   -3.99 | True   |   811 | TAX INVOICE Original for Recipient Supplier: TaxInvoice #: INV/26-6467 Howard,AllenandEdwards Invoice Date: 12/10/2026 926CarlsonViaductApt.528,PortJennifer71223 Currency: INR GSTIN:27IYOXQ5564N3ZX Pa
+      2 | image |     0 |   +4.64 | False  |   556 | Invoice Line Items (Continued) Page2of 2 Description HSN/SAC Qty Unit UnitPrice Tax Amount IndustrialServoMotor2kW 8501 11 PCS 天4,250.00 18% 46,750.00 HeavyDutyPalletWrappingFilm 3920 3 ROLL 640.00 18
+      3 | image |   270 |   +0.00 | False  |   695 | BILLOFEXCHANGE BillNo:B0E-2026-608 For43,500.00（INR) Place of Issue:West Mary DateofIssue:22/07/2026 At120 days after sight of thisSoleBill of Exchange pay.toMorgan-Wright Bankororder thesum ofForty T
+      4 | image |   180 |   -3.50 | False  |   831 | PURCHASE ORDER PO Number: PO-2026-6723 Order Date: 11/01/2026 DeliveryDate: 30/01/2026 Currency: INR Payment Terms: Net30Days Requisition No: REQ-681 Department Code: DEPT-ENG Project Code: PRJ-749 Bu
+      5 | image |     0 |   -5.96 | True   |   408 | OrderLineItems(Continued) Page2of 2 Code Description Qty UOM Unit Price Amount ITM-101 IndustrialServoMotor2kW 6 PCS 4,250.00 天25,500.00 ITM-104 HydraulicControlValveHV-40 7 PCS 2,750.00 19,250.00 ITM
+   ```
+
+8. **Inspector on `inv_hybrid_multipage_01.pdf` (Page 1 clean digital `text` mode, Page 2 scanned `image` mode):**
+   ```text
+   .\.venv\Scripts\python.exe -m scripts.inspect_pages eval/dataset/pdfs/inv_hybrid_multipage_01.pdf
+   File: eval\dataset\pdfs\inv_hybrid_multipage_01.pdf (2 pages, 15322 ms)
+   Debug images (for image-mode pages): debug_out/inspect_inv_hybrid_multipage_01/
+   ----------------------------------------------------------------------------------------------------
+   Page | Mode  | RotCW |  Deskew | Border | Chars | First 200 chars
+   ----------------------------------------------------------------------------------------------------
+      1 | text  |     0 |   +0.00 | False  |   661 | INVOICE Inv No.: INV-27769 From: Bill To: Lynch-Williams Roberts-Jones 8220 Summers Trace, Danielleberg 12327 Tax ID: DE705108956 07404 Mark Ports, Phillipsside 69235 Issue Date: 10/02/2026 Currency:
+      2 | image |     0 |   +5.48 | True   |   463 | Invoice Line Items (Continued) Page2of2 Qty Unit Item Description Unit Rate Line Total 18 PCS IndustrialServoMotor2kW EUR.53.13 EUR956.34 16 SET CNC Precision Spindle Bearing EUR23.13 EUR370.08 11 SET
+   ```
+
+9. **OCR / Ingest ground-truth header coverage (`python -m scripts.ocr_check`):**
+   Checks every non-null ground-truth header value against its cited page text after removing whitespace, case, and punctuation. *(Note: Clean files score 88.3% rather than 100% because ground truth stores normalized ISO dates like `2026-10-07` and booleans `true`/`false`, while the PDF prints `07/10/2026` and `Yes`/`Signed`.)*
+
+   | File | Condition | Found | Total | Match % |
+   |---|---|---:|---:|---:|
+   | `boe_clean_01.pdf` | clean | 12 | 15 | 80.0% |
+   | `boe_noisy_01.pdf` | noisy | 11 | 14 | 78.6% |
+   | `grn_clean_01.pdf` | clean | 9 | 10 | 90.0% |
+   | `grn_noisy_01.pdf` | noisy | 9 | 10 | 90.0% |
+   | `inv_clean_01.pdf` | clean | 16 | 18 | 88.9% |
+   | `inv_clean_02.pdf` | clean | 13 | 14 | 92.9% |
+   | `inv_hybrid_multipage_01.pdf` | hybrid | 13 | 14 | 92.9% |
+   | `inv_noisy_01.pdf` | noisy | 16 | 17 | 94.1% |
+   | `mixed_clean_01.pdf` | clean | 34 | 38 | 89.5% |
+   | `mixed_noisy_01.pdf` | noisy | 41 | 48 | 85.4% |
+   | `po_clean_01.pdf` | clean | 14 | 16 | 87.5% |
+   | `po_noisy_01.pdf` | noisy | 13 | 15 | 86.7% |
+
+   - **Overall Clean (6 files):** `98 / 111` (`88.3%`)
+   - **Overall Noisy (5 files):** `90 / 104` (`86.5%`)
+   - **Overall Hybrid (1 file):** `13 / 14` (`92.9%`)
+   - **Noisy + Hybrid (6 files):** `103 / 118` (`87.3%`)
+   - **Elapsed:** `140.5s`
+
 ## 5. Decisions, trade-offs and deviations
 - **Disabling `use_cls` during orientation voting (deviation/refinement):** RapidOCR's default `use_cls=True` automatically flips upside-down text lines internally and detects vertical boxes, which caused `0°` and `180°` (and `90°`/`270°`) to have nearly identical raw confidence sums! Using `RapidOCR(use_cls=False)` and summing confidence over **horizontal boxes** (`width >= height`) reliably separates all four orientations.
 - **Border removal before deskew (minor pipeline order adjustment):** Running `remove_scanner_border` right after `detect_orientation` (before `deskew_image`) ensures the scanner's outer dark frame is still axis-aligned when cropped, and prevents `deskew_image` from replicating dark border wedges along the edges.
@@ -101,9 +163,10 @@ All commands below were run directly in `D:\Project\IntelliDocs` on the `Phase-2
    .\.venv\Scripts\python.exe -m scripts.inspect_pages eval/dataset/pdfs/inv_clean_01.pdf
    .\.venv\Scripts\python.exe -m scripts.inspect_pages eval/dataset/pdfs/grn_noisy_01.pdf
    ```
-3. Run the Phase 2 tests:
+3. Run the Phase 2 tests and the OCR ground-truth coverage check:
    ```powershell
    .\.venv\Scripts\python.exe -m pytest tests/test_ingest.py tests/test_preprocess.py -v
+   .\.venv\Scripts\python.exe -m scripts.ocr_check
    ```
 
 ## 8. Questions you should now be able to answer
