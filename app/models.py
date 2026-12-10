@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
@@ -105,3 +105,54 @@ class PageData(BaseModel):
     preprocessing: PreprocessingInfo = Field(default_factory=PreprocessingInfo)
     has_full_page_image: bool = False
     text_quality_poor: bool = False
+
+
+class ClassificationLabel(str, Enum):
+    """Allowed per-page document type labels returned by the classifier LLM."""
+
+    invoice = "invoice"
+    purchase_order = "purchase_order"
+    grn = "grn"
+    bill_of_exchange = "bill_of_exchange"
+    other = "other"
+
+
+class PageClassification(BaseModel):
+    """LLM classification decision for one PDF page."""
+
+    page: int
+    doc_type: ClassificationLabel
+    confidence: float
+    starts_new_document: bool
+    reason: str = ""
+
+
+class ClassificationResult(BaseModel):
+    """Structured LLM classification response across all pages in a PDF."""
+
+    pages: List[PageClassification]
+
+
+class PageClassificationVotes(BaseModel):
+    """Detailed per-page votes from LLM, keywords, and embedding profile."""
+
+    page: int
+    llm_type: str
+    llm_confidence: float
+    keyword_scores: Dict[str, float]
+    embedding_scores: Dict[str, float]
+    combined_scores: Dict[str, float]
+    final_type: str
+    type_confidence: float
+    starts_new_document: bool
+    reason: str = ""
+
+
+class DocumentGroup(BaseModel):
+    """Consecutive PDF pages grouped into a single logical business document."""
+
+    doc_index: int
+    doc_type: str
+    type_confidence: float
+    pages: List[PageData]
+    votes: List[PageClassificationVotes] = Field(default_factory=list)

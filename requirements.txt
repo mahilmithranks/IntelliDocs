@@ -13,3 +13,6 @@ numpy
 pillow
 rapidocr-onnxruntime
 chromadb
+google-genai
+tenacity
+diskcache
