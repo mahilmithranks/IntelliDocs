@@ -1,0 +1,280 @@
+{
+  "doc_type": "invoice",
+  "display_name": "Invoice",
+  "profile": "A commercial tax invoice or bill issued by a seller/vendor to a buyer requesting payment for goods or services. Contains an invoice number, invoice date, due date, vendor and buyer names, addresses, tax IDs (GSTIN/VAT/EIN), itemized line items with quantity, unit price, tax rate, and amount, plus subtotal, tax total, shipping, discount, total amount, amount due, payment terms, and bank details.",
+  "classification_keywords": [
+    ["tax invoice", 3],
+    ["invoice no", 3],
+    ["invoice number", 3],
+    ["inv no", 3],
+    ["invoice date", 2],
+    ["bill to", 1],
+    ["billed to", 1],
+    ["amount due", 2],
+    ["gstin", 1],
+    ["hsn/sac", 2],
+    ["subtotal", 1]
+  ],
+  "fields": [
+    {
+      "name": "invoice_number",
+      "section": "header",
+      "description": "Unique identifier of the invoice assigned by the seller",
+      "synonyms": ["Invoice No", "Inv No.", "Tax Invoice #", "Invoice #", "Bill No"],
+      "value_type": "string",
+      "format_hint": "alphanumeric, may contain - or /",
+      "validation_regex": "^[A-Za-z0-9][A-Za-z0-9\\-/]{2,30}$",
+      "required": true
+    },
+    {
+      "name": "invoice_date",
+      "section": "header",
+      "description": "Date on which the invoice was issued by the seller",
+      "synonyms": ["Invoice Date", "Issue Date", "Dated", "Bill Date", "Inv Date"],
+      "value_type": "date",
+      "format_hint": "DD/MM/YYYY, MM/DD/YYYY, or YYYY-MM-DD",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "due_date",
+      "section": "header",
+      "description": "Date by which payment for the invoice is due",
+      "synonyms": ["Due Date", "Payment Due", "Pay By", "Maturity Date"],
+      "value_type": "date",
+      "format_hint": "DD/MM/YYYY, MM/DD/YYYY, or YYYY-MM-DD",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "vendor_name",
+      "section": "header",
+      "description": "Legal or trading name of the seller issuing the invoice",
+      "synonyms": ["Supplier", "Vendor", "Seller", "From", "Remit To", "Billed By"],
+      "value_type": "string",
+      "format_hint": "company or person name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "vendor_address",
+      "section": "header",
+      "description": "Street and city address of the seller or vendor",
+      "synonyms": ["Supplier Address", "Vendor Address", "Seller Address", "From Address"],
+      "value_type": "text",
+      "format_hint": "multi-part street, city, postal code",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "vendor_tax_id",
+      "section": "header",
+      "description": "Tax registration number of the seller such as GSTIN, VAT ID, or EIN",
+      "synonyms": ["GSTIN", "Tax ID", "VAT No", "Vendor GSTIN", "Seller Tax Reg", "EIN"],
+      "value_type": "string",
+      "format_hint": "15-char GSTIN or VAT/EIN code",
+      "validation_regex": "^(\\d{2}[A-Z]{5}\\d{4}[A-Z]\\dZ[A-Z\\d]|[A-Z]{2}\\d{8,12}|EIN-?\\d{2}-?\\d{7})$",
+      "required": false
+    },
+    {
+      "name": "buyer_name",
+      "section": "header",
+      "description": "Legal or trading name of the customer or buyer being billed",
+      "synonyms": ["Bill To", "Billed To (Buyer)", "Customer", "Buyer Name", "Recipient"],
+      "value_type": "string",
+      "format_hint": "company or person name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "buyer_address",
+      "section": "header",
+      "description": "Billing street and city address of the buyer",
+      "synonyms": ["Buyer Address", "Billing Address", "Bill To Address", "Customer Address"],
+      "value_type": "text",
+      "format_hint": "multi-part street, city, postal code",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "buyer_tax_id",
+      "section": "header",
+      "description": "Tax registration number of the buyer such as Buyer GSTIN or VAT ID",
+      "synonyms": ["Buyer GSTIN", "Customer Tax ID", "Buyer VAT No", "Bill To GSTIN"],
+      "value_type": "string",
+      "format_hint": "15-char GSTIN or VAT/EIN code",
+      "validation_regex": "^(\\d{2}[A-Z]{5}\\d{4}[A-Z]\\dZ[A-Z\\d]|[A-Z]{2}\\d{8,12}|EIN-?\\d{2}-?\\d{7})$",
+      "required": false
+    },
+    {
+      "name": "po_reference",
+      "section": "header",
+      "description": "Purchase order reference number associated with this invoice",
+      "synonyms": ["P.O. Ref", "PO Reference", "Your PO", "Purchase Order No", "PO #"],
+      "value_type": "string",
+      "format_hint": "alphanumeric PO identifier",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "currency",
+      "section": "header",
+      "description": "Three-letter ISO currency code or currency symbol for the invoice amounts",
+      "synonyms": ["Currency", "Curr", "CCY", "Invoice Currency"],
+      "value_type": "currency",
+      "format_hint": "3-letter ISO code like INR, USD, EUR",
+      "validation_regex": "^[A-Z]{3}$",
+      "required": false
+    },
+    {
+      "name": "subtotal",
+      "section": "header",
+      "description": "Sum of line item amounts before taxes, discounts, and shipping",
+      "synonyms": ["Subtotal", "Sub Total", "Taxable Value", "Net Amount", "Items Total"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "tax_total",
+      "section": "header",
+      "description": "Total tax charged across the invoice such as GST or VAT",
+      "synonyms": ["Tax Total", "Total Tax", "GST Amount", "VAT Total", "Tax"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "discount_total",
+      "section": "header",
+      "description": "Total discount deducted from the invoice",
+      "synonyms": ["Discount", "Discount Total", "Less Discount", "Rebate"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "shipping_charges",
+      "section": "header",
+      "description": "Freight, delivery, or shipping fees added to the invoice",
+      "synonyms": ["Shipping", "Shipping Charges", "Freight", "Delivery Charges"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "total_amount",
+      "section": "header",
+      "description": "Final grand total payable on the invoice including taxes and charges",
+      "synonyms": ["Total Amount", "Grand Total", "Invoice Total", "Total Payable", "Total"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "amount_due",
+      "section": "header",
+      "description": "Outstanding balance remaining to be paid on the invoice",
+      "synonyms": ["Amount Due", "Balance Due", "Net Payable", "Outstanding Amount"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "payment_terms",
+      "section": "header",
+      "description": "Agreed payment schedule or credit terms for the invoice",
+      "synonyms": ["Payment Terms", "Terms", "Credit Terms", "Terms of Payment"],
+      "value_type": "string",
+      "format_hint": "e.g. Net 30 Days",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "bank_details",
+      "section": "header",
+      "description": "Seller bank name, account number, and IFSC/SWIFT routing details for remittance",
+      "synonyms": ["Bank Details", "Remittance Details", "Bank Account", "Wire Instructions"],
+      "value_type": "text",
+      "format_hint": "bank name, account number, IFSC/SWIFT",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "description",
+      "section": "line_item",
+      "description": "Name or description of the billed item or service row",
+      "synonyms": ["Description", "Item Description", "Particulars", "Goods / Services"],
+      "value_type": "string",
+      "format_hint": "item description text",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "hsn_sac_code",
+      "section": "line_item",
+      "description": "Harmonized System of Nomenclature or Services Accounting Code",
+      "synonyms": ["HSN/SAC", "HSN Code", "SAC Code", "HSN"],
+      "value_type": "string",
+      "format_hint": "4 to 8 digit numeric code",
+      "validation_regex": "^\\d{4,8}$",
+      "required": false
+    },
+    {
+      "name": "quantity",
+      "section": "line_item",
+      "description": "Quantity of units billed on the line item",
+      "synonyms": ["Qty", "Quantity", "Units", "No. of Units"],
+      "value_type": "decimal",
+      "format_hint": "numeric quantity",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "unit",
+      "section": "line_item",
+      "description": "Unit of measure for the line item quantity such as PCS, NOS, or ROLL",
+      "synonyms": ["Unit", "UOM", "Unit of Measure", "Measure"],
+      "value_type": "string",
+      "format_hint": "short unit code like PCS, NOS, SET",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "unit_price",
+      "section": "line_item",
+      "description": "Price per single unit before tax",
+      "synonyms": ["Unit Price", "Unit Rate", "Rate", "Price", "Rate/Unit"],
+      "value_type": "amount",
+      "format_hint": "monetary amount per unit",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "tax_rate",
+      "section": "line_item",
+      "description": "Tax percentage applied to this line item",
+      "synonyms": ["Tax", "Tax Rate", "GST %", "VAT %", "Tax %"],
+      "value_type": "percent",
+      "format_hint": "percentage such as 18% or 18",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "amount",
+      "section": "line_item",
+      "description": "Total monetary value for the line item (quantity multiplied by unit price)",
+      "synonyms": ["Amount", "Line Total", "Total", "Net Value", "Item Amount"],
+      "value_type": "amount",
+      "format_hint": "monetary amount with decimals",
+      "validation_regex": null,
+      "required": true
+    }
+  ]
+}

@@ -12,3 +12,4 @@ opencv-python-headless
 numpy
 pillow
 rapidocr-onnxruntime
+chromadb

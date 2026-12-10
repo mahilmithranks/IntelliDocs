@@ -1,0 +1,182 @@
+{
+  "doc_type": "bill_of_exchange",
+  "display_name": "Bill of Exchange",
+  "profile": "A negotiable trade-finance instrument (Bill of Exchange or Commercial Draft) in which the drawer unconditionally orders the drawee to pay a fixed sum of money to a payee on demand or at a determinable future maturity date. Contains bill number, issue date, place of issue, drawer, drawee, payee, amount in figures and words, currency, tenor (e.g. 90 days after sight), maturity date, place of payment, drawn-under LC reference, acceptance status, acceptor signature status, and endorsements. Has no line items.",
+  "classification_keywords": [
+    ["bill of exchange", 3],
+    ["commercial draft", 3],
+    ["sole bill of exchange", 3],
+    ["drawer", 2],
+    ["drawee", 2],
+    ["payee", 2],
+    ["tenor", 2],
+    ["after sight", 3],
+    ["at sight", 3],
+    ["maturity date", 2],
+    ["amount in words", 2],
+    ["acceptor signature", 2],
+    ["drawn under", 2]
+  ],
+  "fields": [
+    {
+      "name": "bill_number",
+      "section": "header",
+      "description": "Unique reference number of the Bill of Exchange or commercial draft",
+      "synonyms": ["Bill No", "Draft Ref #", "Bill Number", "Draft No", "BOE No"],
+      "value_type": "string",
+      "format_hint": "alphanumeric bill identifier",
+      "validation_regex": "^[A-Za-z0-9][A-Za-z0-9\\-/]{2,30}$",
+      "required": false
+    },
+    {
+      "name": "issue_date",
+      "section": "header",
+      "description": "Date on which the Bill of Exchange was drawn or issued",
+      "synonyms": ["Date of Issue", "Issue Date", "Bill Date", "Drawn Date"],
+      "value_type": "date",
+      "format_hint": "DD/MM/YYYY, MM/DD/YYYY, or YYYY-MM-DD",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "place_of_issue",
+      "section": "header",
+      "description": "City or place where the Bill of Exchange was issued",
+      "synonyms": ["Place of Issue", "Issued At", "City of Issue", "Place Drawn"],
+      "value_type": "string",
+      "format_hint": "city or location name",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "drawer",
+      "section": "header",
+      "description": "Party (maker/exporter/seller) who draws and signs the Bill of Exchange",
+      "synonyms": ["Drawer", "Drawer (Maker)", "Maker", "Drawn By"],
+      "value_type": "string",
+      "format_hint": "company or person name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "drawee",
+      "section": "header",
+      "description": "Party (payer/importer/buyer) ordered to pay the Bill of Exchange",
+      "synonyms": ["Drawee", "Drawee (Payer)", "Payer", "To (Drawee)", "Acceptor"],
+      "value_type": "string",
+      "format_hint": "company or bank name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "payee",
+      "section": "header",
+      "description": "Beneficiary or bank to whose order the sum is payable",
+      "synonyms": ["Payee", "Pay To", "Beneficiary", "Pay to the Order Of"],
+      "value_type": "string",
+      "format_hint": "bank or beneficiary name",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "amount_figures",
+      "section": "header",
+      "description": "Numeric sum payable written in digits/figures",
+      "synonyms": ["Amount in Figures", "Amount (Figures)", "For", "Draft Amount", "Sum Payable"],
+      "value_type": "amount",
+      "format_hint": "monetary amount in digits",
+      "validation_regex": null,
+      "required": true
+    },
+    {
+      "name": "amount_words",
+      "section": "header",
+      "description": "Sum payable spelled out in words",
+      "synonyms": ["Amount in Words", "Amount (Words)", "Sum in Words", "The Sum Of"],
+      "value_type": "text",
+      "format_hint": "English words stating amount and currency",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "currency",
+      "section": "header",
+      "description": "Three-letter ISO currency code of the draft amount",
+      "synonyms": ["Currency", "Curr", "CCY"],
+      "value_type": "currency",
+      "format_hint": "3-letter ISO code like INR, USD, EUR",
+      "validation_regex": "^[A-Z]{3}$",
+      "required": true
+    },
+    {
+      "name": "tenor",
+      "section": "header",
+      "description": "Payment time term such as at sight or N days after sight",
+      "synonyms": ["Tenor", "Usance", "Payment Term", "Days After Sight", "At"],
+      "value_type": "string",
+      "format_hint": "e.g. 90 days after sight, at sight",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "maturity_date",
+      "section": "header",
+      "description": "Exact due or maturity date when the bill becomes payable",
+      "synonyms": ["Maturity Date", "Due Date", "Payable On", "Settlement Date"],
+      "value_type": "date",
+      "format_hint": "DD/MM/YYYY, MM/DD/YYYY, or YYYY-MM-DD",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "place_of_payment",
+      "section": "header",
+      "description": "City or bank location where payment is to be made",
+      "synonyms": ["Place of Payment", "Payable At", "Payment Location", "Domicile"],
+      "value_type": "string",
+      "format_hint": "city or bank location",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "drawn_under_reference",
+      "section": "header",
+      "description": "Letter of Credit (LC) or contract number under which the draft is drawn",
+      "synonyms": ["Drawn Under LC", "Drawn Under", "LC Reference", "Credit No", "Contract Ref"],
+      "value_type": "string",
+      "format_hint": "LC or contract reference code",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "acceptance_status",
+      "section": "header",
+      "description": "Whether the drawee has accepted the bill of exchange",
+      "synonyms": ["Acceptance Status", "Status", "Accepted Status"],
+      "value_type": "string",
+      "format_hint": "e.g. Accepted, Pending Acceptance",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "acceptor_signature_present",
+      "section": "header",
+      "description": "Whether an acceptor signature is present or signed on the draft",
+      "synonyms": ["Acceptor Signature Present", "Acceptor Signature", "Signed by Acceptor"],
+      "value_type": "boolean",
+      "format_hint": "Yes/No or Signed/Unsigned",
+      "validation_regex": null,
+      "required": false
+    },
+    {
+      "name": "endorsements",
+      "section": "header",
+      "description": "Any transfer endorsements or pay-to-order notes on the draft",
+      "synonyms": ["Endorsements", "Endorsed To", "Transfer Endorsement"],
+      "value_type": "text",
+      "format_hint": "endorsement text if present",
+      "validation_regex": null,
+      "required": false
+    }
+  ]
+}
