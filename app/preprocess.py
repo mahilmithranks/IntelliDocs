@@ -78,7 +78,7 @@ def _rotate_90_cw(bgr: np.ndarray, degrees_cw: int) -> np.ndarray:
 
 
 def detect_orientation(bgr: np.ndarray) -> Tuple[np.ndarray, int]:
-    """Detect upright 0/90/180/270 rotation via RapidOCR horizontal-box confidence."""
+    """Detect upright 0/90/180/270 rotation, short-circuiting if 0 deg is clearly upright."""
     small = cap_longest_side(bgr, max_side=ORIENT_DOWNSCALE_SIDE)
     ocr = _get_ocr_orientation()
 
@@ -90,9 +90,12 @@ def detect_orientation(bgr: np.ndarray) -> Tuple[np.ndarray, int]:
         res, _ = ocr(candidate)
         if not res:
             score = 0.0
+            horiz_count = 0
+            mean_conf = 0.0
         else:
             horiz_conf = 0.0
             total_conf = 0.0
+            horiz_count = 0
             for item in res:
                 pts, _text, conf = item[0], item[1], float(item[2])
                 xs = [p[0] for p in pts]
@@ -102,11 +105,22 @@ def detect_orientation(bgr: np.ndarray) -> Tuple[np.ndarray, int]:
                 total_conf += conf
                 if bw >= bh:
                     horiz_conf += conf
+                    horiz_count += 1
             score = horiz_conf + 0.01 * total_conf
+            mean_conf = total_conf / len(res)
 
         if score > best_score:
             best_score = score
             best_deg = deg
+
+        # Fast-path: when 0 deg has plenty of high-confidence horizontal lines, skip 90/180/270
+        if (
+            deg == 0
+            and len(res) >= 8
+            and (horiz_count / len(res)) >= 0.80
+            and mean_conf >= 0.88
+        ):
+            return bgr, 0
 
     if best_deg == 0:
         return bgr, 0
