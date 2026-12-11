@@ -1,0 +1,349 @@
+{
+  "file": "mixed_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV/25-4033",
+        "invoice_date": "2026-02-24",
+        "due_date": "2026-03-26",
+        "vendor_name": "Hess, Velasquez and Navarro",
+        "vendor_address": "6758 Callahan Unions Suite 617, Port Michele 50213",
+        "vendor_tax_id": "33VMNWU3128M1ZW",
+        "buyer_name": "Cooper and Sons",
+        "buyer_address": "447 White Estates Apt. 024, Michaelfort 67171",
+        "buyer_tax_id": "24EKVSZ2848P3ZN",
+        "po_reference": "PO-2026-228",
+        "currency": "INR",
+        "subtotal": "202740.00",
+        "tax_total": "36493.20",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "239683.20",
+        "amount_due": "239683.20",
+        "payment_terms": "Net 15 Days",
+        "bank_details": "HDFC Bank, A/C 4311964986, IFSC HDFC0000748"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": 2,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": 2
+      },
+      "discovered_fields": {
+        "salesperson": "Michelle Graham",
+        "project_code": "PRJ-644",
+        "customer_ref": "CUST-7402",
+        "e_way_bill_no": "EWB-81197739"
+      },
+      "line_items": [
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": "8504",
+          "quantity": "9",
+          "unit": "UNIT",
+          "unit_price": "9400.00",
+          "tax_rate": "18%",
+          "amount": "84600.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": "9031",
+          "quantity": "7",
+          "unit": "PCS",
+          "unit_price": "890.00",
+          "tax_rate": "18%",
+          "amount": "6230.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "3",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "1440.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": "8501",
+          "quantity": "4",
+          "unit": "PCS",
+          "unit_price": "4250.00",
+          "tax_rate": "18%",
+          "amount": "17000.00"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": "8481",
+          "quantity": "13",
+          "unit": "PCS",
+          "unit_price": "2750.00",
+          "tax_rate": "18%",
+          "amount": "35750.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "10",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "18500.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": "3920",
+          "quantity": "8",
+          "unit": "ROLL",
+          "unit_price": "640.00",
+          "tax_rate": "18%",
+          "amount": "5120.00"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": "7307",
+          "quantity": "13",
+          "unit": "NOS",
+          "unit_price": "320.00",
+          "tax_rate": "18%",
+          "amount": "4160.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": "8412",
+          "quantity": "6",
+          "unit": "PCS",
+          "unit_price": "2190.00",
+          "tax_rate": "18%",
+          "amount": "13140.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "3",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "16800.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "document_type": "bill_of_exchange",
+      "pages": [
+        3
+      ],
+      "fields": {
+        "bill_number": "BOE-2026-438",
+        "issue_date": "2026-06-20",
+        "place_of_issue": "New Sheilabury",
+        "drawer": "Thompson, Arroyo and Chung",
+        "drawee": "Mccormick Inc",
+        "payee": "Sandoval-Nelson Bank",
+        "amount_figures": "16000.00",
+        "amount_words": "Sixteen Thousand Indian Rupees Only",
+        "currency": "INR",
+        "tenor": "120 days after sight",
+        "maturity_date": "2026-10-18",
+        "place_of_payment": "Lake Amber",
+        "drawn_under_reference": "LC-35616",
+        "acceptance_status": "Pending Acceptance",
+        "acceptor_signature_present": "false",
+        "endorsements": null
+      },
+      "field_pages": {
+        "bill_number": 3,
+        "issue_date": 3,
+        "place_of_issue": 3,
+        "drawer": 3,
+        "drawee": 3,
+        "payee": 3,
+        "amount_figures": 3,
+        "amount_words": 3,
+        "currency": 3,
+        "tenor": 3,
+        "maturity_date": 3,
+        "place_of_payment": 3,
+        "drawn_under_reference": 3,
+        "acceptance_status": 3,
+        "acceptor_signature_present": 3,
+        "endorsements": null
+      },
+      "discovered_fields": {
+        "protest_instructions": "Protest if Dishonored",
+        "bank_branch_code": "BR-972",
+        "customer_ref": "CUST-5709"
+      },
+      "line_items": [],
+      "line_item_pages": []
+    },
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        4,
+        5
+      ],
+      "fields": {
+        "po_number": "PO-2026-1757",
+        "po_date": "2026-01-15",
+        "buyer_name": "Johnson Inc",
+        "buyer_address": "159 Mark Bypass Apt. 367, Rebeccatown 58044",
+        "supplier_name": "Ramirez-Shah",
+        "supplier_address": "71572 Watkins Plains Apt. 887, Davidport 32968",
+        "bill_to": "159 Mark Bypass Apt. 367, Rebeccatown 58044",
+        "ship_to": "Warehouse 4, East Amy Industrial Park",
+        "delivery_date": "2026-01-27",
+        "payment_terms": "50% Advance, 50% on Delivery",
+        "incoterms": null,
+        "currency": "INR",
+        "requisition_number": "REQ-417",
+        "subtotal": "271900.00",
+        "tax_total": "48942.00",
+        "total_amount": "320842.00",
+        "approved_by": "Melissa Stewart"
+      },
+      "field_pages": {
+        "po_number": 4,
+        "po_date": 4,
+        "buyer_name": 4,
+        "buyer_address": 4,
+        "supplier_name": 4,
+        "supplier_address": 4,
+        "bill_to": 4,
+        "ship_to": 4,
+        "delivery_date": 4,
+        "payment_terms": 4,
+        "incoterms": null,
+        "currency": 4,
+        "requisition_number": 4,
+        "subtotal": 5,
+        "tax_total": 5,
+        "total_amount": 5,
+        "approved_by": 5
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-657",
+        "buyer_contact": "Margaret Hill"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-110",
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "20",
+          "uom": "ROLL",
+          "unit_price": "640.00",
+          "amount": "12800.00"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "20",
+          "uom": "SET",
+          "unit_price": "6200.00",
+          "amount": "124000.00"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "13",
+          "uom": "BOX",
+          "unit_price": "480.00",
+          "amount": "6240.00"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "6",
+          "uom": "PCS",
+          "unit_price": "4250.00",
+          "amount": "25500.00"
+        },
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "9",
+          "uom": "PCS",
+          "unit_price": "2750.00",
+          "amount": "24750.00"
+        },
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "12",
+          "uom": "ROLL",
+          "unit_price": "1420.00",
+          "amount": "17040.00"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "10",
+          "uom": "PCS",
+          "unit_price": "890.00",
+          "amount": "8900.00"
+        },
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "19",
+          "uom": "SET",
+          "unit_price": "1850.00",
+          "amount": "35150.00"
+        },
+        {
+          "item_code": "ITM-108",
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "8",
+          "uom": "PCS",
+          "unit_price": "2190.00",
+          "amount": "17520.00"
+        }
+      ],
+      "line_item_pages": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -238,6 +238,20 @@ def _draw_kv_block(
     return cur_y
 
 
+def _truncate_table_text(
+    c: canvas.Canvas,
+    text: str,
+    font_name: str,
+    font_size: float,
+    col_width: float,
+) -> str:
+    """Truncate a table cell string identically to _draw_table when wider than col_width - 8."""
+    out = text
+    while c.stringWidth(out, font_name, font_size) > col_width - 8 and len(out) > 4:
+        out = out[:-4] + "..."
+    return out
+
+
 def _draw_table(
     c: canvas.Canvas,
     x: float,
@@ -281,9 +295,7 @@ def _draw_table(
         c.setFont(_FONT_REG, font_size)
         cx = x
         for idx, (cell, w) in enumerate(zip(row, col_widths)):
-            text = cell
-            while c.stringWidth(text, _FONT_REG, font_size) > w - 8 and len(text) > 4:
-                text = text[:-4] + "..."
+            text = _truncate_table_text(c, cell, _FONT_REG, font_size, w)
             if idx in right_align_cols:
                 c.drawRightString(cx + w - 5, cur_y - row_h + 6, text)
             else:
@@ -800,6 +812,17 @@ def draw_invoice(
 
     c.showPage()
 
+    # Ground truth must record only what is visually printed on the PDF:
+    # Layout B omits the Tax column, and narrow table cells may be ellipsis-truncated.
+    desc_w = 185 if layout == "A" else (235 if layout == "B" else 192)
+    gt_items: List[Dict[str, Any]] = []
+    for it in items:
+        gt_row = dict(it)
+        gt_row["description"] = _truncate_table_text(c, str(it["description"]), _FONT_REG, 8.5, desc_w)
+        if layout == "B":
+            gt_row["tax_rate"] = None
+        gt_items.append(gt_row)
+
     return GeneratedDocument(
         doc_type="invoice",
         num_pages=2 if multipage else 1,
@@ -809,7 +832,7 @@ def draw_invoice(
             "fields": f,
             "field_pages": field_pages,
             "discovered_fields": data["discovered_fields"],
-            "line_items": items,
+            "line_items": gt_items,
             "line_item_pages": line_item_pages,
         },
     )
@@ -1094,6 +1117,15 @@ def draw_purchase_order(
         app_lbl = "Authorized By" if layout == "C" else "Approved By"
         c.drawString(MARGIN, y - 10, f"{app_lbl}: {approved_by}")
 
+    po_desc_w = 198 if layout == "C" else 200
+    gt_items = [
+        {
+            **it,
+            "description": _truncate_table_text(c, str(it["description"]), _FONT_REG, 8.5, po_desc_w),
+        }
+        for it in items
+    ]
+
     c.showPage()
     return GeneratedDocument(
         doc_type="purchase_order",
@@ -1104,7 +1136,7 @@ def draw_purchase_order(
             "fields": fields,
             "field_pages": field_pages,
             "discovered_fields": discovered_po,
-            "line_items": items,
+            "line_items": gt_items,
             "line_item_pages": line_item_pages,
         },
     )
@@ -1302,6 +1334,17 @@ def draw_grn(
         c.setFont(_FONT_REG, 9)
         c.drawString(MARGIN + 58, y - 22, remarks)
 
+    grn_desc_w = 150 if layout == "C" else 156
+    grn_rem_w = 58 if layout == "C" else 70
+    gt_items = [
+        {
+            **it,
+            "description": _truncate_table_text(c, str(it["description"]), _FONT_REG, 8.5, grn_desc_w),
+            "remarks": _truncate_table_text(c, str(it["remarks"]), _FONT_REG, 8.5, grn_rem_w),
+        }
+        for it in items
+    ]
+
     c.showPage()
     return GeneratedDocument(
         doc_type="grn",
@@ -1312,8 +1355,8 @@ def draw_grn(
             "fields": fields,
             "field_pages": field_pages,
             "discovered_fields": discovered_grn,
-            "line_items": items,
-            "line_item_pages": [1] * len(items),
+            "line_items": gt_items,
+            "line_item_pages": [1] * len(gt_items),
         },
     )
 

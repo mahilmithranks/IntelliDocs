@@ -61,7 +61,7 @@
           "quantity": "18",
           "unit": "ROLL",
           "unit_price": "17.75",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "319.50"
         },
         {
@@ -70,7 +70,7 @@
           "quantity": "18",
           "unit": "NOS",
           "unit_price": "70.00",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "1260.00"
         },
         {
@@ -79,7 +79,7 @@
           "quantity": "6",
           "unit": "ROLL",
           "unit_price": "8.00",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "48.00"
         }
       ],

@@ -1,0 +1,80 @@
+{
+  "file": "grn_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "grn",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-551",
+        "grn_date": "2026-04-04",
+        "po_reference": "PO-2026-3411",
+        "supplier_name": "Rodriguez, Lam and Soto",
+        "supplier_invoice_number": "SINV-5290",
+        "delivery_note_number": "DN-613",
+        "received_by": "Alexis Leblanc",
+        "warehouse_location": "WH-Central Dock 2",
+        "vehicle_number": "MH-12-AB-1426",
+        "inspection_status": "Passed",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 1,
+        "grn_date": 1,
+        "po_reference": 1,
+        "supplier_name": 1,
+        "supplier_invoice_number": 1,
+        "delivery_note_number": 1,
+        "received_by": 1,
+        "warehouse_location": 1,
+        "vehicle_number": 1,
+        "inspection_status": 1,
+        "remarks": 1
+      },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-3384",
+        "carrier_name": "Ray Logistics",
+        "shift_code": "SHIFT-A"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "ordered_quantity": "9",
+          "received_quantity": "9",
+          "accepted_quantity": "8",
+          "rejected_quantity": "1",
+          "uom": "PCS",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "ordered_quantity": "12",
+          "received_quantity": "11",
+          "accepted_quantity": "11",
+          "rejected_quantity": "0",
+          "uom": "BOX",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-110",
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "ordered_quantity": "9",
+          "received_quantity": "9",
+          "accepted_quantity": "9",
+          "rejected_quantity": "0",
+          "uom": "ROLL",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

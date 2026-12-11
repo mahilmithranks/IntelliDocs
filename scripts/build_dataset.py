@@ -33,47 +33,54 @@ def build_all(
     gt_dir: Path = GT_DIR,
     seed_offset: int = 0,
     holdout_layouts: bool = False,
+    gt_only: bool = False,
 ) -> List[Path]:
-    """Generate all 12 sample PDFs and their matching ground-truth JSON files."""
-    pdf_dir.mkdir(parents=True, exist_ok=True)
+    """Generate all 12 sample PDFs (unless gt_only=True) and matching ground-truth JSONs."""
     gt_dir.mkdir(parents=True, exist_ok=True)
-    for stale in [pdf_dir / "inv_noisy_multipage_01.pdf", gt_dir / "inv_noisy_multipage_01.json"]:
-        if stale.exists():
-            stale.unlink()
+    if not gt_only:
+        pdf_dir.mkdir(parents=True, exist_ok=True)
+        stale_pdf = pdf_dir / "inv_noisy_multipage_01.pdf"
+        if stale_pdf.exists():
+            stale_pdf.unlink()
+    stale_gt = gt_dir / "inv_noisy_multipage_01.json"
+    if stale_gt.exists():
+        stale_gt.unlink()
     created: List[Path] = []
 
-    # 1-6: Clean digital PDFs
-    clean_single_specs = [
-        ("inv_clean_01.pdf", "invoice", "C" if holdout_layouts else "A", False, 101 + seed_offset),
-        ("inv_clean_02.pdf", "invoice", "C" if holdout_layouts else "B", False, 102 + seed_offset),
-        ("po_clean_01.pdf", "purchase_order", "C" if holdout_layouts else "A", False, 103 + seed_offset),
-        ("grn_clean_01.pdf", "grn", "C" if holdout_layouts else "A", False, 104 + seed_offset),
-        ("boe_clean_01.pdf", "bill_of_exchange", "C" if holdout_layouts else "A", False, 105 + seed_offset),
-    ]
-    for filename, doc_type, layout, multipage, seed in clean_single_specs:
-        out_pdf = pdf_dir / filename
-        gt = generate_single_pdf(out_pdf, doc_type=doc_type, seed=seed, layout=layout, multipage=multipage)
-        _write_gt(gt_dir / f"{out_pdf.stem}.json", gt)
-        created.append(out_pdf)
-
-    # 6: mixed_clean_01.pdf — Invoice (2p) + PO (1p) + GRN (1p) = 4 pages
-    mixed_clean_pdf = pdf_dir / "mixed_clean_01.pdf"
-    mixed_clean_gt = generate_mixed_pdf(
-        mixed_clean_pdf,
-        specs=[
-            ("invoice", "C" if holdout_layouts else "B", True),
-            ("purchase_order", "C" if holdout_layouts else "B", False),
-            ("grn", "C" if holdout_layouts else "B", False),
-        ],
-        seed=106 + seed_offset,
-    )
-    _write_gt(gt_dir / "mixed_clean_01.json", mixed_clean_gt)
-    created.append(mixed_clean_pdf)
-
-    # 7-12: Noisy image-only & hybrid PDFs
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
+        target_pdf_dir = (tmp_dir / "pdfs") if gt_only else pdf_dir
+        target_pdf_dir.mkdir(parents=True, exist_ok=True)
 
+        # 1-6: Clean digital PDFs
+        clean_single_specs = [
+            ("inv_clean_01.pdf", "invoice", "C" if holdout_layouts else "A", False, 101 + seed_offset),
+            ("inv_clean_02.pdf", "invoice", "C" if holdout_layouts else "B", False, 102 + seed_offset),
+            ("po_clean_01.pdf", "purchase_order", "C" if holdout_layouts else "A", False, 103 + seed_offset),
+            ("grn_clean_01.pdf", "grn", "C" if holdout_layouts else "A", False, 104 + seed_offset),
+            ("boe_clean_01.pdf", "bill_of_exchange", "C" if holdout_layouts else "A", False, 105 + seed_offset),
+        ]
+        for filename, doc_type, layout, multipage, seed in clean_single_specs:
+            out_pdf = target_pdf_dir / filename
+            gt = generate_single_pdf(out_pdf, doc_type=doc_type, seed=seed, layout=layout, multipage=multipage)
+            _write_gt(gt_dir / f"{out_pdf.stem}.json", gt)
+            created.append(pdf_dir / filename)
+
+        # 6: mixed_clean_01.pdf — Invoice (2p) + PO (1p) + GRN (1p) = 4 pages
+        mixed_clean_pdf = target_pdf_dir / "mixed_clean_01.pdf"
+        mixed_clean_gt = generate_mixed_pdf(
+            mixed_clean_pdf,
+            specs=[
+                ("invoice", "C" if holdout_layouts else "B", True),
+                ("purchase_order", "C" if holdout_layouts else "B", False),
+                ("grn", "C" if holdout_layouts else "B", False),
+            ],
+            seed=106 + seed_offset,
+        )
+        _write_gt(gt_dir / "mixed_clean_01.json", mixed_clean_gt)
+        created.append(pdf_dir / "mixed_clean_01.pdf")
+
+        # 7-12: Noisy image-only & hybrid PDFs
         if holdout_layouts:
             noisy_single_specs = [
                 (
@@ -219,10 +226,10 @@ def build_all(
             clean_gt = generate_single_pdf(
                 clean_tmp, doc_type=doc_type, seed=seed, layout=layout, multipage=multipage
             )
-            out_pdf = pdf_dir / filename
-            degrade_pdf(clean_tmp, out_pdf, profiles=profiles, seed=seed)
-            _write_gt(gt_dir / f"{out_pdf.stem}.json", make_noisy_ground_truth(clean_gt, filename))
-            created.append(out_pdf)
+            if not gt_only:
+                degrade_pdf(clean_tmp, target_pdf_dir / filename, profiles=profiles, seed=seed)
+            _write_gt(gt_dir / f"{Path(filename).stem}.json", make_noisy_ground_truth(clean_gt, filename))
+            created.append(pdf_dir / filename)
 
         # 12: inv_hybrid_multipage_01.pdf — page 1 clean digital, page 2 scanned noisy
         hybrid_seed = 212 + seed_offset
@@ -234,37 +241,37 @@ def build_all(
             layout="C" if holdout_layouts else "B",
             multipage=True,
         )
-        hybrid_pdf = pdf_dir / "inv_hybrid_multipage_01.pdf"
-        hybrid_profile = (
-            PageNoiseProfile(
-                skew_deg=6.2,
-                speckle_prob=0.003,
-                contrast_alpha=0.74,
-                blur_ksize=3,
-                add_border=True,
-                jpeg_quality=60,
+        if not gt_only:
+            hybrid_profile = (
+                PageNoiseProfile(
+                    skew_deg=6.2,
+                    speckle_prob=0.003,
+                    contrast_alpha=0.74,
+                    blur_ksize=3,
+                    add_border=True,
+                    jpeg_quality=60,
+                )
+                if holdout_layouts
+                else PageNoiseProfile(
+                    skew_deg=-5.0,
+                    speckle_prob=0.0025,
+                    contrast_alpha=0.80,
+                    perspective=True,
+                    add_border=True,
+                    jpeg_quality=66,
+                )
             )
-            if holdout_layouts
-            else PageNoiseProfile(
-                skew_deg=-5.0,
-                speckle_prob=0.0025,
-                contrast_alpha=0.80,
-                perspective=True,
-                add_border=True,
-                jpeg_quality=66,
+            build_hybrid_pdf(
+                hybrid_tmp,
+                target_pdf_dir / "inv_hybrid_multipage_01.pdf",
+                noisy_page_profiles={1: hybrid_profile},
+                seed=hybrid_seed,
             )
-        )
-        build_hybrid_pdf(
-            hybrid_tmp,
-            hybrid_pdf,
-            noisy_page_profiles={1: hybrid_profile},
-            seed=hybrid_seed,
-        )
         _write_gt(
             gt_dir / "inv_hybrid_multipage_01.json",
             make_noisy_ground_truth(hybrid_clean, "inv_hybrid_multipage_01.pdf", condition="hybrid"),
         )
-        created.append(hybrid_pdf)
+        created.append(pdf_dir / "inv_hybrid_multipage_01.pdf")
 
         # 11: mixed_noisy_01.pdf
         mixed_noisy_seed = 211 + seed_offset
@@ -278,30 +285,30 @@ def build_all(
             ],
             seed=mixed_noisy_seed,
         )
-        mixed_profiles = (
-            [
-                PageNoiseProfile(skew_deg=-5.5, blur_ksize=3, gaussian_sigma=4.5, jpeg_quality=62),
-                PageNoiseProfile(rot90_clockwise=90, skew_deg=4.0, contrast_alpha=0.75, jpeg_quality=62),
-                PageNoiseProfile(rot90_clockwise=270, speckle_prob=0.0035, add_border=True, jpeg_quality=60),
-                PageNoiseProfile(skew_deg=6.5, perspective=True, gaussian_sigma=4.0, jpeg_quality=62),
-                PageNoiseProfile(rot90_clockwise=180, skew_deg=-4.0, blur_ksize=3, jpeg_quality=60),
-            ]
-            if holdout_layouts
-            else [
-                PageNoiseProfile(skew_deg=4.0, add_border=True, gaussian_sigma=4.0, jpeg_quality=68),
-                PageNoiseProfile(skew_deg=-4.5, blur_ksize=3, perspective=True, jpeg_quality=68),
-                PageNoiseProfile(rot90_clockwise=90, speckle_prob=0.003, jpeg_quality=68),
-                PageNoiseProfile(rot90_clockwise=180, contrast_alpha=0.76, skew_deg=3.5, jpeg_quality=66),
-                PageNoiseProfile(skew_deg=6.0, add_border=True, blur_ksize=3, jpeg_quality=66),
-            ]
-        )
-        mixed_noisy_pdf = pdf_dir / "mixed_noisy_01.pdf"
-        degrade_pdf(mixed_tmp, mixed_noisy_pdf, profiles=mixed_profiles, seed=mixed_noisy_seed)
+        if not gt_only:
+            mixed_profiles = (
+                [
+                    PageNoiseProfile(skew_deg=-5.5, blur_ksize=3, gaussian_sigma=4.5, jpeg_quality=62),
+                    PageNoiseProfile(rot90_clockwise=90, skew_deg=4.0, contrast_alpha=0.75, jpeg_quality=62),
+                    PageNoiseProfile(rot90_clockwise=270, speckle_prob=0.0035, add_border=True, jpeg_quality=60),
+                    PageNoiseProfile(skew_deg=6.5, perspective=True, gaussian_sigma=4.0, jpeg_quality=62),
+                    PageNoiseProfile(rot90_clockwise=180, skew_deg=-4.0, blur_ksize=3, jpeg_quality=60),
+                ]
+                if holdout_layouts
+                else [
+                    PageNoiseProfile(skew_deg=4.0, add_border=True, gaussian_sigma=4.0, jpeg_quality=68),
+                    PageNoiseProfile(skew_deg=-4.5, blur_ksize=3, perspective=True, jpeg_quality=68),
+                    PageNoiseProfile(rot90_clockwise=90, speckle_prob=0.003, jpeg_quality=68),
+                    PageNoiseProfile(rot90_clockwise=180, contrast_alpha=0.76, skew_deg=3.5, jpeg_quality=66),
+                    PageNoiseProfile(skew_deg=6.0, add_border=True, blur_ksize=3, jpeg_quality=66),
+                ]
+            )
+            degrade_pdf(mixed_tmp, target_pdf_dir / "mixed_noisy_01.pdf", profiles=mixed_profiles, seed=mixed_noisy_seed)
         _write_gt(
             gt_dir / "mixed_noisy_01.json",
             make_noisy_ground_truth(mixed_clean, "mixed_noisy_01.pdf"),
         )
-        created.append(mixed_noisy_pdf)
+        created.append(pdf_dir / "mixed_noisy_01.pdf")
 
     return created
 
@@ -316,6 +323,11 @@ def main() -> None:
         default=Path("eval/dataset"),
         help="Output dataset root containing pdfs/ and ground_truth/.",
     )
+    parser.add_argument(
+        "--gt-only",
+        action="store_true",
+        help="Regenerate ONLY ground-truth JSON files without modifying existing PDFs.",
+    )
     args = parser.parse_args()
 
     out_pdf_dir = args.out / "pdfs"
@@ -326,8 +338,10 @@ def main() -> None:
         gt_dir=out_gt_dir,
         seed_offset=args.seed,
         holdout_layouts=use_holdout,
+        gt_only=args.gt_only,
     )
-    print(f"Generated {len(paths)} PDFs in {out_pdf_dir} and {len(paths)} ground-truth files in {out_gt_dir}:")
+    mode_lbl = "ground-truth-only" if args.gt_only else "PDFs + ground-truth"
+    print(f"Generated ({mode_lbl}) for {len(paths)} docs in {out_gt_dir}:")
     for p in paths:
         print(f"  - {p.name}")
 

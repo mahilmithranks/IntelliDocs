@@ -62,7 +62,7 @@
           "quantity": "13",
           "unit": "PCS",
           "unit_price": "53.13",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "690.69"
         },
         {
@@ -71,7 +71,7 @@
           "quantity": "4",
           "unit": "UNIT",
           "unit_price": "117.50",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "470.00"
         },
         {
@@ -80,7 +80,7 @@
           "quantity": "11",
           "unit": "PCS",
           "unit_price": "11.13",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "122.43"
         },
         {
@@ -89,7 +89,7 @@
           "quantity": "13",
           "unit": "SET",
           "unit_price": "23.13",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "300.69"
         },
         {
@@ -98,7 +98,7 @@
           "quantity": "12",
           "unit": "BOX",
           "unit_price": "6.00",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "72.00"
         },
         {
@@ -107,7 +107,7 @@
           "quantity": "7",
           "unit": "NOS",
           "unit_price": "4.00",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "28.00"
         },
         {
@@ -116,7 +116,7 @@
           "quantity": "6",
           "unit": "NOS",
           "unit_price": "70.00",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "420.00"
         },
         {
@@ -125,7 +125,7 @@
           "quantity": "15",
           "unit": "ROLL",
           "unit_price": "8.00",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "120.00"
         },
         {
@@ -134,7 +134,7 @@
           "quantity": "4",
           "unit": "SET",
           "unit_price": "77.50",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "310.00"
         },
         {
@@ -143,7 +143,7 @@
           "quantity": "3",
           "unit": "PCS",
           "unit_price": "27.38",
-          "tax_rate": "10%",
+          "tax_rate": null,
           "amount": "82.14"
         }
       ],

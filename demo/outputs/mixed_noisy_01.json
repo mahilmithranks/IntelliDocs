@@ -1,0 +1,1870 @@
+{
+  "request_id": "be2b739594f7",
+  "filename": "mixed_noisy_01.pdf",
+  "num_pages": 5,
+  "processing_ms": 56900,
+  "timings_ms": {
+    "ingest": 6,
+    "preprocess": 54557,
+    "classify": 1378,
+    "extract": 901,
+    "guardrails": 58
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "image",
+      "rotation_applied": 0,
+      "deskew_angle": -3.99,
+      "border_cropped": true,
+      "document_index": 0
+    },
+    {
+      "page": 2,
+      "mode": "image",
+      "rotation_applied": 0,
+      "deskew_angle": 4.64,
+      "border_cropped": false,
+      "document_index": 0
+    },
+    {
+      "page": 3,
+      "mode": "image",
+      "rotation_applied": 270,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 1
+    },
+    {
+      "page": 4,
+      "mode": "image",
+      "rotation_applied": 180,
+      "deskew_angle": -3.5,
+      "border_cropped": false,
+      "document_index": 2
+    },
+    {
+      "page": 5,
+      "mode": "image",
+      "rotation_applied": 0,
+      "deskew_angle": -5.96,
+      "border_cropped": true,
+      "document_index": 2
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "invoice",
+      "type_confidence": 0.8867,
+      "pages": [
+        1,
+        2
+      ],
+      "needs_review": false,
+      "fields": {
+        "invoice_number": {
+          "value": "INV/26-6467",
+          "normalized_value": "INV/26-6467",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax Invoice #: INV/26-6467",
+          "bbox": [
+            0.6748,
+            0.1095,
+            0.762,
+            0.1215
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "invoice_date": {
+          "value": "12/10/2026",
+          "normalized_value": "2026-10-12",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Invoice Date: 12/10/2026",
+          "bbox": [
+            0.6733,
+            0.125,
+            0.7555,
+            0.1385
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "due_date": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "vendor_name": {
+          "value": "Howard, Allen and Edwards",
+          "normalized_value": "Howard, Allen and Edwards",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Howard, Allen and Edwards",
+          "bbox": [
+            0.0765,
+            0.124,
+            0.3066,
+            0.138
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_address": {
+          "value": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
+          "normalized_value": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 1,
+          "evidence": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
+          "bbox": [
+            0.0765,
+            0.1415,
+            0.3888,
+            0.153
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_tax_id": {
+          "value": "27IYOXQ5564N3ZX",
+          "normalized_value": "27IYOXQ5564N3ZX",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 1,
+          "evidence": "GSTIN: 27IYOXQ5564N3ZX",
+          "bbox": [
+            0.0772,
+            0.154,
+            0.248,
+            0.166
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Winters and Sons",
+          "normalized_value": "Winters and Sons",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Winters and Sons",
+          "bbox": [
+            0.0765,
+            0.297,
+            0.2173,
+            0.31
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "78916 Lewis Gateway, Kennedyville 86818",
+          "normalized_value": "78916 Lewis Gateway, Kennedyville 86818",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 1,
+          "evidence": "78916 Lewis Gateway, Kennedyville 86818",
+          "bbox": [
+            0.0758,
+            0.311,
+            0.3424,
+            0.3245
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_tax_id": {
+          "value": "29RNFTJ2469F8Z7",
+          "normalized_value": "29RNFTJ2469F8Z7",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Buyer GSTIN: 29RNFTJ2469F8Z7",
+          "bbox": [
+            0.0772,
+            0.3255,
+            0.2795,
+            0.337
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-778",
+          "normalized_value": "PO-2026-778",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "P.O. Ref: PO-2026-778",
+          "bbox": [
+            0.6741,
+            0.1745,
+            0.7663,
+            0.1865
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "currency": {
+          "value": "INR",
+          "normalized_value": "INR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: INR",
+          "bbox": [
+            0.6726,
+            0.1415,
+            0.7034,
+            0.155
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "subtotal": {
+          "value": "3,53,200.00",
+          "normalized_value": "353200.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Subtotal: 3,53,200.00",
+          "bbox": [
+            0.8168,
+            0.263,
+            0.8996,
+            0.2765
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "63,576.00",
+          "normalized_value": "63576.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Tax Total: 63,576.00",
+          "bbox": [
+            0.8289,
+            0.28,
+            0.8989,
+            0.2925
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "discount_total": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "shipping_charges": {
+          "value": "450.00",
+          "normalized_value": "450.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Shipping: 450.00",
+          "bbox": [
+            0.8465,
+            0.297,
+            0.8996,
+            0.309
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "total_amount": {
+          "value": "4,17,226.00",
+          "normalized_value": "417226.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Total Amount: 4,17,226.00",
+          "bbox": [
+            0.8069,
+            0.314,
+            0.8982,
+            0.326
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_due": {
+          "value": "4,17,226.00",
+          "normalized_value": "417226.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "AmountDue: 4,17,226.00",
+          "bbox": [
+            0.8069,
+            0.314,
+            0.8982,
+            0.326
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "Net 15 Days",
+          "normalized_value": "Net 15 Days",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "PaymentTerms: Net 15 Days",
+          "bbox": [
+            0.6733,
+            0.157,
+            0.7584,
+            0.173
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bank_details": {
+          "value": "HDFC Bank, A/C 6354753650, IFSC HDFC0000376",
+          "normalized_value": "HDFC Bank, A/C 6354753650, IFSC HDFC0000376",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Bank Details: HDFC Bank, A/C 6354753650, IFSC HDFC0000376",
+          "bbox": [
+            0.2143,
+            0.36,
+            0.5078,
+            0.37
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        }
+      },
+      "discovered_fields": {
+        "salesperson": {
+          "value": "Brenda Smith",
+          "normalized_value": "Brenda Smith",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Salesperson: Brenda Smith",
+          "bbox": [
+            0.6748,
+            0.191,
+            0.767,
+            0.203
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-263",
+          "normalized_value": "PRJ-263",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Project Code: PRJ-263",
+          "bbox": [
+            0.6733,
+            0.2065,
+            0.7312,
+            0.2205
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-6767",
+          "normalized_value": "CUST-6767",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "CustomerRef: CUST-6767",
+          "bbox": [
+            0.6748,
+            0.224,
+            0.7513,
+            0.236
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "e_way_bill_no": {
+          "value": "EWB-73593970",
+          "normalized_value": "EWB-73593970",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "E-Way Bill No: EWB-73593970",
+          "bbox": [
+            0.6748,
+            0.2405,
+            0.7777,
+            0.252
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 0.9668,
+          "evidence": "Shielded Power Cable 4-Core (50m) 8544 18 ROLL ₹1,420.00 18% ₹25,560.00",
+          "cells": {
+            "description": "Shielded Power Cable 4-Core (50m)",
+            "hsn_sac_code": "8544",
+            "quantity": "18",
+            "unit": "ROLL",
+            "unit_price": "1,420.00",
+            "tax_rate": "18%",
+            "amount": "25,560.00"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 0.9654,
+          "evidence": "Optical Proximity Sensor M18 9031 8 PCS ₹890.00 18% ₹7,120.00",
+          "cells": {
+            "description": "Optical Proximity Sensor M18",
+            "hsn_sac_code": "9031",
+            "quantity": "8",
+            "unit": "PCS",
+            "unit_price": "890.00",
+            "tax_rate": "18%",
+            "amount": "7,120.00"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 0.9654,
+          "evidence": "PLC I/O Expansion Module 8537 10 NOS ₹5,600.00 18% ₹56,000.00",
+          "cells": {
+            "description": "PLC I/O Expansion Module",
+            "hsn_sac_code": "8537",
+            "quantity": "10",
+            "unit": "NOS",
+            "unit_price": "5,600.00",
+            "tax_rate": "18%",
+            "amount": "56,000.00"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 0.9611,
+          "evidence": "VFD Drive 5.5HP Three Phase 8504 9 UNIT ₹9,400.00 18% ₹84,600.00",
+          "cells": {
+            "description": "VFD Drive 5.5HP Three Phase",
+            "hsn_sac_code": "8504",
+            "quantity": "9",
+            "unit": "UNIT",
+            "unit_price": "9,400.00",
+            "tax_rate": "18%",
+            "amount": "84,600.00"
+          }
+        },
+        {
+          "row": 5,
+          "page": 1,
+          "confidence": 0.9705,
+          "evidence": "CNC Precision Spindle Bearing 8482 15 SET 1,850.00 18% ₹27,750.00",
+          "cells": {
+            "description": "CNC Precision Spindle Bearing",
+            "hsn_sac_code": "8482",
+            "quantity": "15",
+            "unit": "SET",
+            "unit_price": "1,850.00",
+            "tax_rate": "18%",
+            "amount": "27,750.00"
+          }
+        },
+        {
+          "row": 6,
+          "page": 2,
+          "confidence": 0.9657,
+          "evidence": "Industrial Servo Motor 2kW 8501 11 PCS ₹4,250.00 18% ₹46,750.00",
+          "cells": {
+            "description": "Industrial Servo Motor 2kW",
+            "hsn_sac_code": "8501",
+            "quantity": "11",
+            "unit": "PCS",
+            "unit_price": "4,250.00",
+            "tax_rate": "18%",
+            "amount": "46,750.00"
+          }
+        },
+        {
+          "row": 7,
+          "page": 2,
+          "confidence": 0.9704,
+          "evidence": "Heavy Duty Pallet Wrapping Film 3920 3 ROLL 640.00 18% ₹1,920.00",
+          "cells": {
+            "description": "Heavy Duty Pallet Wrapping Film",
+            "hsn_sac_code": "3920",
+            "quantity": "3",
+            "unit": "ROLL",
+            "unit_price": "640.00",
+            "tax_rate": "18%",
+            "amount": "1,920.00"
+          }
+        },
+        {
+          "row": 8,
+          "page": 2,
+          "confidence": 0.975,
+          "evidence": "Pneumatic Actuator Cylinder 63mm 8412 10 PCS 2,190.00 18% 21,900.00",
+          "cells": {
+            "description": "Pneumatic Actuator Cylinder 63mm",
+            "hsn_sac_code": "8412",
+            "quantity": "10",
+            "unit": "PCS",
+            "unit_price": "2,190.00",
+            "tax_rate": "18%",
+            "amount": "21,900.00"
+          }
+        },
+        {
+          "row": 9,
+          "page": 2,
+          "confidence": 0.9661,
+          "evidence": "Thermal Transfer Barcode Labels 4821 15 BOX ₹480.00 18% ₹7,200.00",
+          "cells": {
+            "description": "Thermal Transfer Barcode Labels",
+            "hsn_sac_code": "4821",
+            "quantity": "15",
+            "unit": "BOX",
+            "unit_price": "480.00",
+            "tax_rate": "18%",
+            "amount": "7,200.00"
+          }
+        },
+        {
+          "row": 10,
+          "page": 2,
+          "confidence": 0.9702,
+          "evidence": "Safety Light Curtain Pair 8536 12 SET 6,200.00 18% ₹74,400.00",
+          "cells": {
+            "description": "Safety Light Curtain Pair",
+            "hsn_sac_code": "8536",
+            "quantity": "12",
+            "unit": "SET",
+            "unit_price": "6,200.00",
+            "tax_rate": "18%",
+            "amount": "74,400.00"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 10 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=353200.00 vs subtotal=353200.00"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "353200.00 + 63576.00 - 0.00 + 450.00 = 417226.00 vs total_amount=417226.00"
+          }
+        ]
+      },
+      "warnings": [
+        "Page 1 was deskewed by -3.99 degrees",
+        "Page 2 was deskewed by +4.64 degrees"
+      ]
+    },
+    {
+      "document_index": 1,
+      "document_type": "bill_of_exchange",
+      "type_confidence": 0.9275,
+      "pages": [
+        3
+      ],
+      "needs_review": false,
+      "fields": {
+        "bill_number": {
+          "value": "BOE-2026-608",
+          "normalized_value": "BOE-2026-608",
+          "confidence": 0.9895,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Bill No: BOE-2026-608",
+          "bbox": [
+            0.1025,
+            0.1065,
+            0.2822,
+            0.121
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 0.9737,
+            "evidence_score": 0.9474,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "issue_date": {
+          "value": "22/07/2026",
+          "normalized_value": "2026-07-22",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Date of Issue: 22/07/2026",
+          "bbox": [
+            0.7164,
+            0.129,
+            0.8982,
+            0.142
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "place_of_issue": {
+          "value": "West Mary",
+          "normalized_value": "West Mary",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Place of Issue: West Mary",
+          "bbox": [
+            0.1004,
+            0.1265,
+            0.2836,
+            0.143
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawer": {
+          "value": "Hardy, Little and Atkinson",
+          "normalized_value": "Hardy, Little and Atkinson",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Drawer: Hardy, Little and Atkinson",
+          "bbox": [
+            0.3444,
+            0.3065,
+            0.5311,
+            0.3215
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawee": {
+          "value": "Hill PLC",
+          "normalized_value": "Hill PLC",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Drawee: Hill PLC",
+          "bbox": [
+            0.343,
+            0.3255,
+            0.4038,
+            0.3395
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payee": {
+          "value": "Morgan-Wright Bank",
+          "normalized_value": "Morgan-Wright Bank",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Payee: Morgan-Wright Bank",
+          "bbox": [
+            0.1011,
+            0.1605,
+            0.884,
+            0.1775
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_figures": {
+          "value": "₹43,500.00",
+          "normalized_value": "43500.00",
+          "confidence": 0.9778,
+          "status": "ok",
+          "page": 3,
+          "evidence": "For ₹43,500.00 (INR)",
+          "bbox": [
+            0.732,
+            0.1075,
+            0.8975,
+            0.121
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 0.9445,
+            "evidence_score": 0.8889,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_words": {
+          "value": "Forty Three Thousand Five Hundred Indian Rupees Only",
+          "normalized_value": "Forty Three Thousand Five Hundred Indian Rupees Only",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Amount in Words: Forty Three Thousand Five Hundred Indian Rupees Only",
+          "bbox": [
+            0.3437,
+            0.2685,
+            0.7405,
+            0.284
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "currency": {
+          "value": "INR",
+          "normalized_value": "INR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Currency: INR",
+          "bbox": [
+            0.732,
+            0.1075,
+            0.8975,
+            0.121
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tenor": {
+          "value": "120 days after sight",
+          "normalized_value": "120 days after sight",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Tenor: 120 days after sight",
+          "bbox": [
+            0.1011,
+            0.1605,
+            0.884,
+            0.1775
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "maturity_date": {
+          "value": "19/11/2026",
+          "normalized_value": "2026-11-19",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Maturity Date: 19/11/2026",
+          "bbox": [
+            0.3437,
+            0.2305,
+            0.4321,
+            0.2455
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "place_of_payment": {
+          "value": "Erikfort",
+          "normalized_value": "Erikfort",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Place of Payment: Erikfort",
+          "bbox": [
+            0.343,
+            0.3635,
+            0.4017,
+            0.3775
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawn_under_reference": {
+          "value": "LC-89902",
+          "normalized_value": "LC-89902",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Drawn Under LC: LC-89902",
+          "bbox": [
+            0.3437,
+            0.4205,
+            0.4158,
+            0.434
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "acceptance_status": {
+          "value": "Accepted",
+          "normalized_value": "Accepted",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Acceptance Status: Accepted",
+          "bbox": [
+            0.3373,
+            0.382,
+            0.4173,
+            0.3975
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "acceptor_signature_present": {
+          "value": "Yes",
+          "normalized_value": "true",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Acceptor Signature Present: Yes",
+          "bbox": [
+            0.3416,
+            0.4005,
+            0.384,
+            0.417
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "endorsements": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        }
+      },
+      "discovered_fields": {
+        "protest_instructions": {
+          "value": "Protest if Dishonored",
+          "normalized_value": "Protest if Dishonored",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Protest Instructions: Protest if Dishonored",
+          "bbox": [
+            0.3444,
+            0.44,
+            0.4979,
+            0.453
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "bank_branch_code": {
+          "value": "BR-169",
+          "normalized_value": "BR-169",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Bank Branch Code: BR-169",
+          "bbox": [
+            0.3423,
+            0.458,
+            0.4003,
+            0.4725
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-9008",
+          "normalized_value": "CUST-9008",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 3,
+          "evidence": "Customer Ref: CUST-9008",
+          "bbox": [
+            0.3416,
+            0.4775,
+            0.4293,
+            0.4925
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "amount_figures_matches_words",
+            "passed": true,
+            "detail": "amount_figures=43500.00 vs amount_words=43500.00"
+          },
+          {
+            "name": "maturity_after_issue_date",
+            "passed": true,
+            "detail": "maturity_date=2026-11-19 vs issue_date=2026-07-22"
+          }
+        ]
+      },
+      "warnings": [
+        "Page 3 was rotated 270 degrees clockwise to upright"
+      ]
+    },
+    {
+      "document_index": 2,
+      "document_type": "purchase_order",
+      "type_confidence": 0.7889,
+      "pages": [
+        4,
+        5
+      ],
+      "needs_review": false,
+      "fields": {
+        "po_number": {
+          "value": "PO-2026-6723",
+          "normalized_value": "PO-2026-6723",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "PO Number: PO-2026-6723",
+          "bbox": [
+            0.2617,
+            0.117,
+            0.3571,
+            0.1285
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_date": {
+          "value": "11/01/2026",
+          "normalized_value": "2026-01-11",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Order Date: 11/01/2026",
+          "bbox": [
+            0.261,
+            0.1325,
+            0.338,
+            0.1445
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Mcdaniel-Davila",
+          "normalized_value": "Mcdaniel-Davila",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Mcdaniel-Davila",
+          "bbox": [
+            0.0919,
+            0.2885,
+            0.2115,
+            0.3015
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "3983 Jones Bypass, Kelseyshire 91199",
+          "normalized_value": "3983 Jones Bypass, Kelseyshire 91199",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 4,
+          "evidence": "3983 Jones Bypass, Kelseyshire 91199",
+          "bbox": [
+            0.0919,
+            0.303,
+            0.3218,
+            0.316
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_name": {
+          "value": "Tapia, Blair and Hill",
+          "normalized_value": "Tapia, Blair and Hill",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Tapia, Blair and Hill",
+          "bbox": [
+            0.5149,
+            0.289,
+            0.6591,
+            0.3025
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_address": {
+          "value": "416 Margaret Trafficway Apt. 697, Jasonview 04114",
+          "normalized_value": "416 Margaret Trafficway Apt. 697, Jasonview 04114",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 4,
+          "evidence": "416 Margaret Trafficway Apt. 697, Jasonview 04114",
+          "bbox": [
+            0.5141,
+            0.303,
+            0.8267,
+            0.316
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bill_to": {
+          "value": "3983 Jones Bypass, Kelseyshire 91199",
+          "normalized_value": "3983 Jones Bypass, Kelseyshire 91199",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Bill To: 3983 Jones Bypass, Kelseyshire 91199",
+          "bbox": [
+            0.0919,
+            0.303,
+            0.3218,
+            0.316
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "ship_to": {
+          "value": "Warehouse 5, Port Dustinborough Industrial Park",
+          "normalized_value": "Warehouse 5, Port Dustinborough Industrial Park",
+          "confidence": 0.98,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Ship To: Warehouse 5, Port Dustinborough Industrial Park",
+          "bbox": [
+            0.1796,
+            0.326,
+            0.4809,
+            0.3395
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "delivery_date": {
+          "value": "30/01/2026",
+          "normalized_value": "2026-01-30",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Delivery Date: 30/01/2026",
+          "bbox": [
+            0.2595,
+            0.1475,
+            0.3395,
+            0.1625
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "Net 30 Days",
+          "normalized_value": "Net 30 Days",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Payment Terms: Net 30 Days",
+          "bbox": [
+            0.2588,
+            0.1795,
+            0.343,
+            0.195
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "incoterms": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "currency": {
+          "value": "INR",
+          "normalized_value": "INR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Currency: INR",
+          "bbox": [
+            0.2603,
+            0.1655,
+            0.2885,
+            0.177
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "requisition_number": {
+          "value": "REQ-681",
+          "normalized_value": "REQ-681",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Requisition No: REQ-681",
+          "bbox": [
+            0.2617,
+            0.197,
+            0.3204,
+            0.209
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "subtotal": {
+          "value": "1,44,420.00",
+          "normalized_value": "144420.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 5,
+          "evidence": "Subtotal: 1,44,420.00",
+          "bbox": [
+            0.8409,
+            0.222,
+            0.9276,
+            0.2355
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "25,995.60",
+          "normalized_value": "25995.60",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 5,
+          "evidence": "Tax Total: 25,995.60",
+          "bbox": [
+            0.853,
+            0.24,
+            0.9269,
+            0.252
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "total_amount": {
+          "value": "1,70,415.60",
+          "normalized_value": "170415.60",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 5,
+          "evidence": "Total Amount: 1,70,415.60",
+          "bbox": [
+            0.828,
+            0.2565,
+            0.9276,
+            0.27
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "approved_by": {
+          "value": "Mark Alexander",
+          "normalized_value": "Mark Alexander",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 5,
+          "evidence": "Approved By: Mark Alexander",
+          "bbox": [
+            0.0738,
+            0.2865,
+            0.2781,
+            0.301
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        }
+      },
+      "discovered_fields": {
+        "department_code": {
+          "value": "DEPT-ENG",
+          "normalized_value": "DEPT-ENG",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Department Code: DEPT-ENG",
+          "bbox": [
+            0.2603,
+            0.212,
+            0.3317,
+            0.226
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-749",
+          "normalized_value": "PRJ-749",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Project Code: PRJ-749",
+          "bbox": [
+            0.2603,
+            0.2285,
+            0.3175,
+            0.242
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "buyer_contact": {
+          "value": "Catherine Dunn",
+          "normalized_value": "Catherine Dunn",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 4,
+          "evidence": "Buyer Contact: Catherine Dunn",
+          "bbox": [
+            0.2617,
+            0.2445,
+            0.3642,
+            0.2565
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 4,
+          "confidence": 0.9906,
+          "evidence": "ITM-109 Optical Proximity Sensor M18 11 PCS ₹890.00 ₹9,790.00",
+          "cells": {
+            "item_code": "ITM-109",
+            "description": "Optical Proximity Sensor M18",
+            "quantity": "11",
+            "uom": "PCS",
+            "unit_price": "890.00",
+            "amount": "9,790.00"
+          }
+        },
+        {
+          "row": 2,
+          "page": 4,
+          "confidence": 0.9911,
+          "evidence": "ITM-103 CNC Precision Spindle Bearing 9 SET ₹1,850.00 ₹16,650.00",
+          "cells": {
+            "item_code": "ITM-103",
+            "description": "CNC Precision Spindle Bearing",
+            "quantity": "9",
+            "uom": "SET",
+            "unit_price": "1,850.00",
+            "amount": "16,650.00"
+          }
+        },
+        {
+          "row": 3,
+          "page": 4,
+          "confidence": 0.9911,
+          "evidence": "ITM-107 Thermal Transfer Barcode Labels 11 BOX ₹480.00 ₹5,280.00",
+          "cells": {
+            "item_code": "ITM-107",
+            "description": "Thermal Transfer Barcode Labels",
+            "quantity": "11",
+            "uom": "BOX",
+            "unit_price": "480.00",
+            "amount": "5,280.00"
+          }
+        },
+        {
+          "row": 4,
+          "page": 4,
+          "confidence": 0.9916,
+          "evidence": "ITM-108 Pneumatic Actuator Cylinder 63mm 11 PCS ₹2,190.00 ₹24,090.00",
+          "cells": {
+            "item_code": "ITM-108",
+            "description": "Pneumatic Actuator Cylinder 63mm",
+            "quantity": "11",
+            "uom": "PCS",
+            "unit_price": "2,190.00",
+            "amount": "24,090.00"
+          }
+        },
+        {
+          "row": 5,
+          "page": 4,
+          "confidence": 0.9908,
+          "evidence": "ITM-111 VFD Drive 5.5HP Three Phase 3 UNIT ₹9,400.00 ₹28,200.00",
+          "cells": {
+            "item_code": "ITM-111",
+            "description": "VFD Drive 5.5HP Three Phase",
+            "quantity": "3",
+            "uom": "UNIT",
+            "unit_price": "9,400.00",
+            "amount": "28,200.00"
+          }
+        },
+        {
+          "row": 6,
+          "page": 4,
+          "confidence": 0.8347,
+          "evidence": "ITM-101 Industrial Servo Motor 2kW 6 PCS ₹4,250.00 ₹25,500.00",
+          "cells": {
+            "item_code": "ITM-101",
+            "description": "Industrial Servo Motor 2kW",
+            "quantity": "6",
+            "uom": "PCS",
+            "unit_price": "4,250.00",
+            "amount": "25,500.00"
+          }
+        },
+        {
+          "row": 7,
+          "page": 4,
+          "confidence": 0.8154,
+          "evidence": "ITM-104 Hydraulic Control Valve HV-40 7 PCS ₹2,750.00 ₹19,250.00",
+          "cells": {
+            "item_code": "ITM-104",
+            "description": "Hydraulic Control Valve HV-40",
+            "quantity": "7",
+            "uom": "PCS",
+            "unit_price": "2,750.00",
+            "amount": "19,250.00"
+          }
+        },
+        {
+          "row": 8,
+          "page": 4,
+          "confidence": 0.8037,
+          "evidence": "ITM-102 Stainless Steel Flange 50mm 9 NOS ₹320.00 ₹2,880.00",
+          "cells": {
+            "item_code": "ITM-102",
+            "description": "Stainless Steel Flange 50mm",
+            "quantity": "9",
+            "uom": "NOS",
+            "unit_price": "320.00",
+            "amount": "2,880.00"
+          }
+        },
+        {
+          "row": 9,
+          "page": 4,
+          "confidence": 0.7991,
+          "evidence": "ITM-105 Shielded Power Cable 4-Core (50m) 9 ROLL ₹1,420.00 ₹12,780.00",
+          "cells": {
+            "item_code": "ITM-105",
+            "description": "Shielded Power Cable 4-Core (50m)",
+            "quantity": "9",
+            "uom": "ROLL",
+            "unit_price": "1,420.00",
+            "amount": "12,780.00"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 9 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=144420.00 vs subtotal=144420.00"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "144420.00 + 25995.60 - 0.00 + 0.00 = 170415.60 vs total_amount=170415.60"
+          },
+          {
+            "name": "delivery_date_after_po_date",
+            "passed": true,
+            "detail": "delivery_date=2026-01-30 vs po_date=2026-01-11"
+          }
+        ]
+      },
+      "warnings": [
+        "Page 4 was rotated 180 degrees clockwise to upright",
+        "Page 4 was deskewed by -3.50 degrees",
+        "Page 5 was deskewed by -5.96 degrees",
+        "Field 'subtotal': page_corrected from 4 to 5.",
+        "Field 'tax_total': page_corrected from 4 to 5.",
+        "Field 'total_amount': page_corrected from 4 to 5.",
+        "Field 'approved_by': page_corrected from 4 to 5."
+      ]
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

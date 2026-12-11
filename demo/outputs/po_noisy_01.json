@@ -1,0 +1,583 @@
+{
+  "request_id": "a7cd7c76cfe7",
+  "filename": "po_noisy_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 9729,
+  "timings_ms": {
+    "ingest": 2,
+    "preprocess": 8979,
+    "classify": 505,
+    "extract": 224,
+    "guardrails": 19
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "image",
+      "rotation_applied": 0,
+      "deskew_angle": 3.44,
+      "border_cropped": true,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "purchase_order",
+      "type_confidence": 0.8764,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "po_number": {
+          "value": "PO-2026-1915",
+          "normalized_value": "PO-2026-1915",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "P.O. #: PO-2026-1915",
+          "bbox": [
+            0.7514,
+            0.076,
+            0.9207,
+            0.089
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_date": {
+          "value": "05/17/2026",
+          "normalized_value": "2026-05-17",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "P.O. Date: 05/17/2026",
+          "bbox": [
+            0.2607,
+            0.105,
+            0.3386,
+            0.117
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Fox-Gonzalez",
+          "normalized_value": "Fox-Gonzalez",
+          "confidence": 0.9266,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Buyer:\nFox-Gonzalez",
+          "bbox": [
+            0.0879,
+            0.262,
+            0.19,
+            0.2755
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 0.9166,
+            "evidence_score": 0.8333,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "974 Cooper Fall Apt. 348, South Kevin 34606",
+          "normalized_value": "974 Cooper Fall Apt. 348, South Kevin 34606",
+          "confidence": 0.96,
+          "status": "ok",
+          "page": 1,
+          "evidence": "974 Cooper Fall Apt. 348, South Kevin 34606",
+          "bbox": [
+            0.0864,
+            0.2755,
+            0.3643,
+            0.2905
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_name": {
+          "value": "Harris, Mendez and Thomas",
+          "normalized_value": "Harris, Mendez and Thomas",
+          "confidence": 0.8968,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Supplier / Vendor:\nHarris, Mendez and Thomas",
+          "bbox": [
+            0.5171,
+            0.2625,
+            0.7279,
+            0.2755
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 0.8421,
+            "evidence_score": 0.6842,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_address": {
+          "value": "09753 Margaret Forest Apt. 049, East Juliehaven 61951",
+          "normalized_value": "09753 Margaret Forest Apt. 049, East Juliehaven 61951",
+          "confidence": 0.96,
+          "status": "ok",
+          "page": 1,
+          "evidence": "09753 Margaret Forest Apt. 049, East Juliehaven 61951",
+          "bbox": [
+            0.515,
+            0.2755,
+            0.8564,
+            0.29
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bill_to": {
+          "value": "974 Cooper Fall Apt. 348, South Kevin 34606",
+          "normalized_value": "974 Cooper Fall Apt. 348, South Kevin 34606",
+          "confidence": 0.96,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bill To: 974 Cooper Fall Apt. 348, South Kevin 34606",
+          "bbox": [
+            0.0864,
+            0.2755,
+            0.3643,
+            0.2905
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "ship_to": {
+          "value": "Warehouse 5, Michaelbury Industrial Park",
+          "normalized_value": "Warehouse 5, Michaelbury Industrial Park",
+          "confidence": 0.96,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Ship To: Warehouse 5, Michaelbury Industrial Park",
+          "bbox": [
+            0.1771,
+            0.2995,
+            0.4364,
+            0.3135
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "delivery_date": {
+          "value": "06/05/2026",
+          "normalized_value": "2026-06-05",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Expected Delivery: 06/05/2026",
+          "bbox": [
+            0.26,
+            0.121,
+            0.34,
+            0.133
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "50% Advance, 50% on Delivery",
+          "normalized_value": "50% Advance, 50% on Delivery",
+          "confidence": 0.945,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Terms: 50% Advance, 50% on Delivery",
+          "bbox": null,
+          "source": "schema",
+          "checks": {
+            "value_score": 0.9583,
+            "grounding": 0.9625,
+            "evidence_score": 0.9667,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "incoterms": {
+          "value": "DDP",
+          "normalized_value": "DDP",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Incoterms: DDP",
+          "bbox": [
+            0.2593,
+            0.169,
+            0.2936,
+            0.182
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "currency": {
+          "value": "USD",
+          "normalized_value": "USD",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: USD",
+          "bbox": [
+            0.26,
+            0.1375,
+            0.2929,
+            0.1485
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "requisition_number": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "subtotal": {
+          "value": "$2,027.18",
+          "normalized_value": "2027.18",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Subtotal: $2,027.18",
+          "bbox": [
+            0.85,
+            0.4935,
+            0.9193,
+            0.507
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "$162.17",
+          "normalized_value": "162.17",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax Total: $162.17",
+          "bbox": [
+            0.8571,
+            0.5105,
+            0.9186,
+            0.524
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "total_amount": {
+          "value": "$2,189.35",
+          "normalized_value": "2189.35",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Total Amount: $2,189.35",
+          "bbox": [
+            0.8414,
+            0.5265,
+            0.9179,
+            0.541
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "approved_by": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        }
+      },
+      "discovered_fields": {
+        "department_code": {
+          "value": "DEPT-ENG",
+          "normalized_value": "DEPT-ENG",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Department Code: DEPT-ENG",
+          "bbox": [
+            0.2593,
+            0.185,
+            0.3343,
+            0.1985
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-728",
+          "normalized_value": "PRJ-728",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Project Code: PRJ-728",
+          "bbox": [
+            0.2593,
+            0.2015,
+            0.315,
+            0.2135
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "buyer_contact": {
+          "value": "Jennifer Thompson",
+          "normalized_value": "Jennifer Thompson",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Buyer Contact: Jennifer Thompson",
+          "bbox": [
+            0.2586,
+            0.2175,
+            0.3879,
+            0.231
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "CNC Precision Spindle Bearing ITM-103 SET 15 $23.13 $346.95",
+          "cells": {
+            "description": "CNC Precision Spindle Bearing",
+            "item_code": "ITM-103",
+            "uom": "SET",
+            "quantity": "15",
+            "unit_price": "$23.13",
+            "amount": "$346.95"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 0.9895,
+          "evidence": "Industrial Servo Motor 2kW ITM-101 PCS 12 $53.13 $637.56",
+          "cells": {
+            "description": "Industrial Servo Motor 2kW",
+            "item_code": "ITM-101",
+            "uom": "PCS",
+            "quantity": "12",
+            "unit_price": "$53.13",
+            "amount": "$637.56"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "Thermal Transfer Barcode Labels ITM-107 BOX 15 $6.00 $90.00",
+          "cells": {
+            "description": "Thermal Transfer Barcode Labels",
+            "item_code": "ITM-107",
+            "uom": "BOX",
+            "quantity": "15",
+            "unit_price": "$6.00",
+            "amount": "$90.00"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "Safety Light Curtain Pair ITM-112 SET 11 $77.50 $852.50",
+          "cells": {
+            "description": "Safety Light Curtain Pair",
+            "item_code": "ITM-112",
+            "uom": "SET",
+            "quantity": "11",
+            "unit_price": "$77.50",
+            "amount": "$852.50"
+          }
+        },
+        {
+          "row": 5,
+          "page": 1,
+          "confidence": 0.9932,
+          "evidence": "Optical Proximity Sensor M18 ITM-109 PCS 9 $11.13 $100.17",
+          "cells": {
+            "description": "Optical Proximity Sensor M18",
+            "item_code": "ITM-109",
+            "uom": "PCS",
+            "quantity": "9",
+            "unit_price": "$11.13",
+            "amount": "$100.17"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 5 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=2027.18 vs subtotal=2027.18"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "2027.18 + 162.17 - 0.00 + 0.00 = 2189.35 vs total_amount=2189.35"
+          },
+          {
+            "name": "delivery_date_after_po_date",
+            "passed": true,
+            "detail": "delivery_date=2026-06-05 vs po_date=2026-05-17"
+          }
+        ]
+      },
+      "warnings": [
+        "Page 1 was deskewed by +3.44 degrees"
+      ]
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

@@ -1,0 +1,104 @@
+{
+  "file": "inv_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV/26-2150",
+        "invoice_date": "2026-04-06",
+        "due_date": null,
+        "vendor_name": "Smith, Pham and Thompson",
+        "vendor_address": "650 James Prairie, South Meganborough 94751",
+        "vendor_tax_id": "24RZIDW0866X8ZB",
+        "buyer_name": "Johnson-Barnes",
+        "buyer_address": "0147 Ramos Crescent Apt. 497, Singhmouth 70675",
+        "buyer_tax_id": "33RYZJA0744D2ZQ",
+        "po_reference": "PO-2026-959",
+        "currency": "INR",
+        "subtotal": "125760.00",
+        "tax_total": "22636.80",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "148846.80",
+        "amount_due": "148846.80",
+        "payment_terms": "Net 30 Days",
+        "bank_details": "HDFC Bank, A/C 8941206372, IFSC HDFC0000277"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": 1,
+        "total_amount": 1,
+        "amount_due": 1,
+        "payment_terms": 1,
+        "bank_details": 1
+      },
+      "discovered_fields": {
+        "salesperson": "Mary Sutton",
+        "project_code": "PRJ-233",
+        "customer_ref": "CUST-4793",
+        "e_way_bill_no": "EWB-38850213"
+      },
+      "line_items": [
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": "7307",
+          "quantity": "18",
+          "unit": "NOS",
+          "unit_price": "320.00",
+          "tax_rate": "18%",
+          "amount": "5760.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "10",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "4800.00"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": "8536",
+          "quantity": "15",
+          "unit": "SET",
+          "unit_price": "6200.00",
+          "tax_rate": "18%",
+          "amount": "93000.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "12",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "22200.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

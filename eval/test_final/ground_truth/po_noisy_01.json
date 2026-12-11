@@ -1,0 +1,86 @@
+{
+  "file": "po_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "po_number": "PO-2026-9450",
+        "po_date": "2026-09-07",
+        "buyer_name": "Tran-Palmer",
+        "buyer_address": "32906 Ramirez Pine, Michaelstad 16095",
+        "supplier_name": "Mayer, Holt and Stephens",
+        "supplier_address": "91710 Johnson Centers, Kimberlymouth 04930",
+        "bill_to": "32906 Ramirez Pine, Michaelstad 16095",
+        "ship_to": "Warehouse 1, Kimberlytown Industrial Park",
+        "delivery_date": "2026-09-22",
+        "payment_terms": "Net 30 Days",
+        "incoterms": "FOB",
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "1189.60",
+        "tax_total": "95.17",
+        "total_amount": "1284.77",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 1,
+        "po_date": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "supplier_name": 1,
+        "supplier_address": 1,
+        "bill_to": 1,
+        "ship_to": 1,
+        "delivery_date": 1,
+        "payment_terms": 1,
+        "incoterms": 1,
+        "currency": 1,
+        "requisition_number": null,
+        "subtotal": 1,
+        "tax_total": 1,
+        "total_amount": 1,
+        "approved_by": null
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-OPS",
+        "project_code": "PRJ-581",
+        "buyer_contact": "Jonathan Tapia"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "20",
+          "uom": "PCS",
+          "unit_price": "34.38",
+          "amount": "687.60"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "8",
+          "uom": "NOS",
+          "unit_price": "4.00",
+          "amount": "32.00"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "4",
+          "uom": "UNIT",
+          "unit_price": "117.50",
+          "amount": "470.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

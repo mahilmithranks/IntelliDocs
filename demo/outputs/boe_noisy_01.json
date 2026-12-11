@@ -1,0 +1,481 @@
+{
+  "request_id": "050d4bdc1381",
+  "filename": "boe_noisy_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 16576,
+  "timings_ms": {
+    "ingest": 2,
+    "preprocess": 15715,
+    "classify": 554,
+    "extract": 294,
+    "guardrails": 11
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "image",
+      "rotation_applied": 180,
+      "deskew_angle": -5.44,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "bill_of_exchange",
+      "type_confidence": 0.9282,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "bill_number": {
+          "value": "BOE-2026-272",
+          "normalized_value": "BOE-2026-272",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Draft Ref #: BOE-2026-272",
+          "bbox": [
+            0.3069,
+            0.115,
+            0.4123,
+            0.1295
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "issue_date": {
+          "value": "01/22/2026",
+          "normalized_value": "2026-01-22",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Issue Date: 01/22/2026",
+          "bbox": [
+            0.3091,
+            0.1355,
+            0.3932,
+            0.149
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "place_of_issue": {
+          "value": "Smithfurt",
+          "normalized_value": "Smithfurt",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Place of Issue: Smithfurt",
+          "bbox": [
+            0.3069,
+            0.1555,
+            0.3784,
+            0.1705
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawer": {
+          "value": "Norris Ltd",
+          "normalized_value": "Norris Ltd",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Drawer (Maker): Norris Ltd",
+          "bbox": [
+            0.3062,
+            0.2795,
+            0.3798,
+            0.2935
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawee": {
+          "value": "Perez-Soto",
+          "normalized_value": "Perez-Soto",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Drawee (Payer): Perez-Soto",
+          "bbox": [
+            0.3091,
+            0.3015,
+            0.3868,
+            0.3135
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payee": {
+          "value": "Fernandez Group Bank",
+          "normalized_value": "Fernandez Group Bank",
+          "confidence": 0.9806,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Payee: Fernandez Group Bank",
+          "bbox": null,
+          "source": "schema",
+          "checks": {
+            "value_score": 0.9444,
+            "grounding": 0.9514,
+            "evidence_score": 0.9583,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_figures": {
+          "value": "EUR 14,500.00",
+          "normalized_value": "14500.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Amount (Figures): EUR 14,500.00",
+          "bbox": [
+            0.3076,
+            0.198,
+            0.4088,
+            0.2115
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_words": {
+          "value": "Fourteen Thousand Five Hundred Euros Only",
+          "normalized_value": "Fourteen Thousand Five Hundred Euros Only",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Amount (Words): Fourteen Thousand Five Hundred Euros Only",
+          "bbox": [
+            0.3076,
+            0.217,
+            0.6139,
+            0.233
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "currency": {
+          "value": "EUR",
+          "normalized_value": "EUR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: EUR",
+          "bbox": [
+            0.3076,
+            0.178,
+            0.3416,
+            0.191
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tenor": {
+          "value": "120 days after sight",
+          "normalized_value": "120 days after sight",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tenor: 120 days after sight",
+          "bbox": [
+            0.3083,
+            0.2385,
+            0.4512,
+            0.2535
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "maturity_date": {
+          "value": "05/22/2026",
+          "normalized_value": "2026-05-22",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Maturity Date: 05/22/2026",
+          "bbox": [
+            0.3027,
+            0.258,
+            0.3932,
+            0.273
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "place_of_payment": {
+          "value": "New Charlesberg",
+          "normalized_value": "New Charlesberg",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Payable At: New Charlesberg",
+          "bbox": [
+            0.3076,
+            0.34,
+            0.43,
+            0.357
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawn_under_reference": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "acceptance_status": {
+          "value": "Pending Acceptance",
+          "normalized_value": "Pending Acceptance",
+          "confidence": 0.9941,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Acceptance Status: Pending Acceptance",
+          "bbox": [
+            0.3048,
+            0.361,
+            0.4519,
+            0.378
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 0.9853,
+            "evidence_score": 0.9706,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "acceptor_signature_present": {
+          "value": "Unsigned",
+          "normalized_value": "false",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Acceptor Signature: Unsigned",
+          "bbox": [
+            0.3055,
+            0.382,
+            0.401,
+            0.397
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "endorsements": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        }
+      },
+      "discovered_fields": {
+        "protest_instructions": {
+          "value": "No Protest",
+          "normalized_value": "No Protest",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Protest Instructions: No Protest",
+          "bbox": [
+            0.3083,
+            0.403,
+            0.3868,
+            0.417
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "bank_branch_code": {
+          "value": "BR-140",
+          "normalized_value": "BR-140",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bank Branch Code: BR-140",
+          "bbox": [
+            0.3083,
+            0.4235,
+            0.3621,
+            0.4375
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-3223",
+          "normalized_value": "CUST-3223",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Customer Ref: CUST-3223",
+          "bbox": [
+            0.3076,
+            0.444,
+            0.3883,
+            0.4575
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "amount_figures_matches_words",
+            "passed": true,
+            "detail": "amount_figures=14500.00 vs amount_words=14500.00"
+          },
+          {
+            "name": "maturity_after_issue_date",
+            "passed": true,
+            "detail": "maturity_date=2026-05-22 vs issue_date=2026-01-22"
+          }
+        ]
+      },
+      "warnings": [
+        "Page 1 was rotated 180 degrees clockwise to upright",
+        "Page 1 was deskewed by -5.44 degrees"
+      ]
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}
