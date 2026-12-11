@@ -1,17 +1,3 @@
 file,doc_type,field,expected,predicted,confidence,status,evidence
-grn_clean_01.pdf,grn,grn_date,2026-01-07,07/01/2026,0.92,ok,"GRN Date:
-07/01/2026"
-inv_hybrid_multipage_01.pdf,invoice,invoice_date,2026-10-02,10/02/2026,0.92,ok,"Issue Date:
-10/02/2026"
-mixed_clean_01.pdf,purchase_order,buyer_name,Moore and Sons,"Mills, Price and Barnett",0.5764,low_confidence,"Buyer:
-Supplier / Vendor:
-Mills, Price and Barnett
-Moore and Sons"
-mixed_clean_01.pdf,purchase_order,supplier_name,"Mills, Price and Barnett",Moore and Sons,1.0,ok,"Supplier / Vendor:
-Moore and Sons"
-po_clean_01.pdf,purchase_order,buyer_name,"Bryant, Higgins and Navarro",Williams Inc,0.92,ok,"Buyer:
-Supplier / Vendor:
-Bryant, Higgins and Navarro
-Williams Inc"
-po_clean_01.pdf,purchase_order,supplier_name,Williams Inc,"Bryant, Higgins and Navarro",1.0,ok,"Supplier / Vendor:
-Bryant, Higgins and Navarro"
+grn_clean_01.pdf,grn,grn_date,2026-01-07,07/01/2026,0.92,ok,GRN Date: 07/01/2026
+inv_hybrid_multipage_01.pdf,invoice,invoice_date,2026-10-02,10/02/2026,0.92,ok,Issue Date: 10/02/2026
