@@ -228,3 +228,55 @@ def test_debug_output_never_contains_api_key(monkeypatch: Any) -> None:
             assert secret_groq not in raw_text
     finally:
         get_settings.cache_clear()
+
+
+def test_empty_line_items_trigger_one_repair_retry(tmp_path: Path) -> None:
+    """When line_items include empty-cell rows, extract_documents performs one repair retry."""
+
+    class RepairStubClient(LLMClient):
+        def __init__(self) -> None:
+            super().__init__("stub", "stub-repair", cache_enabled=False)
+            self.calls = 0
+
+        def _call_uncached(self, system: str, parts: Sequence[PromptPart], response_model: Type[Any]) -> Any:
+            self.calls += 1
+            if self.calls == 1:
+                return LLMExtraction(
+                    fields=[LLMField(name="invoice_number", value="INV-90", page=1, evidence="INV-90", confidence=0.95)],
+                    line_items=[
+                        LLMLineItem(page=1, evidence="Pump 2 500.00 1000.00", cells=[], confidence=0.8),
+                    ],
+                )
+            return LLMExtraction(
+                fields=[LLMField(name="invoice_number", value="INV-90", page=1, evidence="INV-90", confidence=0.95)],
+                line_items=[
+                    LLMLineItem(
+                        page=1,
+                        evidence="Pump 2 500.00 1000.00",
+                        cells=[
+                            LLMCell(name="description", value="Pump"),
+                            LLMCell(name="quantity", value="2"),
+                            LLMCell(name="unit_price", value="500.00"),
+                            LLMCell(name="amount", value="1000.00"),
+                        ],
+                        confidence=0.92,
+                    ),
+                ],
+            )
+
+    cfg = Settings(conf_ok=0.80)
+    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    group = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[PageData(page_no=1, mode=PageMode.text, text="INV-90 Pump 2 500.00 1000.00")],
+    )
+    stub = RepairStubClient()
+    artifacts = extract_documents([group], kb=kb, llm_client=stub, settings=cfg)
+    assert stub.calls == 2
+    items = artifacts.documents[0].line_items
+    assert len(items) == 1
+    assert items[0].cells["description"] == "Pump"
+    assert items[0].cells["amount"] == "1000.00"
+
