@@ -1,0 +1,80 @@
+{
+  "file": "grn_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "grn",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-540",
+        "grn_date": "2026-06-04",
+        "po_reference": "PO-2026-9339",
+        "supplier_name": "Wood-Myers",
+        "supplier_invoice_number": "SINV-5457",
+        "delivery_note_number": "DN-863",
+        "received_by": "Denise Bell",
+        "warehouse_location": "WH-West Dock 3",
+        "vehicle_number": "MH-12-AB-5062",
+        "inspection_status": "Passed",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 1,
+        "grn_date": 1,
+        "po_reference": 1,
+        "supplier_name": 1,
+        "supplier_invoice_number": 1,
+        "delivery_note_number": 1,
+        "received_by": 1,
+        "warehouse_location": 1,
+        "vehicle_number": 1,
+        "inspection_status": 1,
+        "remarks": 1
+      },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-7891",
+        "carrier_name": "Adams Logistics",
+        "shift_code": "SHIFT-B"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "ordered_quantity": "14",
+          "received_quantity": "14",
+          "accepted_quantity": "13",
+          "rejected_quantity": "1",
+          "uom": "PCS",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "ordered_quantity": "5",
+          "received_quantity": "4",
+          "accepted_quantity": "4",
+          "rejected_quantity": "0",
+          "uom": "SET",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "ordered_quantity": "13",
+          "received_quantity": "13",
+          "accepted_quantity": "13",
+          "rejected_quantity": "0",
+          "uom": "UNIT",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

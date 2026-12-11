@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import cv2
 import numpy as np
@@ -106,4 +107,26 @@ def test_noisy_rotated_samples_are_corrected() -> None:
     assert po_pages[0].preprocessing.border_cropped is True
     assert abs(po_pages[0].preprocessing.deskew_angle) >= 2.0
     assert "P.O." in po_pages[0].text.upper() or "PURCHASE" in po_pages[0].text.upper()
+
+
+def test_detect_orientation_short_circuits_upright_page(monkeypatch: Any) -> None:
+    """Upright 0-deg pages with >=8 high-conf horizontal lines skip 90/180/270 OCR calls."""
+    from app import preprocess as prep_mod
+
+    calls: list[tuple[int, int]] = []
+
+    def _fake_ocr_upright(img: np.ndarray) -> tuple[list[Any], None]:
+        calls.append(img.shape[:2])
+        boxes = [
+            ([[[10, 10 + i * 30], [200, 10 + i * 30], [200, 25 + i * 30], [10, 25 + i * 30]], f"line {i}", 0.96])
+            for i in range(10)
+        ]
+        return boxes, None
+
+    monkeypatch.setattr(prep_mod, "_get_ocr_orientation", lambda: _fake_ocr_upright)
+    dummy = np.full((800, 600, 3), 255, dtype=np.uint8)
+    _out, deg = prep_mod.detect_orientation(dummy)
+    assert deg == 0
+    assert len(calls) == 1
+
 

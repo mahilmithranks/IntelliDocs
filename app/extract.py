@@ -83,6 +83,22 @@ def _pick_better_field(current: Optional[LLMField], candidate: LLMField) -> LLMF
     return current
 
 
+def _row_cell_counts(raw_ext: LLMExtraction) -> tuple[int, int]:
+    """Return (populated_row_count, empty_cell_row_count) for one LLMExtraction."""
+    populated = 0
+    empty = 0
+    for item in raw_ext.line_items:
+        has_val = any(
+            c.value is not None and str(c.value).strip() != ""
+            for c in item.cells
+        )
+        if has_val:
+            populated += 1
+        else:
+            empty += 1
+    return populated, empty
+
+
 def extract_documents(
     groups: Sequence[DocumentGroup],
     kb: Optional[SchemaKB] = None,
@@ -156,6 +172,23 @@ def extract_documents(
                 parts=parts,
                 response_model=LLMExtraction,
             )
+
+            pop_cnt, empty_cnt = _row_cell_counts(raw_ext)
+            if empty_cnt > 0:
+                repair_note = (
+                    "\nREPAIR INSTRUCTION: Your previous response returned line_items row(s) with empty cells. "
+                    "Re-extract the same pages now. For EVERY visible table row, populate \"cells\" with {name, value} "
+                    "entries for every printed column, set \"evidence\" strictly to that single row's printed text, "
+                    "and exclude blank/header/total rows."
+                )
+                repaired_ext: LLMExtraction = resolved_llm.generate_structured(
+                    system=EXTRACTION_SYSTEM_PROMPT,
+                    parts=[*parts, repair_note],
+                    response_model=LLMExtraction,
+                )
+                rep_pop, rep_empty = _row_cell_counts(repaired_ext)
+                if rep_pop > pop_cnt or (rep_pop == pop_cnt and rep_empty < empty_cnt):
+                    raw_ext = repaired_ext
 
             if debug:
                 text_prompt = "\n".join(p for p in parts if isinstance(p, str))

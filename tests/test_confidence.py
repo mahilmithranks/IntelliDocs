@@ -12,6 +12,7 @@ from app.confidence import (
 from app.config import Settings
 from app.models import (
     DocumentExtraction,
+    ExtractedField,
     FieldStatus,
     RejectedField,
     ValidationCheck,
@@ -115,3 +116,60 @@ def test_compute_needs_review_conditions() -> None:
     # Failed arithmetic check triggers review; passed=None does not fail by itself
     assert compute_needs_review(base, [ValidationCheck(name="c", passed=False)], cfg) is True
     assert compute_needs_review(base, [ValidationCheck(name="c", passed=None)], cfg) is False
+
+    # Step 3 review triggers
+    # 1. Rows dropped for empty cells
+    dropped_doc = base.model_copy(update={"warnings": ["line_items_rows_without_cells: 2"]})
+    assert compute_needs_review(dropped_doc, [], cfg) is True
+
+    # 2. Arithmetic check null because line items are missing
+    missing_li_chk = ValidationCheck(
+        name="line_items_sum_matches_subtotal",
+        passed=None,
+        detail="Line items missing; cannot compare sum.",
+    )
+    assert compute_needs_review(base, [missing_li_chk], cfg) is True
+
+    # 3. Ambiguous date warning / check flag
+    amb_doc = base.model_copy(
+        update={
+            "fields": {
+                "invoice_date": ExtractedField(
+                    value="07/01/2026",
+                    normalized_value="07/01/2026",
+                    confidence=0.92,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="Date: 07/01/2026",
+                    checks={"ambiguous_date": True},
+                )
+            }
+        }
+    )
+    assert compute_needs_review(amb_doc, [], cfg) is True
+
+    # 4. Duplicate citation / swap signature (different values sharing exact evidence/bbox)
+    dup_doc = base.model_copy(
+        update={
+            "fields": {
+                "buyer_name": ExtractedField(
+                    value="Alpha Ltd",
+                    confidence=0.95,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="Buyer: Alpha Ltd / Supplier: Omega Inc",
+                    bbox=[0.1, 0.2, 0.4, 0.25],
+                ),
+                "supplier_name": ExtractedField(
+                    value="Omega Inc",
+                    confidence=0.95,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="Buyer: Alpha Ltd / Supplier: Omega Inc",
+                    bbox=[0.1, 0.2, 0.4, 0.25],
+                ),
+            }
+        }
+    )
+    assert compute_needs_review(dup_doc, [], cfg) is True
+

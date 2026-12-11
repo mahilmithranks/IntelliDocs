@@ -389,6 +389,8 @@ def _classify_warning(msg: str) -> str:
         return "ambiguous_date"
     if "label_consistent=false" in low:
         return "label_inconsistent"
+    if "duplicate_citation:" in low:
+        return "duplicate_citation"
     if "page_corrected" in low:
         return "page_corrected"
     if "possible_prompt_injection" in low:

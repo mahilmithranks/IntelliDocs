@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
@@ -306,7 +307,7 @@ def _build_invoice_data(
     fake: Faker, rng: random.Random, layout: str, multipage: bool
 ) -> Dict[str, Any]:
     """Create deterministic synthetic invoice field values and line items."""
-    is_indian = layout == "A"
+    is_indian = (layout == "A") or (layout == "C" and rng.choice([True, False]))
     currency = "INR" if is_indian else rng.choice(["USD", "EUR"])
     symbol = _RUPEE_SYMBOL if currency == "INR" else ("$" if currency == "USD" else "EUR ")
     date_style = "indian" if is_indian else "us"
@@ -523,7 +524,7 @@ def draw_invoice(
             for it in items_page1
         ]
         y = _draw_table(c, MARGIN, y, widths, headers, rows, right_align_cols={2, 4, 5, 6})
-    else:
+    elif layout == "B":
         # Layout B: Clean horizontal line header, international style, different col order
         c.setFillColor(colors.HexColor("#222222"))
         c.setFont(_FONT_BOLD, 18)
@@ -594,6 +595,79 @@ def draw_invoice(
             right_align_cols={0, 3, 4},
             header_bg=colors.HexColor("#333333"),
         )
+    else:
+        # Layout C (unseen holdout): side-by-side Buyer (left) / Seller (right), new labels & col order
+        c.setFillColor(colors.HexColor("#1F4E79"))
+        c.rect(MARGIN, y - 30, PAGE_WIDTH - 2 * MARGIN, 30, fill=1, stroke=0)
+        c.setFillColor(colors.white)
+        c.setFont(_FONT_BOLD, 15)
+        c.drawString(MARGIN + 10, y - 21, "COMMERCIAL INVOICE")
+        c.setFont(_FONT_BOLD, 10)
+        c.drawRightString(PAGE_WIDTH - MARGIN - 10, y - 20, f"Invoice #: {f['invoice_number']}")
+        y -= 46
+
+        c.setFillColor(colors.HexColor("#111111"))
+        c.setFont(_FONT_BOLD, 9.5)
+        c.drawString(MARGIN, y, "Customer:")
+        c.drawString(PAGE_WIDTH / 2 + 10, y, "Billed By:")
+        c.setFont(_FONT_BOLD, 10)
+        c.drawString(MARGIN, y - 13, f["buyer_name"])
+        c.drawString(PAGE_WIDTH / 2 + 10, y - 13, f["vendor_name"])
+
+        c.setFont(_FONT_REG, 8.5)
+        b_lines = _wrap_text(c, f["buyer_address"], _FONT_REG, 8.5, 220)
+        v_lines = _wrap_text(c, f["vendor_address"], _FONT_REG, 8.5, 220)
+        by, vy = y - 25, y - 25
+        for line in b_lines:
+            c.drawString(MARGIN, by, line)
+            by -= 11
+        if f["buyer_tax_id"]:
+            c.drawString(MARGIN, by, f"Customer Tax ID: {f['buyer_tax_id']}")
+            by -= 12
+        for line in v_lines:
+            c.drawString(PAGE_WIDTH / 2 + 10, vy, line)
+            vy -= 11
+        c.drawString(PAGE_WIDTH / 2 + 10, vy, f"Seller Tax Reg: {f['vendor_tax_id']}")
+        vy -= 12
+
+        y = min(by, vy) - 14
+        meta_pairs = [
+            ("Bill Date", _format_date(data["inv_date_obj"], date_style)),
+            ("Invoice Currency", f["currency"]),
+            ("Terms of Payment", f["payment_terms"]),
+        ]
+        if f["due_date"]:
+            meta_pairs.append(("Pay By", _format_date(data["due_date_obj"], date_style)))
+        if f["po_reference"]:
+            meta_pairs.append(("Your PO", f["po_reference"]))
+        meta_pairs.extend(
+            [
+                ("Salesperson", data["discovered_fields"]["salesperson"]),
+                ("Project Code", data["discovered_fields"]["project_code"]),
+                ("Customer Ref", data["discovered_fields"]["customer_ref"]),
+            ]
+        )
+        if "e_way_bill_no" in data["discovered_fields"]:
+            meta_pairs.append(("E-Way Bill No", data["discovered_fields"]["e_way_bill_no"]))
+        y = _draw_kv_block(c, MARGIN, y, meta_pairs, label_w=105) - 14
+
+        headers = ["HSN/SAC", "Qty", "Unit", "Unit Price", "Tax %", "Goods / Services", "Net Value"]
+        widths = [54, 34, 40, 68, 40, 192, 76]
+        rows = [
+            [
+                it["hsn_sac_code"] or "-",
+                it["quantity"],
+                it["unit"],
+                fmt_amt(_d(it["unit_price"]), sym),
+                it["tax_rate"],
+                it["description"],
+                fmt_amt(_d(it["amount"]), sym),
+            ]
+            for it in items_page1
+        ]
+        y = _draw_table(
+            c, MARGIN, y, widths, headers, rows, right_align_cols={1, 3, 4, 6}, header_bg=colors.HexColor("#1F4E79")
+        )
 
     if multipage:
         c.setFont(_FONT_REG, 8.5)
@@ -626,7 +700,7 @@ def draw_invoice(
                 for it in items_page2
             ]
             y = _draw_table(c, MARGIN, y, widths, headers, rows2, right_align_cols={2, 4, 5, 6})
-        else:
+        elif layout == "B":
             rows2 = [
                 [
                     it["quantity"],
@@ -647,6 +721,22 @@ def draw_invoice(
                 right_align_cols={0, 3, 4},
                 header_bg=colors.HexColor("#333333"),
             )
+        else:
+            rows2 = [
+                [
+                    it["hsn_sac_code"] or "-",
+                    it["quantity"],
+                    it["unit"],
+                    fmt_amt(_d(it["unit_price"]), sym),
+                    it["tax_rate"],
+                    it["description"],
+                    fmt_amt(_d(it["amount"]), sym),
+                ]
+                for it in items_page2
+            ]
+            y = _draw_table(
+                c, MARGIN, y, widths, headers, rows2, right_align_cols={1, 3, 4, 6}, header_bg=colors.HexColor("#1F4E79")
+            )
 
         summary_page = 2
     else:
@@ -661,20 +751,41 @@ def draw_invoice(
 
     y -= 18
     tot_x = PAGE_WIDTH - MARGIN - 220
+    if layout == "C":
+        lbl_sub, lbl_tax, lbl_disc, lbl_ship, lbl_tot, lbl_due = (
+            "Taxable Value",
+            "GST Amount" if is_indian else "VAT Total",
+            "Rebate",
+            "Freight",
+            "Grand Total",
+            "Balance Due",
+        )
+        bank_lbl = "Remittance Details:"
+    else:
+        lbl_sub, lbl_tax, lbl_disc, lbl_ship, lbl_tot, lbl_due = (
+            "Subtotal",
+            "Tax Total",
+            "Discount",
+            "Shipping",
+            "Total Amount",
+            "Amount Due",
+        )
+        bank_lbl = "Bank Details:"
+
     tot_pairs: List[Tuple[str, str]] = [
-        ("Subtotal", fmt_amt(data["subtotal_dec"], sym)),
-        ("Tax Total", fmt_amt(data["tax_total_dec"], sym)),
+        (lbl_sub, fmt_amt(data["subtotal_dec"], sym)),
+        (lbl_tax, fmt_amt(data["tax_total_dec"], sym)),
     ]
     if data["discount_dec"] is not None:
-        tot_pairs.append(("Discount", fmt_amt(data["discount_dec"], sym)))
+        tot_pairs.append((lbl_disc, fmt_amt(data["discount_dec"], sym)))
     if data["shipping_dec"] is not None:
-        tot_pairs.append(("Shipping", fmt_amt(data["shipping_dec"], sym)))
-    tot_pairs.append(("Total Amount", fmt_amt(data["total_dec"], sym)))
-    tot_pairs.append(("Amount Due", fmt_amt(data["amount_due_dec"], sym)))
+        tot_pairs.append((lbl_ship, fmt_amt(data["shipping_dec"], sym)))
+    tot_pairs.append((lbl_tot, fmt_amt(data["total_dec"], sym)))
+    tot_pairs.append((lbl_due, fmt_amt(data["amount_due_dec"], sym)))
 
     cur_y = y
     for idx, (lbl, val) in enumerate(tot_pairs):
-        is_grand = lbl in ("Total Amount", "Amount Due")
+        is_grand = lbl in (lbl_tot, lbl_due)
         c.setFont(_FONT_BOLD if is_grand else _FONT_REG, 9.5 if is_grand else 9.0)
         c.setFillColor(colors.HexColor("#111111"))
         c.drawString(tot_x, cur_y, f"{lbl}:")
@@ -683,9 +794,9 @@ def draw_invoice(
 
     if f["bank_details"]:
         c.setFont(_FONT_BOLD, 8.5)
-        c.drawString(MARGIN, cur_y - 10, "Bank Details:")
+        c.drawString(MARGIN, cur_y - 10, bank_lbl)
         c.setFont(_FONT_REG, 8.5)
-        c.drawString(MARGIN + 72, cur_y - 10, f["bank_details"])
+        c.drawString(MARGIN + 95 if layout == "C" else MARGIN + 72, cur_y - 10, f["bank_details"])
 
     c.showPage()
 
@@ -709,7 +820,7 @@ def draw_purchase_order(
 ) -> GeneratedDocument:
     """Draw a clean 1- or 2-page Purchase Order and return ground truth."""
     _init_fonts()
-    is_indian = layout == "A"
+    is_indian = (layout == "A") or (layout == "C" and rng.choice([True, False]))
     currency = "INR" if is_indian else "USD"
     sym = _RUPEE_SYMBOL if is_indian else "$"
     fmt_amt = _format_indian_amount if is_indian else _format_intl_amount
@@ -812,7 +923,7 @@ def draw_purchase_order(
                 ("Buyer Contact", discovered_po["buyer_contact"]),
             ]
         )
-    else:
+    elif layout == "B":
         c.setFillColor(colors.HexColor("#111111"))
         c.setFont(_FONT_BOLD, 17)
         c.drawString(MARGIN, y - 16, "P.O. DOCUMENT")
@@ -835,35 +946,77 @@ def draw_purchase_order(
                 ("Buyer Contact", discovered_po["buyer_contact"]),
             ]
         )
+    else:
+        c.setFillColor(colors.HexColor("#2B4C3F"))
+        c.rect(MARGIN, y - 30, PAGE_WIDTH - 2 * MARGIN, 30, fill=1, stroke=0)
+        c.setFillColor(colors.white)
+        c.setFont(_FONT_BOLD, 14)
+        c.drawString(MARGIN + 10, y - 20, "ORDER CONFIRMATION / PURCHASE ORDER")
+        c.setFont(_FONT_BOLD, 9.5)
+        c.drawRightString(PAGE_WIDTH - MARGIN - 10, y - 20, f"Purchase Order No: {po_num}")
+        y -= 46
+        meta = [
+            ("PO Date", _format_date(po_date, date_style)),
+            ("Required By", _format_date(delivery_date, date_style)),
+            ("Order Currency", currency),
+            ("Credit Terms", payment_terms),
+        ]
+        if req_num:
+            meta.append(("Req No", req_num))
+        if incoterms:
+            meta.append(("Trade Terms", incoterms))
+        meta.extend(
+            [
+                ("Department Code", discovered_po["department_code"]),
+                ("Project Code", discovered_po["project_code"]),
+                ("Buyer Contact", discovered_po["buyer_contact"]),
+            ]
+        )
 
     y_meta_end = _draw_kv_block(c, MARGIN, y, meta, label_w=105)
     y = y_meta_end - 12
 
     c.setFont(_FONT_BOLD, 9.5)
-    c.drawString(MARGIN, y, "Buyer:")
-    c.drawString(PAGE_WIDTH / 2 + 10, y, "Supplier / Vendor:")
-    c.setFont(_FONT_BOLD, 9.5)
-    c.drawString(MARGIN, y - 13, buyer_name)
-    c.drawString(PAGE_WIDTH / 2 + 10, y - 13, supplier_name)
-    c.setFont(_FONT_REG, 8.5)
-    by = y - 25
-    for line in _wrap_text(c, buyer_addr, _FONT_REG, 8.5, 220):
-        c.drawString(MARGIN, by, line)
-        by -= 11
-    sy = y - 25
-    for line in _wrap_text(c, supplier_addr, _FONT_REG, 8.5, 220):
-        c.drawString(PAGE_WIDTH / 2 + 10, sy, line)
-        sy -= 11
+    if layout == "C":
+        c.drawString(MARGIN, y, "Vendor Name:")
+        c.drawString(PAGE_WIDTH / 2 + 10, y, "Ordered By:")
+        c.setFont(_FONT_BOLD, 9.5)
+        c.drawString(MARGIN, y - 13, supplier_name)
+        c.drawString(PAGE_WIDTH / 2 + 10, y - 13, buyer_name)
+        c.setFont(_FONT_REG, 8.5)
+        sy = y - 25
+        for line in _wrap_text(c, supplier_addr, _FONT_REG, 8.5, 220):
+            c.drawString(MARGIN, sy, line)
+            sy -= 11
+        by = y - 25
+        for line in _wrap_text(c, buyer_addr, _FONT_REG, 8.5, 220):
+            c.drawString(PAGE_WIDTH / 2 + 10, by, line)
+            by -= 11
+    else:
+        c.drawString(MARGIN, y, "Buyer:")
+        c.drawString(PAGE_WIDTH / 2 + 10, y, "Supplier / Vendor:")
+        c.setFont(_FONT_BOLD, 9.5)
+        c.drawString(MARGIN, y - 13, buyer_name)
+        c.drawString(PAGE_WIDTH / 2 + 10, y - 13, supplier_name)
+        c.setFont(_FONT_REG, 8.5)
+        by = y - 25
+        for line in _wrap_text(c, buyer_addr, _FONT_REG, 8.5, 220):
+            c.drawString(MARGIN, by, line)
+            by -= 11
+        sy = y - 25
+        for line in _wrap_text(c, supplier_addr, _FONT_REG, 8.5, 220):
+            c.drawString(PAGE_WIDTH / 2 + 10, sy, line)
+            sy -= 11
 
     y = min(by, sy) - 10
     c.setFont(_FONT_BOLD, 8.5)
-    c.drawString(MARGIN, y, "Ship To:")
+    c.drawString(MARGIN, y, "Consignee:" if layout == "C" else "Ship To:")
     c.setFont(_FONT_REG, 8.5)
-    c.drawString(MARGIN + 55, y, ship_to)
+    c.drawString(MARGIN + 75 if layout == "C" else MARGIN + 55, y, ship_to)
     c.setFont(_FONT_BOLD, 8.5)
-    c.drawString(MARGIN, y - 13, "Bill To:")
+    c.drawString(MARGIN, y - 13, "Billing Address:" if layout == "C" else "Bill To:")
     c.setFont(_FONT_REG, 8.5)
-    c.drawString(MARGIN + 55, y - 13, bill_to)
+    c.drawString(MARGIN + 75 if layout == "C" else MARGIN + 55, y - 13, bill_to)
     y -= 30
 
     if layout == "A":
@@ -875,7 +1028,7 @@ def draw_purchase_order(
         ]
         right_cols = {2, 4, 5}
         hbg = colors.HexColor("#0E4D45")
-    else:
+    elif layout == "B":
         headers = ["Description", "Item Code", "UOM", "Qty", "Rate", "Line Total"]
         widths = [200, 62, 44, 40, 78, 80]
         make_row = lambda it: [
@@ -884,6 +1037,15 @@ def draw_purchase_order(
         ]
         right_cols = {3, 4, 5}
         hbg = colors.HexColor("#333333")
+    else:
+        headers = ["Qty", "Measure", "Part No", "Product Name", "Unit Cost", "Extended Price"]
+        widths = [38, 48, 60, 198, 78, 82]
+        make_row = lambda it: [
+            it["quantity"], it["uom"], it["item_code"], it["description"],
+            fmt_amt(_d(it["unit_price"]), sym), fmt_amt(_d(it["amount"]), sym),
+        ]
+        right_cols = {0, 4, 5}
+        hbg = colors.HexColor("#2B4C3F")
 
     y = _draw_table(
         c, MARGIN, y, widths, headers, [make_row(it) for it in items_p1],
@@ -917,9 +1079,9 @@ def draw_purchase_order(
     y -= 18
     tot_x = PAGE_WIDTH - MARGIN - 210
     for lbl, val, bold in [
-        ("Subtotal", fmt_amt(subtotal, sym), False),
-        ("Tax Total", fmt_amt(tax_total, sym), False),
-        ("Total Amount", fmt_amt(total_amount, sym), True),
+        ("Order Subtotal" if layout == "C" else "Subtotal", fmt_amt(subtotal, sym), False),
+        ("Total Tax" if layout == "C" else "Tax Total", fmt_amt(tax_total, sym), False),
+        ("Order Total" if layout == "C" else "Total Amount", fmt_amt(total_amount, sym), True),
     ]:
         c.setFont(_FONT_BOLD if bold else _FONT_REG, 9.5 if bold else 9.0)
         c.setFillColor(colors.HexColor("#111111"))
@@ -929,7 +1091,8 @@ def draw_purchase_order(
 
     if approved_by:
         c.setFont(_FONT_BOLD, 8.5)
-        c.drawString(MARGIN, y - 10, f"Approved By: {approved_by}")
+        app_lbl = "Authorized By" if layout == "C" else "Approved By"
+        c.drawString(MARGIN, y - 10, f"{app_lbl}: {approved_by}")
 
     c.showPage()
     return GeneratedDocument(
@@ -952,7 +1115,7 @@ def draw_grn(
 ) -> GeneratedDocument:
     """Draw a clean 1-page Goods Received Note and return ground truth."""
     _init_fonts()
-    date_style = "indian" if layout == "A" else "us"
+    date_style = "indian" if layout == "A" else ("us" if layout == "B" else rng.choice(["indian", "us"]))
     grn_date = date(2026, rng.randint(1, 10), rng.randint(1, 25))
 
     grn_num = f"GRN-{rng.randint(2026, 2026)}-{rng.randint(100, 999)}"
@@ -1042,7 +1205,7 @@ def draw_grn(
             ]
         )
         hbg = colors.HexColor("#4A2C6D")
-    else:
+    elif layout == "B":
         c.setFillColor(colors.HexColor("#111111"))
         c.setFont(_FONT_BOLD, 16)
         c.drawString(MARGIN, y - 16, "GOODS RECEIPT VOUCHER")
@@ -1071,22 +1234,67 @@ def draw_grn(
             ]
         )
         hbg = colors.HexColor("#333333")
+    else:
+        c.setFillColor(colors.HexColor("#6D3B1A"))
+        c.rect(MARGIN, y - 30, PAGE_WIDTH - 2 * MARGIN, 30, fill=1, stroke=0)
+        c.setFillColor(colors.white)
+        c.setFont(_FONT_BOLD, 15)
+        c.drawString(MARGIN + 10, y - 21, "WAREHOUSE RECEIPT / GRN")
+        c.setFont(_FONT_BOLD, 10)
+        c.drawRightString(PAGE_WIDTH - MARGIN - 10, y - 20, f"Receipt No: {grn_num}")
+        y -= 46
+        pairs_left = [
+            ("Receipt Date", _format_date(grn_date, date_style)),
+            ("PO #", po_ref),
+            ("Consignor", supplier_name),
+            ("Challan No", sup_inv),
+        ]
+        pairs_right = [
+            ("Checked By", received_by),
+            ("Receiving Dock", warehouse),
+            ("Quality Check", inspection_status),
+        ]
+        if delivery_note:
+            pairs_right.append(("Packing Slip No", delivery_note))
+        if vehicle:
+            pairs_right.append(("Transport Reg No", vehicle))
+        pairs_right.extend(
+            [
+                ("Gate Entry No", discovered_grn["gate_entry_no"]),
+                ("Carrier Name", discovered_grn["carrier_name"]),
+                ("Shift Code", discovered_grn["shift_code"]),
+            ]
+        )
+        hbg = colors.HexColor("#6D3B1A")
 
     y1 = _draw_kv_block(c, MARGIN, y, pairs_left, label_w=95)
     y2 = _draw_kv_block(c, PAGE_WIDTH / 2 + 10, y, pairs_right, label_w=95)
     y = min(y1, y2) - 18
 
-    headers = ["Code", "Description", "UOM", "Ordered", "Received", "Accepted", "Rejected", "Remarks"]
-    widths = [54, 156, 36, 46, 48, 48, 46, 70]
-    rows = [
-        [
-            it["item_code"], it["description"], it["uom"],
-            it["ordered_quantity"], it["received_quantity"],
-            it["accepted_quantity"], it["rejected_quantity"], it["remarks"],
+    if layout == "C":
+        headers = ["Particulars", "Material Code", "PO Qty", "Recd Qty", "Ok Qty", "Short/Rejected", "Measure", "Condition"]
+        widths = [150, 56, 44, 48, 44, 62, 42, 58]
+        rows = [
+            [
+                it["description"], it["item_code"],
+                it["ordered_quantity"], it["received_quantity"],
+                it["accepted_quantity"], it["rejected_quantity"], it["uom"], it["remarks"],
+            ]
+            for it in items
         ]
-        for it in items
-    ]
-    y = _draw_table(c, MARGIN, y, widths, headers, rows, right_align_cols={3, 4, 5, 6}, header_bg=hbg)
+        y = _draw_table(c, MARGIN, y, widths, headers, rows, right_align_cols={2, 3, 4, 5}, header_bg=hbg)
+    else:
+        headers = ["Code", "Description", "UOM", "Ordered", "Received", "Accepted", "Rejected", "Remarks"]
+        widths = [54, 156, 36, 46, 48, 48, 46, 70]
+        rows = [
+            [
+                it["item_code"], it["description"], it["uom"],
+                it["ordered_quantity"], it["received_quantity"],
+                it["accepted_quantity"], it["rejected_quantity"], it["remarks"],
+            ]
+            for it in items
+        ]
+        y = _draw_table(c, MARGIN, y, widths, headers, rows, right_align_cols={3, 4, 5, 6}, header_bg=hbg)
 
     if remarks:
         c.setFont(_FONT_BOLD, 9)
@@ -1115,7 +1323,7 @@ def draw_bill_of_exchange(
 ) -> GeneratedDocument:
     """Draw a clean 1-page Bill of Exchange and return ground truth."""
     _init_fonts()
-    is_indian = layout == "A"
+    is_indian = (layout == "A") or (layout == "C" and rng.choice([True, False]))
     currency = "INR" if is_indian else rng.choice(["USD", "EUR"])
     sym = _RUPEE_SYMBOL if currency == "INR" else ("$" if currency == "USD" else "EUR ")
     fmt_amt = _format_indian_amount if is_indian else _format_intl_amount
@@ -1221,7 +1429,7 @@ def draw_bill_of_exchange(
             ]
         )
         _draw_kv_block(c, MARGIN + 16, y, pairs, label_w=145, line_h=16, font_size=9.5)
-    else:
+    elif layout == "B":
         c.setFillColor(colors.HexColor("#111111"))
         c.setFont(_FONT_BOLD, 15)
         c.drawString(MARGIN, y - 18, "COMMERCIAL DRAFT / BILL OF EXCHANGE")
@@ -1248,6 +1456,42 @@ def draw_bill_of_exchange(
             ("Customer Ref", discovered_boe["customer_ref"]),
         ]
         _draw_kv_block(c, MARGIN, y, pairs, label_w=135, line_h=18, font_size=9.5)
+    else:
+        c.setFillColor(colors.HexColor("#2A3B4C"))
+        c.rect(MARGIN, y - 30, PAGE_WIDTH - 2 * MARGIN, 30, fill=1, stroke=0)
+        c.setFillColor(colors.white)
+        c.setFont(_FONT_BOLD, 14)
+        c.drawString(MARGIN + 10, y - 21, "NEGOTIABLE BILL OF EXCHANGE")
+        c.setFont(_FONT_BOLD, 10)
+        c.drawRightString(PAGE_WIDTH - MARGIN - 10, y - 20, f"BOE No: {bill_num}")
+        y -= 48
+
+        c.setFillColor(colors.HexColor("#111111"))
+        pairs_top = [
+            ("Bill Date", _format_date(issue_date, date_style)),
+            ("City of Issue", place_issue),
+            ("Domicile", place_payment),
+            ("Usance", tenor),
+            ("Settlement Date", _format_date(maturity_date, date_style)),
+            ("Curr", currency),
+            ("Sum Payable", fmt_amt(amount_val, sym)),
+            ("The Sum Of", amount_words),
+            ("Drawn By", drawer),
+            ("Acceptor", drawee),
+            ("Pay to the Order Of", payee),
+            ("Accepted Status", acceptance_status),
+            ("Signed by Acceptor", "Yes" if acceptor_sig == "true" else "No"),
+        ]
+        if drawn_under:
+            pairs_top.append(("Contract Ref", drawn_under))
+        pairs_top.extend(
+            [
+                ("Protest Instructions", discovered_boe["protest_instructions"]),
+                ("Bank Branch Code", discovered_boe["bank_branch_code"]),
+                ("Customer Ref", discovered_boe["customer_ref"]),
+            ]
+        )
+        _draw_kv_block(c, MARGIN, y, pairs_top, label_w=135, line_h=17, font_size=9.5)
 
     c.showPage()
     return GeneratedDocument(
@@ -1342,3 +1586,28 @@ def generate_mixed_pdf(
         "condition": "clean",
         "documents": gt_docs,
     }
+
+
+def main() -> None:
+    """CLI entry point supporting --seed and --out for single-PDF generation."""
+    import json as _json
+
+    parser = argparse.ArgumentParser(description="Generate one synthetic PDF + ground-truth JSON.")
+    parser.add_argument("--doc-type", default="invoice", choices=["invoice", "purchase_order", "grn", "bill_of_exchange"])
+    parser.add_argument("--layout", default="A", choices=["A", "B", "C"])
+    parser.add_argument("--multipage", action="store_true")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--out", type=Path, default=Path("eval/holdout/pdfs/sample.pdf"))
+    args = parser.parse_args()
+
+    gt = generate_single_pdf(
+        args.out, doc_type=args.doc_type, seed=args.seed, layout=args.layout, multipage=args.multipage
+    )
+    gt_path = args.out.parent.parent / "ground_truth" / f"{args.out.stem}.json"
+    gt_path.parent.mkdir(parents=True, exist_ok=True)
+    gt_path.write_bytes((_json.dumps(gt, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+    print(f"Generated {args.out} and {gt_path} (seed={args.seed}, layout={args.layout})")
+
+
+if __name__ == "__main__":
+    main()

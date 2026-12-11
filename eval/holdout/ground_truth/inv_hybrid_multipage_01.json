@@ -1,0 +1,164 @@
+{
+  "file": "inv_hybrid_multipage_01.pdf",
+  "condition": "hybrid",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-47020",
+        "invoice_date": "2026-10-09",
+        "due_date": null,
+        "vendor_name": "Gallagher, Abbott and Torres",
+        "vendor_address": "449 Bowen Summit Apt. 320, Justinbury 22629",
+        "vendor_tax_id": "DE785772706",
+        "buyer_name": "Hanson Inc",
+        "buyer_address": "34974 Courtney Turnpike, Amyville 25112",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "3394.13",
+        "tax_total": "339.41",
+        "discount_total": "25.00",
+        "shipping_charges": null,
+        "total_amount": "3708.54",
+        "amount_due": "3708.54",
+        "payment_terms": "Immediate on Receipt",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": 2,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {
+        "salesperson": "Mary Brown",
+        "project_code": "PRJ-600",
+        "customer_ref": "CUST-7546"
+      },
+      "line_items": [
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": null,
+          "quantity": "18",
+          "unit": "ROLL",
+          "unit_price": "17.75",
+          "tax_rate": "10%",
+          "amount": "319.50"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": null,
+          "quantity": "13",
+          "unit": "BOX",
+          "unit_price": "6.00",
+          "tax_rate": "10%",
+          "amount": "78.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": null,
+          "quantity": "5",
+          "unit": "NOS",
+          "unit_price": "70.00",
+          "tax_rate": "10%",
+          "amount": "350.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": null,
+          "quantity": "8",
+          "unit": "ROLL",
+          "unit_price": "8.00",
+          "tax_rate": "10%",
+          "amount": "64.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": null,
+          "quantity": "12",
+          "unit": "UNIT",
+          "unit_price": "117.50",
+          "tax_rate": "10%",
+          "amount": "1410.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": null,
+          "quantity": "3",
+          "unit": "PCS",
+          "unit_price": "27.38",
+          "tax_rate": "10%",
+          "amount": "82.14"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": null,
+          "quantity": "17",
+          "unit": "PCS",
+          "unit_price": "11.13",
+          "tax_rate": "10%",
+          "amount": "189.21"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": null,
+          "quantity": "10",
+          "unit": "NOS",
+          "unit_price": "4.00",
+          "tax_rate": "10%",
+          "amount": "40.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": null,
+          "quantity": "6",
+          "unit": "PCS",
+          "unit_price": "53.13",
+          "tax_rate": "10%",
+          "amount": "318.78"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": null,
+          "quantity": "7",
+          "unit": "SET",
+          "unit_price": "77.50",
+          "tax_rate": "10%",
+          "amount": "542.50"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}
