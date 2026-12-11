@@ -138,6 +138,7 @@ def extract_documents(
         best_schema_fields: Dict[str, LLMField] = {}
         best_discovered: Dict[str, LLMField] = {}
         merged_line_items: List[ExtractedLineItem] = []
+        dropped_empty_rows = 0
 
         chunks = [
             group.pages[i : i + chunk_size]
@@ -211,6 +212,7 @@ def extract_documents(
                         )
                         cells_dict[cell_key] = val_clean if val_clean != "" else None
                 if not any(v is not None for v in cells_dict.values()):
+                    dropped_empty_rows += 1
                     continue
                 merged_line_items.append(
                     ExtractedLineItem(
@@ -221,6 +223,9 @@ def extract_documents(
                         cells=cells_dict,
                     )
                 )
+
+        if dropped_empty_rows > 0:
+            warnings.append(f"line_items_rows_without_cells: {dropped_empty_rows}")
 
         # Build complete canonical fields dictionary (all schema header fields present)
         final_fields: Dict[str, ExtractedField] = {}

@@ -11,6 +11,7 @@ import uuid
 from app.classify import classify_pages
 from app.config import Settings, get_settings
 from app.extract import extract_documents
+from app.guardrails import apply_guardrails
 from app.ingest import ingest_pdf
 from app.kb import SchemaKB, get_kb
 from app.llm import LLMClient, get_llm_client
@@ -84,6 +85,19 @@ def run_pipeline(
             debug=debug,
         )
 
+    with Timer("guardrails", request_id=req_id, logger=logger) as t_guardrails:
+        validated_docs = apply_guardrails(
+            artifacts.documents,
+            groups=groups,
+            kb=resolved_kb,
+            settings=cfg,
+        )
+
+    for vdoc in validated_docs:
+        for w in vdoc.warnings:
+            if "line_items_rows_without_cells:" in w:
+                top_warnings.append(f"Document {vdoc.document_index}: {w}")
+
     page_to_doc_idx: Dict[int, int] = {}
     all_votes: List[PageClassificationVotes] = []
     for grp in groups:
@@ -125,7 +139,7 @@ def run_pipeline(
         "preprocess": preprocess_ms,
         "classify": t_classify.elapsed_ms,
         "extract": t_extract.elapsed_ms,
-        "guardrails": 0,
+        "guardrails": t_guardrails.elapsed_ms,
     }
 
     return ExtractionResponse(
@@ -135,7 +149,7 @@ def run_pipeline(
         processing_ms=total_ms,
         timings_ms=timings_ms,
         pages=page_summaries,
-        documents=artifacts.documents,
+        documents=validated_docs,
         warnings=top_warnings,
         debug=debug_payload,
     )
