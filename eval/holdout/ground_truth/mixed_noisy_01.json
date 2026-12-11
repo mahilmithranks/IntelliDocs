@@ -1,0 +1,349 @@
+{
+  "file": "mixed_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV/26-9413",
+        "invoice_date": "2026-08-02",
+        "due_date": null,
+        "vendor_name": "Yates Group",
+        "vendor_address": "14241 James Center, South Seanfort 82788",
+        "vendor_tax_id": "27GTTZB7309Z2Z2",
+        "buyer_name": "Everett Inc",
+        "buyer_address": "0274 Joseph Burg Suite 082, Lake Christina 43800",
+        "buyer_tax_id": "33WXBCM8122A5ZA",
+        "po_reference": "PO-2026-312",
+        "currency": "INR",
+        "subtotal": "220720.00",
+        "tax_total": "39729.60",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "260899.60",
+        "amount_due": "260899.60",
+        "payment_terms": "Immediate on Receipt",
+        "bank_details": "HDFC Bank, A/C 7719367366, IFSC HDFC0000531"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": 2,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": 2
+      },
+      "discovered_fields": {
+        "salesperson": "Alexis Simmons",
+        "project_code": "PRJ-336",
+        "customer_ref": "CUST-8321",
+        "e_way_bill_no": "EWB-11048651"
+      },
+      "line_items": [
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": "7307",
+          "quantity": "18",
+          "unit": "NOS",
+          "unit_price": "320.00",
+          "tax_rate": "18%",
+          "amount": "5760.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": "8544",
+          "quantity": "18",
+          "unit": "ROLL",
+          "unit_price": "1420.00",
+          "tax_rate": "18%",
+          "amount": "25560.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": "8504",
+          "quantity": "6",
+          "unit": "UNIT",
+          "unit_price": "9400.00",
+          "tax_rate": "18%",
+          "amount": "56400.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "9",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "16650.00"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": "8481",
+          "quantity": "6",
+          "unit": "PCS",
+          "unit_price": "2750.00",
+          "tax_rate": "18%",
+          "amount": "16500.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": "3920",
+          "quantity": "12",
+          "unit": "ROLL",
+          "unit_price": "640.00",
+          "tax_rate": "18%",
+          "amount": "7680.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": "8412",
+          "quantity": "3",
+          "unit": "PCS",
+          "unit_price": "2190.00",
+          "tax_rate": "18%",
+          "amount": "6570.00"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": "8536",
+          "quantity": "8",
+          "unit": "SET",
+          "unit_price": "6200.00",
+          "tax_rate": "18%",
+          "amount": "49600.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "5",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "2400.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "6",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "33600.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "document_type": "bill_of_exchange",
+      "pages": [
+        3
+      ],
+      "fields": {
+        "bill_number": "BOE-2026-164",
+        "issue_date": "2026-03-24",
+        "place_of_issue": "Floresburgh",
+        "drawer": "Lawson, Wagner and Hernandez",
+        "drawee": "Carson Ltd",
+        "payee": "Leon-Pittman Bank",
+        "amount_figures": "23500.00",
+        "amount_words": "Twenty Three Thousand Five Hundred Euros Only",
+        "currency": "EUR",
+        "tenor": "90 days after sight",
+        "maturity_date": "2026-06-22",
+        "place_of_payment": "New Jamieville",
+        "drawn_under_reference": "LC-30266",
+        "acceptance_status": "Accepted",
+        "acceptor_signature_present": "true",
+        "endorsements": null
+      },
+      "field_pages": {
+        "bill_number": 3,
+        "issue_date": 3,
+        "place_of_issue": 3,
+        "drawer": 3,
+        "drawee": 3,
+        "payee": 3,
+        "amount_figures": 3,
+        "amount_words": 3,
+        "currency": 3,
+        "tenor": 3,
+        "maturity_date": 3,
+        "place_of_payment": 3,
+        "drawn_under_reference": 3,
+        "acceptance_status": 3,
+        "acceptor_signature_present": 3,
+        "endorsements": null
+      },
+      "discovered_fields": {
+        "protest_instructions": "No Protest",
+        "bank_branch_code": "BR-902",
+        "customer_ref": "CUST-3971"
+      },
+      "line_items": [],
+      "line_item_pages": []
+    },
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        4,
+        5
+      ],
+      "fields": {
+        "po_number": "PO-2026-4082",
+        "po_date": "2026-01-03",
+        "buyer_name": "Riley, Craig and Kelley",
+        "buyer_address": "956 Sean Vista Suite 726, Bryanside 20767",
+        "supplier_name": "Brown and Sons",
+        "supplier_address": "19633 Brown Wall, Port Jesse 07209",
+        "bill_to": "956 Sean Vista Suite 726, Bryanside 20767",
+        "ship_to": "Warehouse 2, East Miguel Industrial Park",
+        "delivery_date": "2026-01-19",
+        "payment_terms": "Net 30 Days",
+        "incoterms": null,
+        "currency": "INR",
+        "requisition_number": "REQ-680",
+        "subtotal": "200120.00",
+        "tax_total": "36021.60",
+        "total_amount": "236141.60",
+        "approved_by": "David Cameron"
+      },
+      "field_pages": {
+        "po_number": 4,
+        "po_date": 4,
+        "buyer_name": 4,
+        "buyer_address": 4,
+        "supplier_name": 4,
+        "supplier_address": 4,
+        "bill_to": 4,
+        "ship_to": 4,
+        "delivery_date": 4,
+        "payment_terms": 4,
+        "incoterms": null,
+        "currency": 4,
+        "requisition_number": 4,
+        "subtotal": 5,
+        "tax_total": 5,
+        "total_amount": 5,
+        "approved_by": 5
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-704",
+        "buyer_contact": "Crystal Velez"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "11",
+          "uom": "SET",
+          "unit_price": "1850.00",
+          "amount": "20350.00"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "8",
+          "uom": "PCS",
+          "unit_price": "890.00",
+          "amount": "7120.00"
+        },
+        {
+          "item_code": "ITM-108",
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "7",
+          "uom": "PCS",
+          "unit_price": "2190.00",
+          "amount": "15330.00"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "10",
+          "uom": "NOS",
+          "unit_price": "320.00",
+          "amount": "3200.00"
+        },
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "6",
+          "uom": "ROLL",
+          "unit_price": "1420.00",
+          "amount": "8520.00"
+        },
+        {
+          "item_code": "ITM-106",
+          "description": "PLC I/O Expansion Module",
+          "quantity": "9",
+          "uom": "NOS",
+          "unit_price": "5600.00",
+          "amount": "50400.00"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "8",
+          "uom": "PCS",
+          "unit_price": "4250.00",
+          "amount": "34000.00"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "10",
+          "uom": "BOX",
+          "unit_price": "480.00",
+          "amount": "4800.00"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "6",
+          "uom": "UNIT",
+          "unit_price": "9400.00",
+          "amount": "56400.00"
+        }
+      ],
+      "line_item_pages": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  ]
+}

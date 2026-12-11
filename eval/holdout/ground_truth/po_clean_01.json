@@ -1,0 +1,104 @@
+{
+  "file": "po_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "po_number": "PO-2026-6571",
+        "po_date": "2026-04-13",
+        "buyer_name": "Lee-Tran",
+        "buyer_address": "562 Angela Crescent Apt. 920, Cameronchester 93201",
+        "supplier_name": "Allen-Patterson",
+        "supplier_address": "442 Martin Greens, Port Kevinhaven 71085",
+        "bill_to": "562 Angela Crescent Apt. 920, Cameronchester 93201",
+        "ship_to": "Warehouse 4, South Danielhaven Industrial Park",
+        "delivery_date": "2026-04-28",
+        "payment_terms": "Net 30 Days",
+        "incoterms": "FOB",
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "2327.08",
+        "tax_total": "186.17",
+        "total_amount": "2513.25",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 1,
+        "po_date": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "supplier_name": 1,
+        "supplier_address": 1,
+        "bill_to": 1,
+        "ship_to": 1,
+        "delivery_date": 1,
+        "payment_terms": 1,
+        "incoterms": 1,
+        "currency": 1,
+        "requisition_number": null,
+        "subtotal": 1,
+        "tax_total": 1,
+        "total_amount": 1,
+        "approved_by": null
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-MFG",
+        "project_code": "PRJ-395",
+        "buyer_contact": "Dawn Ross"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "10",
+          "uom": "SET",
+          "unit_price": "77.50",
+          "amount": "775.00"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "8",
+          "uom": "UNIT",
+          "unit_price": "117.50",
+          "amount": "940.00"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "16",
+          "uom": "PCS",
+          "unit_price": "11.13",
+          "amount": "178.08"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "14",
+          "uom": "BOX",
+          "unit_price": "6.00",
+          "amount": "84.00"
+        },
+        {
+          "item_code": "ITM-106",
+          "description": "PLC I/O Expansion Module",
+          "quantity": "5",
+          "uom": "NOS",
+          "unit_price": "70.00",
+          "amount": "350.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

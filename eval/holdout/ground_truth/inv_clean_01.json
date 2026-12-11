@@ -1,0 +1,113 @@
+{
+  "file": "inv_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV-94503",
+        "invoice_date": "2026-03-15",
+        "due_date": null,
+        "vendor_name": "Cortez, Cook and Mercer",
+        "vendor_address": "5162 Watson Ford Suite 586, Christopherberg 82885",
+        "vendor_tax_id": "DE230631414",
+        "buyer_name": "Smith, Hicks and Pitts",
+        "buyer_address": "26744 Alvarez Villages Suite 696, South Deniseland 13574",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "3037.05",
+        "tax_total": "303.71",
+        "discount_total": "25.00",
+        "shipping_charges": null,
+        "total_amount": "3315.76",
+        "amount_due": "3315.76",
+        "payment_terms": "Net 15 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": 1,
+        "shipping_charges": null,
+        "total_amount": 1,
+        "amount_due": 1,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {
+        "salesperson": "Sean Pratt",
+        "project_code": "PRJ-907",
+        "customer_ref": "CUST-5967"
+      },
+      "line_items": [
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": null,
+          "quantity": "18",
+          "unit": "PCS",
+          "unit_price": "34.38",
+          "tax_rate": "10%",
+          "amount": "618.84"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": null,
+          "quantity": "14",
+          "unit": "SET",
+          "unit_price": "77.50",
+          "tax_rate": "10%",
+          "amount": "1085.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": null,
+          "quantity": "2",
+          "unit": "SET",
+          "unit_price": "23.13",
+          "tax_rate": "10%",
+          "amount": "46.26"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": null,
+          "quantity": "7",
+          "unit": "NOS",
+          "unit_price": "70.00",
+          "tax_rate": "10%",
+          "amount": "490.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": null,
+          "quantity": "15",
+          "unit": "PCS",
+          "unit_price": "53.13",
+          "tax_rate": "10%",
+          "amount": "796.95"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "file": "mixed_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-34878",
+        "invoice_date": "2026-03-01",
+        "due_date": null,
+        "vendor_name": "Mccann-Shannon",
+        "vendor_address": "6141 Simpson Curve, Jamesmouth 63117",
+        "vendor_tax_id": "DE362839177",
+        "buyer_name": "Harding, Rivera and Lynch",
+        "buyer_address": "59164 Mary Point, Port Robertville 99866",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "3395.09",
+        "tax_total": "339.52",
+        "discount_total": "25.00",
+        "shipping_charges": null,
+        "total_amount": "3709.61",
+        "amount_due": "3709.61",
+        "payment_terms": "Net 15 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": 2,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {
+        "salesperson": "Vanessa Stanley",
+        "project_code": "PRJ-317",
+        "customer_ref": "CUST-8939"
+      },
+      "line_items": [
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": null,
+          "quantity": "11",
+          "unit": "PCS",
+          "unit_price": "34.38",
+          "tax_rate": "10%",
+          "amount": "378.18"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": null,
+          "quantity": "3",
+          "unit": "BOX",
+          "unit_price": "6.00",
+          "tax_rate": "10%",
+          "amount": "18.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": null,
+          "quantity": "9",
+          "unit": "PCS",
+          "unit_price": "11.13",
+          "tax_rate": "10%",
+          "amount": "100.17"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": null,
+          "quantity": "3",
+          "unit": "UNIT",
+          "unit_price": "117.50",
+          "tax_rate": "10%",
+          "amount": "352.50"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": null,
+          "quantity": "15",
+          "unit": "ROLL",
+          "unit_price": "17.75",
+          "tax_rate": "10%",
+          "amount": "266.25"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": null,
+          "quantity": "11",
+          "unit": "SET",
+          "unit_price": "23.13",
+          "tax_rate": "10%",
+          "amount": "254.43"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": null,
+          "quantity": "5",
+          "unit": "NOS",
+          "unit_price": "4.00",
+          "tax_rate": "10%",
+          "amount": "20.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": null,
+          "quantity": "12",
+          "unit": "PCS",
+          "unit_price": "53.13",
+          "tax_rate": "10%",
+          "amount": "637.56"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": null,
+          "quantity": "16",
+          "unit": "SET",
+          "unit_price": "77.50",
+          "tax_rate": "10%",
+          "amount": "1240.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": null,
+          "quantity": "16",
+          "unit": "ROLL",
+          "unit_price": "8.00",
+          "tax_rate": "10%",
+          "amount": "128.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        3
+      ],
+      "fields": {
+        "po_number": "PO-2026-1420",
+        "po_date": "2026-09-04",
+        "buyer_name": "Boyer, Hayes and Marks",
+        "buyer_address": "81730 Walker Valleys Suite 131, Bowersbury 16571",
+        "supplier_name": "Vazquez-Daniels",
+        "supplier_address": "1665 Charles Viaduct Apt. 866, Hernandezmouth 27008",
+        "bill_to": "81730 Walker Valleys Suite 131, Bowersbury 16571",
+        "ship_to": "Warehouse 3, Nixonstad Industrial Park",
+        "delivery_date": "2026-09-18",
+        "payment_terms": "50% Advance, 50% on Delivery",
+        "incoterms": null,
+        "currency": "INR",
+        "requisition_number": "REQ-628",
+        "subtotal": "181100.00",
+        "tax_total": "32598.00",
+        "total_amount": "213698.00",
+        "approved_by": "Mr. Terry James"
+      },
+      "field_pages": {
+        "po_number": 3,
+        "po_date": 3,
+        "buyer_name": 3,
+        "buyer_address": 3,
+        "supplier_name": 3,
+        "supplier_address": 3,
+        "bill_to": 3,
+        "ship_to": 3,
+        "delivery_date": 3,
+        "payment_terms": 3,
+        "incoterms": null,
+        "currency": 3,
+        "requisition_number": 3,
+        "subtotal": 3,
+        "tax_total": 3,
+        "total_amount": 3,
+        "approved_by": 3
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-LOG",
+        "project_code": "PRJ-442",
+        "buyer_contact": "Regina Simpson"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-110",
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "20",
+          "uom": "ROLL",
+          "unit_price": "640.00",
+          "amount": "12800.00"
+        },
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "13",
+          "uom": "SET",
+          "unit_price": "1850.00",
+          "amount": "24050.00"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "17",
+          "uom": "SET",
+          "unit_price": "6200.00",
+          "amount": "105400.00"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "6",
+          "uom": "PCS",
+          "unit_price": "4250.00",
+          "amount": "25500.00"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "15",
+          "uom": "PCS",
+          "unit_price": "890.00",
+          "amount": "13350.00"
+        }
+      ],
+      "line_item_pages": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "document_type": "grn",
+      "pages": [
+        4
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-640",
+        "grn_date": "2026-02-12",
+        "po_reference": "PO-2026-7763",
+        "supplier_name": "Cobb, Greer and Thomas",
+        "supplier_invoice_number": "SINV-7685",
+        "delivery_note_number": "DN-942",
+        "received_by": "James Wright",
+        "warehouse_location": "WH-West Dock 2",
+        "vehicle_number": "MH-12-AB-8491",
+        "inspection_status": "Passed",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 4,
+        "grn_date": 4,
+        "po_reference": 4,
+        "supplier_name": 4,
+        "supplier_invoice_number": 4,
+        "delivery_note_number": 4,
+        "received_by": 4,
+        "warehouse_location": 4,
+        "vehicle_number": 4,
+        "inspection_status": 4,
+        "remarks": 4
+      },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-8061",
+        "carrier_name": "Baldwin Logistics",
+        "shift_code": "SHIFT-A"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "ordered_quantity": "22",
+          "received_quantity": "22",
+          "accepted_quantity": "21",
+          "rejected_quantity": "1",
+          "uom": "PCS",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "ordered_quantity": "11",
+          "received_quantity": "10",
+          "accepted_quantity": "10",
+          "rejected_quantity": "0",
+          "uom": "NOS",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-109",
+          "description": "Optical Proximity Sensor M18",
+          "ordered_quantity": "9",
+          "received_quantity": "9",
+          "accepted_quantity": "9",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}
