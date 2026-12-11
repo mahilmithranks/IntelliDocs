@@ -1,0 +1,117 @@
+"""Tests for Phase 6 confidence scoring, status assignment, and review flags."""
+
+from __future__ import annotations
+
+import pytest
+
+from app.confidence import (
+    assign_field_status,
+    compute_field_confidence,
+    compute_needs_review,
+)
+from app.config import Settings
+from app.models import (
+    DocumentExtraction,
+    FieldStatus,
+    RejectedField,
+    ValidationCheck,
+)
+
+
+def test_confidence_formula_and_penalties() -> None:
+    """Confidence follows 0.4*llm + 0.4*grounding + 0.2*validation with exact penalties."""
+    # Clean high scores
+    sc_ok = compute_field_confidence(
+        llm_confidence=0.95, grounding=1.0, format_valid=True
+    )
+    assert sc_ok == pytest.approx(0.98, abs=1e-4)
+
+    # Invalid format drops validation_score from 1.0 to 0.4 (delta = -0.12)
+    sc_bad_fmt = compute_field_confidence(
+        llm_confidence=0.95, grounding=1.0, format_valid=False
+    )
+    assert sc_bad_fmt == pytest.approx(0.86, abs=1e-4)
+
+    # Arithmetic failure subtracts 0.15
+    sc_arith = compute_field_confidence(
+        llm_confidence=0.95, grounding=1.0, format_valid=True, arithmetic_failed=True
+    )
+    assert sc_arith == pytest.approx(0.83, abs=1e-4)
+
+    # Label inconsistency subtracts 0.30
+    sc_label = compute_field_confidence(
+        llm_confidence=0.95, grounding=1.0, format_valid=True, label_consistent=False
+    )
+    assert sc_label == pytest.approx(0.68, abs=1e-4)
+
+    # Ambiguous date lowers confidence slightly (-0.08)
+    sc_amb = compute_field_confidence(
+        llm_confidence=0.95, grounding=1.0, format_valid=True, ambiguous_date=True
+    )
+    assert sc_amb == pytest.approx(0.90, abs=1e-4)
+
+    # Clamped at [0.0, 1.0]
+    assert (
+        compute_field_confidence(
+            llm_confidence=0.0,
+            grounding=0.0,
+            format_valid=False,
+            arithmetic_failed=True,
+            label_consistent=False,
+        )
+        == 0.0
+    )
+
+
+def test_assign_field_status_all_states() -> None:
+    """Field status transitions cover ok, low_confidence, missing, and rejected_ungrounded."""
+    cfg = Settings(conf_ok=0.80, conf_low=0.50)
+
+    assert assign_field_status("INV-1", 0.90, cfg) == FieldStatus.ok
+    assert assign_field_status("INV-1", 0.79, cfg) == FieldStatus.low_confidence
+    assert assign_field_status("INV-1", 0.20, cfg) == FieldStatus.low_confidence
+    assert assign_field_status(None, 0.90, cfg) == FieldStatus.missing
+    assert assign_field_status("  ", 0.90, cfg) == FieldStatus.missing
+    assert assign_field_status("FAKE", 0.0, cfg, rejected=True) == FieldStatus.rejected_ungrounded
+    assert (
+        assign_field_status("Supplier Co", 0.95, cfg, label_consistent=False)
+        == FieldStatus.low_confidence
+    )
+
+
+def test_compute_needs_review_conditions() -> None:
+    """Document needs_review triggers on missing req, low conf, rejected, failed check, or low type conf."""
+    cfg = Settings()
+    base = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.92,
+        pages=[1],
+    )
+    assert compute_needs_review(base, [ValidationCheck(name="t", passed=True)], cfg) is False
+
+    # Type confidence < 0.6
+    low_type = base.model_copy(update={"type_confidence": 0.55})
+    assert compute_needs_review(low_type, [], cfg) is True
+
+    # Missing required field
+    miss_req = base.model_copy(update={"missing_required_fields": ["invoice_number"]})
+    assert compute_needs_review(miss_req, [], cfg) is True
+
+    # Low confidence field
+    low_fld = base.model_copy(update={"low_confidence_fields": ["buyer_name"]})
+    assert compute_needs_review(low_fld, [], cfg) is True
+
+    # Rejected field
+    rej_fld = base.model_copy(
+        update={
+            "rejected_fields": [
+                RejectedField(name="total_amount", raw_llm_value="999", reason="ungrounded")
+            ]
+        }
+    )
+    assert compute_needs_review(rej_fld, [], cfg) is True
+
+    # Failed arithmetic check triggers review; passed=None does not fail by itself
+    assert compute_needs_review(base, [ValidationCheck(name="c", passed=False)], cfg) is True
+    assert compute_needs_review(base, [ValidationCheck(name="c", passed=None)], cfg) is False

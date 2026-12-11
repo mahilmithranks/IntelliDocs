@@ -17,3 +17,5 @@ chromadb
 google-genai
 tenacity
 diskcache
+rapidfuzz
+python-dateutil
