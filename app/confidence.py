@@ -2,10 +2,54 @@
 
 from __future__ import annotations
 
-from typing import Optional, Sequence
+from typing import Dict, Optional, Sequence, Tuple
 
 from app.config import Settings
-from app.models import DocumentExtraction, FieldStatus, ValidationCheck
+from app.models import DocumentExtraction, ExtractedField, FieldStatus, ValidationCheck
+from app.utils import collapse_ws
+
+_BENIGN_SHARED_VALUE_PAIRS = {
+    frozenset({"total_amount", "amount_due"}),
+    frozenset({"buyer_address", "bill_to"}),
+    frozenset({"buyer_address", "ship_to"}),
+    frozenset({"bill_to", "ship_to"}),
+}
+
+
+def find_duplicate_evidence_or_bbox_pairs(
+    fields: Dict[str, ExtractedField],
+) -> list[Tuple[str, str, str]]:
+    """Detect distinct populated fields citing the same evidence span or narrow bbox."""
+    collisions: list[Tuple[str, str, str]] = []
+    items = [
+        (k, f)
+        for k, f in sorted(fields.items())
+        if f.value is not None and str(f.value).strip() != ""
+    ]
+    for i in range(len(items)):
+        k1, f1 = items[i]
+        v1 = collapse_ws(str(f1.value))
+        ev1 = collapse_ws(f1.evidence or "")
+        for j in range(i + 1, len(items)):
+            k2, f2 = items[j]
+            v2 = collapse_ws(str(f2.value))
+            ev2 = collapse_ws(f2.evidence or "")
+            if v1 == v2 and frozenset({k1, k2}) in _BENIGN_SHARED_VALUE_PAIRS:
+                continue
+            if f1.page != f2.page:
+                continue
+            same_ev = bool(ev1 and ev2 and len(ev1) >= 8 and ev1 == ev2)
+            same_bbox = bool(
+                f1.bbox is not None
+                and f2.bbox is not None
+                and f1.bbox == f2.bbox
+                and (f1.bbox[2] - f1.bbox[0]) <= 0.45
+                and "currency" not in {k1, k2}
+            )
+            if same_ev or (same_bbox and v1 != v2):
+                kind = "evidence" if same_ev else "bbox"
+                collisions.append((k1, k2, kind))
+    return collisions
 
 
 def clamp01(value: float) -> float:
@@ -61,12 +105,26 @@ def compute_needs_review(
     checks: Sequence[ValidationCheck],
     settings: Optional[Settings] = None,
 ) -> bool:
-    """Determine document-level needs_review per Section 8.3."""
+    """Determine document-level needs_review from Section 8.3 and general review triggers."""
     _ = settings
     if doc.document_type == "unknown" or doc.type_confidence < 0.6:
         return True
     if doc.missing_required_fields or doc.low_confidence_fields or doc.rejected_fields:
         return True
     if any(chk.passed is False for chk in checks):
+        return True
+    if any(
+        chk.passed is None and "line items" in chk.detail.lower()
+        for chk in checks
+    ):
+        return True
+    if any(
+        "line_items_rows_without_cells:" in w or "ambiguous_date" in w or "duplicate_citation:" in w
+        for w in doc.warnings
+    ):
+        return True
+    if any(f.checks.get("ambiguous_date") is True for f in doc.fields.values()):
+        return True
+    if find_duplicate_evidence_or_bbox_pairs(doc.fields):
         return True
     return False

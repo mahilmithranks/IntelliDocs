@@ -13,6 +13,7 @@ from app.confidence import (
     clamp01,
     compute_field_confidence,
     compute_needs_review,
+    find_duplicate_evidence_or_bbox_pairs,
 )
 from app.config import Settings
 from app.kb import SchemaKB
@@ -365,8 +366,15 @@ def _find_bbox_for_value(val: str, page: Optional[PageData]) -> Optional[List[fl
         w_ws = strip_ws(wb.text)
         if target_ws and target_ws in w_ws:
             return _union([wb.bbox])
-        if is_num and len(target_digits) >= 3 and target_digits in digits_stream(wb.text):
-            return _union([wb.bbox])
+        if is_num and len(target_digits) >= 3:
+            val_num = parse_amount(val)
+            wb_tokens = extract_numeric_tokens_for_grounding(wb.text)
+            if any(
+                tok_d == target_digits
+                or (val_num is not None and tok_f is not None and abs(tok_f - val_num) <= 1e-4)
+                for tok_d, tok_f in wb_tokens
+            ):
+                return _union([wb.bbox])
         if len(target_look) >= 4 and target_look in map_ocr_lookalikes(wb.text):
             return _union([wb.bbox])
 
@@ -1015,6 +1023,11 @@ def apply_guardrails(
             elif fld.status in {FieldStatus.missing, FieldStatus.rejected_ungrounded}:
                 if fname in required_headers and fname not in missing_required:
                     missing_required.append(fname)
+
+        for k1, k2, kind in find_duplicate_evidence_or_bbox_pairs(new_fields):
+            warnings.append(
+                f"duplicate_citation: fields '{k1}' and '{k2}' share the same {kind} span."
+            )
 
         updated_doc = doc.model_copy(
             update={
