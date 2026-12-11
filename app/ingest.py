@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 import time
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import cv2
 import numpy as np
@@ -66,6 +66,91 @@ def _extract_native_words(page: pymupdf.Page) -> List[WordBox]:
             )
         )
     return words
+
+
+def _extract_column_ordered_text(page: pymupdf.Page, fallback_text: str) -> str:
+    """Order digital PDF lines cleanly, separating stacked 2-column blocks vertically."""
+    rect = page.rect
+    pw = float(rect.width) if rect.width > 0 else 1.0
+    ph = float(rect.height) if rect.height > 0 else 1.0
+
+    spans: List[Tuple[float, float, float, float, str]] = []
+    for block in page.get_text("dict").get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for ln in block.get("lines", []):
+            txt = "".join(str(sp.get("text", "")) for sp in ln.get("spans", [])).strip()
+            if not txt:
+                continue
+            x0, y0, x1, y1 = ln.get("bbox", (0.0, 0.0, 0.0, 0.0))
+            spans.append((x0 / pw, y0 / ph, x1 / pw, y1 / ph, txt))
+
+    if not spans:
+        return fallback_text.strip()
+
+    spans.sort(key=lambda t: (round(t[1], 3), t[0]))
+    rows: List[List[Tuple[float, float, float, float, str]]] = []
+    for sp in spans:
+        if rows and abs(sp[1] - rows[-1][0][1]) <= 0.008:
+            rows[-1].append(sp)
+        else:
+            rows.append([sp])
+    for row in rows:
+        row.sort(key=lambda t: t[0])
+
+    split_x = 0.49
+    tol = 0.015
+
+    def _split_two_col(
+        row: List[Tuple[float, float, float, float, str]],
+    ) -> Optional[Tuple[List[Tuple[float, float, float, float, str]], List[Tuple[float, float, float, float, str]]]]:
+        if any(s[0] < split_x - tol and s[2] > split_x + tol for s in row):
+            return None
+        left = [s for s in row if s[2] <= split_x + tol]
+        right = [s for s in row if s[0] >= split_x - tol]
+        if len(left) + len(right) != len(row):
+            return None
+        if len(left) > 2 or len(right) > 2:
+            return None
+        return left, right
+
+    out_lines: List[str] = []
+    i = 0
+    n = len(rows)
+    while i < n:
+        lr0 = _split_two_col(rows[i])
+        if lr0 is not None and lr0[0] and lr0[1]:
+            j = i
+            band: List[
+                Tuple[
+                    List[Tuple[float, float, float, float, str]],
+                    List[Tuple[float, float, float, float, str]],
+                ]
+            ] = []
+            while j < n:
+                lr = _split_two_col(rows[j])
+                if lr is None:
+                    break
+                if j > i and (rows[j][0][1] - rows[j - 1][0][3]) > 0.035:
+                    break
+                band.append(lr)
+                j += 1
+            both_count = sum(1 for left, right in band if left and right)
+            if both_count >= 2:
+                for left, _right in band:
+                    if left:
+                        out_lines.append(" ".join(s[4] for s in left))
+                out_lines.append("")
+                for _left, right in band:
+                    if right:
+                        out_lines.append(" ".join(s[4] for s in right))
+                i = j
+                continue
+        out_lines.append(" ".join(s[4] for s in rows[i]))
+        i += 1
+
+    ordered = "\n".join(out_lines).strip()
+    return ordered or fallback_text.strip()
 
 
 def _page_has_full_image(page: pymupdf.Page) -> bool:
@@ -160,6 +245,7 @@ def ingest_pdf(
             if use_text:
                 text_poor = has_full_img and alnum_share < 0.70
                 words = _extract_native_words(page)
+                ordered_text = _extract_column_ordered_text(page, raw_text)
                 image_png: Optional[bytes] = None
                 if render_text_pages or text_poor:
                     bgr = _render_page_bgr(page, dpi=cfg.render_dpi)
@@ -169,7 +255,7 @@ def ingest_pdf(
                     PageData(
                         page_no=page_no,
                         mode=PageMode.text,
-                        text=raw_text.strip(),
+                        text=ordered_text,
                         image_png=image_png,
                         words=words,
                         preprocessing=PreprocessingInfo(),

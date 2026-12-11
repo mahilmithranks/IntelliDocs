@@ -116,3 +116,29 @@ def test_ingest_sample_clean_pdf() -> None:
     assert pages[0].mode == PageMode.text
     assert "TAX INVOICE" in pages[0].text
 
+
+def test_column_ordered_text_separates_two_column_blocks() -> None:
+    """Side-by-side 2-column blocks on a digital PDF read left column then right column."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    # Two-column block placed horizontally side-by-side at matching y coordinates
+    page.insert_text((45, 120), "Customer:", fontsize=10)
+    page.insert_text((310, 120), "Supplier:", fontsize=10)
+    page.insert_text((45, 136), "Alpha Buyers Ltd", fontsize=10)
+    page.insert_text((310, 136), "Omega Vendors Inc", fontsize=10)
+    page.insert_text((45, 152), "10 West Street, NY", fontsize=10)
+    page.insert_text((310, 152), "99 East Road, TX", fontsize=10)
+    # Footer note to exceed min_text_chars=50 reliably
+    page.insert_text((45, 220), "Payment Terms: Net 30 Days Invoice Total USD 500.00", fontsize=10)
+    pdf_bytes = doc.tobytes()
+    doc.close()
+
+    pages = ingest_pdf(pdf_bytes)
+    txt = pages[0].text
+    idx_cust = txt.index("Customer:")
+    idx_alpha = txt.index("Alpha Buyers Ltd")
+    idx_supp = txt.index("Supplier:")
+    idx_omega = txt.index("Omega Vendors Inc")
+    assert idx_cust < idx_alpha < idx_supp < idx_omega
+
+
