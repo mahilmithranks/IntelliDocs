@@ -206,7 +206,12 @@ def extract_documents(
                 for cell in item.cells:
                     cell_key = _to_snake_case(cell.name)
                     if cell_key:
-                        cells_dict[cell_key] = cell.value
+                        val_clean = (
+                            cell.value.strip() if isinstance(cell.value, str) else cell.value
+                        )
+                        cells_dict[cell_key] = val_clean if val_clean != "" else None
+                if not any(v is not None for v in cells_dict.values()):
+                    continue
                 merged_line_items.append(
                     ExtractedLineItem(
                         row=len(merged_line_items) + 1,

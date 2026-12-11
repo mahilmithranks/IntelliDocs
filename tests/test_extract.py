@@ -158,3 +158,73 @@ def test_post_extract_endpoint_offline_and_errors(monkeypatch: Any) -> None:
             assert "request_id" in bad_json and bad_json["request_id"]
     finally:
         get_settings.cache_clear()
+
+
+def test_empty_line_items_are_dropped_during_merge(tmp_path: Path) -> None:
+    """Line-item rows with no cells or only empty/whitespace values must be dropped."""
+
+    class EmptyRowsStubClient(LLMClient):
+        def __init__(self) -> None:
+            super().__init__("stub", "stub-empty-rows", cache_enabled=False)
+
+        def _call_uncached(self, system: str, parts: Sequence[PromptPart], response_model: Type[Any]) -> Any:
+            return LLMExtraction(
+                fields=[
+                    LLMField(name="invoice_number", value="INV-77", page=1, evidence="INV-77", confidence=0.95),
+                ],
+                discovered_fields=[],
+                line_items=[
+                    LLMLineItem(page=1, evidence="empty cells list", cells=[], confidence=0.9),
+                    LLMLineItem(
+                        page=1,
+                        evidence="only whitespace cells",
+                        cells=[LLMCell(name="description", value="   "), LLMCell(name="amount", value=None)],
+                        confidence=0.9,
+                    ),
+                    LLMLineItem(
+                        page=1,
+                        evidence="Widget X 2 50.00 100.00",
+                        cells=[LLMCell(name="description", value="Widget X"), LLMCell(name="amount", value="100.00")],
+                        confidence=0.92,
+                    ),
+                ],
+            )
+
+    cfg = Settings(conf_ok=0.80)
+    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    group = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[PageData(page_no=1, mode=PageMode.text, text="INV-77 Widget X 2 50.00 100.00")],
+    )
+    artifacts = extract_documents([group], kb=kb, llm_client=EmptyRowsStubClient(), settings=cfg)
+    items = artifacts.documents[0].line_items
+    assert len(items) == 1
+    assert items[0].row == 1
+    assert items[0].cells["description"] == "Widget X"
+
+
+def test_debug_output_never_contains_api_key(monkeypatch: Any) -> None:
+    """Serialized debug output must never leak GEMINI_API_KEY or GROQ_API_KEY."""
+    secret_gemini = "AIzaSySecretTestKey987654321DoNotLeak"
+    secret_groq = "gsk_SecretGroqTestKey987654321DoNotLeak"
+    monkeypatch.setenv("MOCK_LLM", "true")
+    monkeypatch.setenv("GEMINI_API_KEY", secret_gemini)
+    monkeypatch.setenv("GROQ_API_KEY", secret_groq)
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    try:
+        with TestClient(app) as client:
+            sample_bytes = Path("eval/dataset/pdfs/inv_clean_01.pdf").read_bytes()
+            resp = client.post(
+                "/extract?debug=true",
+                files={"file": ("inv_clean_01.pdf", sample_bytes, "application/pdf")},
+            )
+            assert resp.status_code == 200
+            raw_text = resp.text
+            assert secret_gemini not in raw_text
+            assert secret_groq not in raw_text
+    finally:
+        get_settings.cache_clear()
