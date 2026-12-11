@@ -24,6 +24,7 @@ from app.models import (
     PageMode,
     WordBox,
 )
+from app.utils import parse_amount
 
 
 def _doc_field(
@@ -111,6 +112,11 @@ def test_grounding_whitespace_lookalikes_lakh_amounts_and_rejection(tmp_path: Pa
     assert out.fields["tax_total"].status == FieldStatus.rejected_ungrounded
     assert any(r.name == "tax_total" and r.raw_llm_value == "999999.00" for r in out.rejected_fields)
     assert out.needs_review is True
+    assert parse_amount("EUR4,180.42") == 4180.42
+    assert parse_amount("INR1,23,323.40") == 123323.40
+    assert parse_amount("US$1,200.50") == 1200.50
+    assert parse_amount("Rs.500/-") == 500.0
+    assert parse_amount("1.234,56") == 1234.56
 
 
 def test_date_normalization_dayfirst_monthfirst_and_ambiguous(tmp_path: Path) -> None:

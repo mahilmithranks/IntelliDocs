@@ -197,7 +197,7 @@ def parse_amount(raw: Optional[str]) -> Optional[float]:
         s = s[1:].strip()
 
     # Strip currency markers and trailing /-
-    s = re.sub(r"(?i)\b(inr|usd|eur|gbp|rs\.?|us\$)\b", "", s)
+    s = re.sub(r"(?i)(?<![A-Za-z])(?:us\$|inr|usd|eur|gbp|rs\.?)(?=\s*[\d.,+\-]|\b)", "", s)
     s = s.replace("₹", "").replace("$", "").replace("€", "").replace("£", "")
     s = re.sub(r"/-\s*$", "", s).strip()
     # Collapse spaces around commas/decimals inserted by OCR, reject multiple distinct numbers

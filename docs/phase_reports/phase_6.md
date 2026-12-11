@@ -6,7 +6,7 @@
 - Built **confidence scoring and review flags** in [`app/confidence.py`](file:///d:/Project/IntelliDocs/app/confidence.py): Section 8.3 formula (`0.40 * llm_confidence + 0.40 * grounding + 0.20 * validation_score`), arithmetic/label/ambiguity penalties, field statuses (`ok`, `low_confidence`, `missing`, `rejected_ungrounded`), and `needs_review`.
 - Built **validation guardrails** in [`app/guardrails.py`](file:///d:/Project/IntelliDocs/app/guardrails.py): evidence and value **grounding** (including cross-page correction), **label-consistency verification** using Knowledge Base (KB) synonyms, format/regex checks, cross-field arithmetic and date-order checks (returning `passed=null` with a reason when line items are absent), prompt-injection flagging, and normalized **bounding-box (`bbox`)** lookup from word/OCR boxes.
 - Wired guardrails and empty-row warnings into [`app/extract.py`](file:///d:/Project/IntelliDocs/app/extract.py) (`line_items_rows_without_cells: N`) and [`app/pipeline.py`](file:///d:/Project/IntelliDocs/app/pipeline.py) (`timings_ms["guardrails"]`), plus updated [`requirements.txt`](file:///d:/Project/IntelliDocs/requirements.txt) with `rapidfuzz` and `python-dateutil`.
-- Added [`scripts/guardrail_demo.py`](file:///d:/Project/IntelliDocs/scripts/guardrail_demo.py) (demonstrating normal extraction plus rejection of a tampered value) and unit tests in [`tests/test_confidence.py`](file:///d:/Project/IntelliDocs/tests/test_confidence.py) and [`tests/test_guardrails.py`](file:///d:/Project/IntelliDocs/tests/test_guardrails.py). (Note: an earlier isolated commit `test: isolate chroma in tests` added [`tests/conftest.py`](file:///d:/Project/IntelliDocs/tests/conftest.py) so tests never touch `.chroma`.)
+- Added [`scripts/guardrail_demo.py`](file:///d:/Project/IntelliDocs/scripts/guardrail_demo.py) (demonstrating normal extraction plus rejection of a tampered value), [`scripts/guardrail_report.py`](file:///d:/Project/IntelliDocs/scripts/guardrail_report.py) (12-file real-model guardrail audit against ground truth), and unit tests in [`tests/test_confidence.py`](file:///d:/Project/IntelliDocs/tests/test_confidence.py) and [`tests/test_guardrails.py`](file:///d:/Project/IntelliDocs/tests/test_guardrails.py). (Note: an earlier isolated commit `test: isolate chroma in tests` added [`tests/conftest.py`](file:///d:/Project/IntelliDocs/tests/conftest.py) so tests never touch `.chroma`.)
 
 ## 2. Why it exists
 
@@ -100,8 +100,152 @@ Rejected records: [{'name': 'total_amount', 'raw_llm_value': '999888777.66', 're
 
 ```text
 $ $env:MOCK_LLM="true"; .\.venv\Scripts\python.exe -m pytest -v
-================== 38 passed, 1 warning in 121.08s (0:02:01) ==================
+================== 38 passed, 1 warning in 122.57s (0:02:02) ==================
 ```
+
+## Real guardrail results across 12 files
+
+Command run (`MOCK_LLM=false`, warm `.cache/llm` with `gemini-2.5-flash` + live RapidOCR on noisy scans):
+
+```text
+$ $env:MOCK_LLM="false"; .\.venv\Scripts\python.exe -m scripts.guardrail_report --all
+=== PER-DOCUMENT GUARDRAIL SUMMARY ===
+
+[boe_clean_01.pdf] total=829ms timings={'ingest': 5, 'preprocess': 0, 'classify': 373, 'extract': 227, 'guardrails': 23}
+  Doc 0 (bill_of_exchange, pages=[1], type_conf=0.93): ok=15, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: []
+    checks:   amount_figures_matches_words=True (amount_figures=79500.00 vs amount_words=79500.00); maturity_after_issue_date=True (maturity_date=2026-08-18 vs issue_date=2026-06-19)
+
+[boe_noisy_01.pdf] total=16329ms timings={'ingest': 2, 'preprocess': 15687, 'classify': 374, 'extract': 245, 'guardrails': 9}
+  Doc 0 (bill_of_exchange, pages=[1], type_conf=0.93): ok=14, low_conf=0, missing=2, rejected=0 | needs_review=False
+    warnings: ['Page 1 was rotated 180 degrees clockwise to upright', 'Page 1 was deskewed by -5.44 degrees']
+    checks:   amount_figures_matches_words=True (amount_figures=14500.00 vs amount_words=14500.00); maturity_after_issue_date=True (maturity_date=2026-05-22 vs issue_date=2026-01-22)
+
+[grn_clean_01.pdf] total=779ms timings={'ingest': 6, 'preprocess': 0, 'classify': 522, 'extract': 221, 'guardrails': 14}
+  Top warnings: ['Document 0: line_items_rows_without_cells: 4']
+  Doc 0 (grn, pages=[1], type_conf=0.93): ok=10, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: ['line_items_rows_without_cells: 4', "Field 'grn_date': ambiguous_date (07/01/2026)."]
+    checks:   grn_qty_reconcile=True (Verified accepted + rejected == received across 4 row(s).)
+
+[grn_noisy_01.pdf] total=15624ms timings={'ingest': 2, 'preprocess': 15009, 'classify': 280, 'extract': 310, 'guardrails': 8}
+  Top warnings: ['Document 0: line_items_rows_without_cells: 4']
+  Doc 0 (grn, pages=[1], type_conf=0.93): ok=10, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: ['Page 1 was rotated 270 degrees clockwise to upright', 'line_items_rows_without_cells: 4']
+    checks:   grn_qty_reconcile=True (Verified accepted + rejected == received across 4 row(s).)
+
+[inv_clean_01.pdf] total=798ms timings={'ingest': 6, 'preprocess': 0, 'classify': 495, 'extract': 249, 'guardrails': 34}
+  Doc 0 (invoice, pages=[1], type_conf=0.93): ok=18, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: []
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 4 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=104130.00 vs subtotal=104130.00); totals_reconcile=True (104130.00 + 18743.40 - 0.00 + 450.00 = 123323.40 vs total_amount=123323.40); due_date_after_invoice_date=True (due_date=2026-11-06 vs invoice_date=2026-10-07)
+
+[inv_clean_02.pdf] total=509ms timings={'ingest': 4, 'preprocess': 0, 'classify': 264, 'extract': 214, 'guardrails': 15}
+  Top warnings: ['Document 0: line_items_rows_without_cells: 3']
+  Doc 0 (invoice, pages=[1], type_conf=0.92): ok=14, low_conf=0, missing=5, rejected=0 | needs_review=False
+    warnings: ['line_items_rows_without_cells: 3']
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 3 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=1627.50 vs subtotal=1627.50); totals_reconcile=True (1627.50 + 162.75 - 25.00 + 0.00 = 1765.25 vs total_amount=1765.25)
+
+[inv_hybrid_multipage_01.pdf] total=12273ms timings={'ingest': 5, 'preprocess': 11383, 'classify': 599, 'extract': 256, 'guardrails': 18}
+  Doc 0 (invoice, pages=[1, 2], type_conf=0.79): ok=14, low_conf=0, missing=5, rejected=0 | needs_review=False
+    warnings: ['Page 2 was deskewed by +5.48 degrees', "Field 'invoice_date': ambiguous_date (10/02/2026)."]
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 10 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=4180.42 vs subtotal=4180.42); totals_reconcile=True (4180.42 + 418.04 - 25.00 + 0.00 = 4573.46 vs total_amount=4573.46)
+
+[inv_noisy_01.pdf] total=16219ms timings={'ingest': 2, 'preprocess': 15374, 'classify': 588, 'extract': 229, 'guardrails': 14}
+  Top warnings: ['Document 0: line_items_rows_without_cells: 4']
+  Doc 0 (invoice, pages=[1], type_conf=0.92): ok=17, low_conf=0, missing=2, rejected=0 | needs_review=False
+    warnings: ['Page 1 was deskewed by -7.00 degrees', 'line_items_rows_without_cells: 4']
+    checks:   row_qty_times_unit_price=None (Line items missing; cannot check quantity * unit_price per row.); line_items_sum_matches_subtotal=None (Line items missing; cannot compare line items sum to subtotal.); totals_reconcile=True (75330.00 + 13559.40 - 0.00 + 450.00 = 89339.40 vs total_amount=89339.40)
+
+[mixed_clean_01.pdf] total=1922ms timings={'ingest': 12, 'preprocess': 0, 'classify': 1166, 'extract': 676, 'guardrails': 54}
+  Top warnings: ['Document 2: line_items_rows_without_cells: 5']
+  Doc 0 (invoice, pages=[1, 2], type_conf=0.79): ok=14, low_conf=0, missing=5, rejected=0 | needs_review=False
+    warnings: []
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 10 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=2615.95 vs subtotal=2615.95); totals_reconcile=True (2615.95 + 261.59 - 25.00 + 0.00 = 2852.54 vs total_amount=2852.54)
+  Doc 1 (purchase_order, pages=[3], type_conf=0.86): ok=14, low_conf=1, missing=2, rejected=0 | needs_review=True
+    warnings: ["Field 'buyer_name' label 'Supplier / Vendor' matches 'supplier_name' better (label_consistent=false)."]
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 4 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=3210.16 vs subtotal=3210.16); totals_reconcile=True (3210.16 + 256.81 - 0.00 + 0.00 = 3466.97 vs total_amount=3466.97); delivery_date_after_po_date=True (delivery_date=2026-03-05 vs po_date=2026-02-24)
+  Doc 2 (grn, pages=[4], type_conf=0.91): ok=9, low_conf=0, missing=2, rejected=0 | needs_review=False
+    warnings: ['line_items_rows_without_cells: 5']
+    checks:   grn_qty_reconcile=True (Verified accepted + rejected == received across 5 row(s).)
+
+[mixed_noisy_01.pdf] total=76713ms timings={'ingest': 3, 'preprocess': 74580, 'classify': 1374, 'extract': 691, 'guardrails': 51}
+  Top warnings: ['Document 0: line_items_rows_without_cells: 10']
+  Doc 0 (invoice, pages=[1, 2], type_conf=0.89): ok=17, low_conf=0, missing=2, rejected=0 | needs_review=False
+    warnings: ['Page 1 was deskewed by -3.99 degrees', 'Page 2 was deskewed by +4.64 degrees', 'line_items_rows_without_cells: 10']
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 10 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=353200.00 vs subtotal=353200.00); totals_reconcile=True (353200.00 + 63576.00 - 0.00 + 450.00 = 417226.00 vs total_amount=417226.00)
+  Doc 1 (bill_of_exchange, pages=[3], type_conf=0.93): ok=15, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: ['Page 3 was rotated 270 degrees clockwise to upright']
+    checks:   amount_figures_matches_words=True (amount_figures=43500.00 vs amount_words=43500.00); maturity_after_issue_date=True (maturity_date=2026-11-19 vs issue_date=2026-07-22)
+  Doc 2 (purchase_order, pages=[4, 5], type_conf=0.79): ok=16, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: ['Page 4 was rotated 180 degrees clockwise to upright', 'Page 4 was deskewed by -3.50 degrees', 'Page 5 was deskewed by -5.96 degrees']
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 9 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=144420.00 vs subtotal=144420.00); totals_reconcile=True (144420.00 + 25995.60 - 0.00 + 0.00 = 170415.60 vs total_amount=170415.60); delivery_date_after_po_date=True (delivery_date=2026-01-30 vs po_date=2026-01-11)
+
+[po_clean_01.pdf] total=845ms timings={'ingest': 5, 'preprocess': 0, 'classify': 574, 'extract': 218, 'guardrails': 33}
+  Doc 0 (purchase_order, pages=[1], type_conf=0.89): ok=16, low_conf=0, missing=1, rejected=0 | needs_review=False
+    warnings: []
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 4 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=153400.00 vs subtotal=153400.00); totals_reconcile=True (153400.00 + 27612.00 - 0.00 + 0.00 = 181012.00 vs total_amount=181012.00); delivery_date_after_po_date=True (delivery_date=2026-09-11 vs po_date=2026-08-24)
+
+[po_noisy_01.pdf] total=17193ms timings={'ingest': 2, 'preprocess': 16435, 'classify': 517, 'extract': 210, 'guardrails': 17}
+  Top warnings: ['Document 0: line_items_rows_without_cells: 5']
+  Doc 0 (purchase_order, pages=[1], type_conf=0.88): ok=15, low_conf=0, missing=2, rejected=0 | needs_review=False
+    warnings: ['Page 1 was deskewed by +3.44 degrees', 'line_items_rows_without_cells: 5']
+    checks:   row_qty_times_unit_price=True (Verified quantity * unit_price == amount across 5 row(s).); line_items_sum_matches_subtotal=True (sum(line amounts)=2027.18 vs subtotal=2027.18); totals_reconcile=True (2027.18 + 162.17 - 0.00 + 0.00 = 2189.35 vs total_amount=2189.35); delivery_date_after_po_date=True (delivery_date=2026-06-05 vs po_date=2026-05-17)
+
+=== (a) FALSE REJECTIONS (rejected/grounding-low but matched GT) ===
+None (0 false rejections across all files).
+
+=== (b) UNCAUGHT ERRORS (status=ok but differed from GT after normalization) ===
+  - grn_clean_01.pdf (grn) | grn_date | extracted='07/01/2026' vs expected='2026-01-07' | conf=0.92 | evidence='GRN Date:\n07/01/2026'
+  - inv_hybrid_multipage_01.pdf (invoice) | invoice_date | extracted='10/02/2026' vs expected='2026-10-02' | conf=0.92 | evidence='Issue Date:\n10/02/2026'
+  - mixed_clean_01.pdf (purchase_order) | supplier_name | extracted='Moore and Sons' vs expected='Mills, Price and Barnett' | conf=1.00 | evidence='Supplier / Vendor:\nMoore and Sons'
+  - po_clean_01.pdf (purchase_order) | buyer_name | extracted='Williams Inc' vs expected='Bryant, Higgins and Navarro' | conf=0.92 | evidence='Buyer:\nSupplier / Vendor:\nBryant, Higgins and Navarro\nWilliams Inc'
+  - po_clean_01.pdf (purchase_order) | supplier_name | extracted='Bryant, Higgins and Navarro' vs expected='Williams Inc' | conf=1.00 | evidence='Supplier / Vendor:\nBryant, Higgins and Navarro'
+
+=== DATE NORMALIZATION & AMBIGUOUS_DATE AUDIT ===
+Non-null date fields matching GT ISO exactly: 22
+Non-null date fields NOT yet ISO == GT:      2
+  - grn_clean_01.pdf | grn_date: raw='07/01/2026' -> norm='07/01/2026' (gt='2026-01-07', ambiguous=True)
+  - inv_hybrid_multipage_01.pdf | invoice_date: raw='10/02/2026' -> norm='10/02/2026' (gt='2026-10-02', ambiguous=True)
+Total ambiguous_date warnings: 2
+  - grn_clean_01.pdf: Field 'grn_date': ambiguous_date (07/01/2026).
+  - inv_hybrid_multipage_01.pdf: Field 'invoice_date': ambiguous_date (10/02/2026).
+
+=== FIELDS SKIPPING LABEL-CONSISTENCY CHECK (no ':' label prefix in evidence) ===
+  - amount_figures (2 occurrence(s)): boe_clean_01.pdf#doc0, mixed_noisy_01.pdf#doc1
+  - buyer_address (10 occurrence(s)): inv_clean_01.pdf#doc0, inv_clean_02.pdf#doc0, inv_hybrid_multipage_01.pdf#doc0, inv_noisy_01.pdf#doc0, mixed_clean_01.pdf#doc0, mixed_clean_01.pdf#doc1, mixed_noisy_01.pdf#doc0, mixed_noisy_01.pdf#doc2, po_clean_01.pdf#doc0, po_noisy_01.pdf#doc0
+  - buyer_name (6 occurrence(s)): inv_clean_02.pdf#doc0, inv_hybrid_multipage_01.pdf#doc0, inv_noisy_01.pdf#doc0, mixed_clean_01.pdf#doc0, mixed_noisy_01.pdf#doc0, mixed_noisy_01.pdf#doc2
+  - supplier_address (4 occurrence(s)): mixed_clean_01.pdf#doc1, mixed_noisy_01.pdf#doc2, po_clean_01.pdf#doc0, po_noisy_01.pdf#doc0
+  - supplier_name (1 occurrence(s)): mixed_noisy_01.pdf#doc2
+  - vendor_address (6 occurrence(s)): inv_clean_01.pdf#doc0, inv_clean_02.pdf#doc0, inv_hybrid_multipage_01.pdf#doc0, inv_noisy_01.pdf#doc0, mixed_clean_01.pdf#doc0, mixed_noisy_01.pdf#doc0
+  - vendor_name (5 occurrence(s)): inv_clean_02.pdf#doc0, inv_hybrid_multipage_01.pdf#doc0, inv_noisy_01.pdf#doc0, mixed_clean_01.pdf#doc0, mixed_noisy_01.pdf#doc0
+
+=== PO_CLEAN_01 BUYER / SUPPLIER SWAP DIAGNOSTIC ===
+GT buyer_name:    'Bryant, Higgins and Navarro'
+GT supplier_name: 'Williams Inc'
+Extracted buyer_name: val='Williams Inc' | status=ok | conf=0.92 | checks={'value_score': 1.0, 'grounding': 1.0, 'evidence_score': 1.0, 'value_grounded': True, 'format_valid': True, 'label_consistent': True, 'arithmetic_passed': True} | evidence='Buyer:\nSupplier / Vendor:\nBryant, Higgins and Navarro\nWilliams Inc'
+Extracted supplier_name: val='Bryant, Higgins and Navarro' | status=ok | conf=1.00 | checks={'value_score': 1.0, 'grounding': 1.0, 'evidence_score': 1.0, 'value_grounded': True, 'format_valid': True, 'label_consistent': True, 'arithmetic_passed': True} | evidence='Supplier / Vendor:\nBryant, Higgins and Navarro'
+Surrounding page text lines:
+    'Buyer:'
+    'Supplier / Vendor:'
+    'Bryant, Higgins and Navarro'
+    'Williams Inc'
+    '191 Murray Junction, South Christopherbury 76948'
+    '842 Valencia Prairie, Perezshire 81447'
+    'Ship To:'
+    'Bill To:'
+    '191 Murray Junction, South Christopherbury 76948'
+```
+
+### Diagnosis of `po_clean_01` swap & skipped label checks
+
+1. **Why `label_consistent` passed on `po_clean_01`:**
+   On the PDF page, `Buyer:` (left column) and `Supplier / Vendor:` (right column) sit side-by-side at the same vertical position, with `Bryant, Higgins and Navarro` underneath `Buyer:` and `Williams Inc` underneath `Supplier / Vendor:`. PyMuPDF extracts text row-by-row (`'Buyer:\nSupplier / Vendor:\nBryant, Higgins and Navarro\nWilliams Inc'`), flattening 2D columns into a 1D stack where **both labels precede both names**.
+   - For `buyer_name` (`val='Williams Inc'`), `_extract_label_from_evidence` checked the value line (no `:`), checked the preceding line (`'Bryant, Higgins and Navarro'`, no `:`), and fell back to the first `:` line in the snippet (`'Buyer:'`), which matches `buyer_name`.
+   - For `supplier_name` (`val='Bryant, Higgins and Navarro'`), Gemini cited `'Supplier / Vendor:\nBryant, Higgins and Navarro'` directly from the flattened text stream, where `'Supplier / Vendor:'` literally sits immediately above `'Bryant, Higgins and Navarro'`.
+   Because flat 1D text cannot distinguish left-column vs right-column ownership once two headings are stacked (in fact a "nearest preceding label" rule in 1D would still mis-assign `Supplier / Vendor:` to `Bryant, Higgins and Navarro`), we did **not** add an ad-hoc 1D heuristic and recorded this whole error class (**two-column stacked party headers**) under *Known limitations* for **Phase 8** (spatial/column-aware extraction or vision-assisted text layout).
+2. **Why `amount_figures`, `buyer_name/address`, `supplier_name/address`, `vendor_name/address` skipped the label check:**
+   In two-column or multi-line address blocks (and inline Bill of Exchange sentences), the LLM copied short `evidence` snippets containing only the value/street line without a `Label:` prefix containing `:` (for example `'Bryant, Higgins and Navarro'` or `'191 Murray Junction...'`). Without a colon or standalone `Heading:` line inside `evidence`, `_extract_label_from_evidence` returns `None` and leaves `label_consistent` omitted rather than penalizing unlabelled snippets.
+3. **Why the 2 non-ISO dates are NOT uncaught formatting bugs:**
+   `22/24` date fields matched the exact ISO ground truth. Both remaining dates (`grn_clean_01.pdf` `07/01/2026` -> `2026-01-07`, `inv_hybrid_multipage_01.pdf` `10/02/2026` -> `2026-10-02`) triggered `ambiguous_date` warnings as designed because no `>12` day or unambiguous `INR`/`USD` context existed (`EUR` actually used US `MM/DD/YYYY` in `inv_hybrid_multipage_01`, proving our refusal to guess `DD/MM` prevented an inverted date!).
 
 ## 5. Decisions, trade-offs and deviations
 
@@ -112,7 +256,8 @@ $ $env:MOCK_LLM="true"; .\.venv\Scripts\python.exe -m pytest -v
 
 ## 6. Known limitations
 
-1. **Label-consistency relies on explicit `:` delimiters inside `evidence`:** Two-column layouts where a label sits above a multi-line address block without a `:` (or where Gemini copies only the value into `evidence`) skip label verification (`po_clean_01.pdf` is a multi-line case to inspect carefully during evaluation).
+1. **Two-column stacked party headers (`po_clean_01` swap, `mixed_clean_01` `supplier_name`) — uncaught error class for Phase 8:** When a PDF places `Buyer:` and `Supplier / Vendor:` side-by-side at the same y-coordinate, flat row-major PDF text interleaves them as `Buyer:\nSupplier / Vendor:\nCompany A\nCompany B`. In text-only mode, both the LLM (`USE_VISION_FOR_TEXT_PAGES=false`) and 1D `evidence`-string checks lose horizontal column alignment, letting swapped pairs (`po_clean_01` `buyer_name`/`supplier_name`, `mixed_clean_01` `supplier_name`) pass with `label_consistent=True`. Resolving this cleanly requires Phase 8 column-aware text extraction (sorting/grouping `WordBox` spans by x-columns or enabling layout/vision cues), not a string-level hack.
+2. **Label-consistency relies on `:` delimiters inside `evidence`:** Thirty-four non-null party/address/figure occurrences across the 12 files skipped label verification because the LLM copied value-only snippets without a colon prefix.
 2. **Digit-stream grounding cannot disambiguate duplicated short numbers:** If a fabricated numeric value happens to equal another unrelated digit sequence on the same page (such as an invoice quantity or house number matching an amount), `value_score` will still see it in `page_text`.
 3. **Line-item rows without `amount` or missing tables on noisy OCR (`inv_noisy_01.pdf`):** Guardrails correctly emit `line_items_rows_without_cells: 4` and set line-item arithmetic checks to `passed=None`, so grand-total reconciliation works from `subtotal`/`tax_total`/`shipping_charges`, but line-by-line verification still depends on OCR + vision table recovery.
 4. **`EUR`/`GBP` documents without `>`12 days are treated as `ambiguous_date`:** We intentionally mapped only explicit `INR`/`GSTIN` -> day-first and `USD` -> month-first per requirements, leaving European `DD/MM` inference for explicit `> 12` dates to avoid misclassifying US multinational EUR invoices.
@@ -129,12 +274,23 @@ $ $env:MOCK_LLM="true"; .\.venv\Scripts\python.exe -m pytest -v
    $env:MOCK_LLM="false"; .\.venv\Scripts\python.exe -m scripts.guardrail_demo eval/dataset/pdfs/inv_clean_01.pdf
    ```
    Verify `total_amount` normalizes `'₹1,23,323.40'` -> `'123323.40'`, `invoice_date` normalizes `'07/10/2026'` -> `'2026-10-07'`, `needs_review=False` cleanly before tampering, and `status=rejected_ungrounded`, `value=None`, `needs_review=True` after tampering.
-3. Inspect the swapped-label catch on `mixed_clean_01.pdf`:
+3. Run the full 12-file guardrail audit against ground truth (real model / warm cache):
+   ```powershell
+   $env:MOCK_LLM="false"; .\.venv\Scripts\python.exe -m scripts.guardrail_report --all
+   ```
+   Verify `0` false rejections, `22/24` normalized ISO date matches (`2` explicit `ambiguous_date` warnings), and inspect the `po_clean_01` diagnostic output.
+4. Inspect the swapped-label catch on `mixed_clean_01.pdf`:
    ```powershell
    $env:MOCK_LLM="false"; .\.venv\Scripts\python.exe -m scripts.guardrail_demo eval/dataset/pdfs/mixed_clean_01.pdf
    ```
    Verify Document 1 (`purchase_order`) marks `buyer_name` as `low_confidence` (`conf=0.58`), `label_consistent: False`, and sets `needs_review=True`.
-4. Read [`app/confidence.py`](file:///d:/Project/IntelliDocs/app/confidence.py) and confirm `compute_field_confidence` matches the Section 8.3 formula (`0.40 * llm_confidence + 0.40 * grounding + 0.20 * validation_score` plus `-0.15` arithmetic, `-0.30` label inconsistency, and `-0.08` ambiguous date penalties).
+5. Read [`app/confidence.py`](file:///d:/Project/IntelliDocs/app/confidence.py) and confirm `compute_field_confidence` matches the Section 8.3 formula (`0.40 * llm_confidence + 0.40 * grounding + 0.20 * validation_score` plus `-0.15` arithmetic, `-0.30` label inconsistency, and `-0.08` ambiguous date penalties).
+
+## Revision notes
+
+- Added [`scripts/guardrail_report.py`](file:///d:/Project/IntelliDocs/scripts/guardrail_report.py) (`--all`) auditing all 12 PDFs against ground truth for false rejections, uncaught `status=ok` mismatches, ISO date accuracy, skipped label checks, and `po_clean_01` swap root cause.
+- Fixed a general bug discovered during the audit in [`app/utils.py`](file:///d:/Project/IntelliDocs/app/utils.py) (`parse_amount`): `\b` previously prevented stripping compact currency prefixes attached directly to digits such as `EUR4,180.42`. Fixing that regex normalized all `inv_hybrid_multipage_01.pdf` amounts cleanly and allowed all invoice line-sum and total-reconciliation checks to run and pass (`True`).
+- Diagnosed the `po_clean_01` `buyer_name`/`supplier_name` swap (`Buyer:\nSupplier / Vendor:\nBryant, Higgins and Navarro\nWilliams Inc`), confirmed it stems from 1D row-major flattening of 2D columns rather than a simple single-label guardrail bug, and recorded two-column stacked party headers under Known limitations for Phase 8.
 
 ## 8. Questions you should now be able to answer
 
