@@ -6,9 +6,10 @@ from functools import lru_cache
 import json
 import logging
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 import chromadb
+from chromadb import errors as chroma_errors
 
 from app.config import get_settings
 from app.models import (
@@ -216,6 +217,83 @@ class SchemaKB:
         self.ensure_loaded()
         return self._schemas.get(doc_type)
 
+    def _is_hnsw_segment_error(self, exc: Exception) -> bool:
+        """Return True when Chroma raises an HNSW segment or missing-collection error."""
+        if isinstance(exc, (chroma_errors.InternalError, chroma_errors.NotFoundError)):
+            return True
+        msg = str(exc).lower()
+        return "hnsw" in msg or "nothing found on disk" in msg or "segment reader" in msg
+
+    def _clear_chroma_system_cache(self) -> None:
+        """Release any cached in-process Chroma segment handles before rebuilding."""
+        try:
+            from chromadb.api.client import SharedSystemClient
+
+            SharedSystemClient.clear_system_cache()
+        except Exception:
+            pass
+
+    def _rebuild_from_schemas(self) -> None:
+        """Drop stale collections and rebuild ChromaDB once from schemas/*.json."""
+        if self._client is not None:
+            for col_name in (FIELD_COLLECTION, PROFILE_COLLECTION):
+                try:
+                    self._client.delete_collection(col_name)
+                except Exception:
+                    pass
+        self._client = None
+        self._field_col = None
+        self._profile_col = None
+        self._loaded = False
+        self._clear_chroma_system_cache()
+        self.reindex()
+
+    def _ensure_collection_ready(self) -> None:
+        """Ensure schemas and non-empty Chroma collections exist before querying."""
+        self.ensure_loaded()
+        if self._field_col is None or self._profile_col is None:
+            logger.warning("Chroma collections missing; rebuilding KB from %s.", self.schemas_dir)
+            self._rebuild_from_schemas()
+            return
+        if not self._schemas:
+            return
+        try:
+            if self._field_col.count() == 0 or self._profile_col.count() == 0:
+                logger.warning(
+                    "Chroma collections empty; loading schemas from %s.", self.schemas_dir
+                )
+                self.reindex()
+        except Exception as exc:
+            if self._is_hnsw_segment_error(exc):
+                logger.warning(
+                    "Chroma count check failed (%s); rebuilding KB once from %s.",
+                    exc,
+                    self.schemas_dir,
+                )
+                self._rebuild_from_schemas()
+            else:
+                raise
+
+    def _query_with_recovery(
+        self,
+        col_getter: Callable[[], Any],
+        query_fn: Callable[[Any], Any],
+    ) -> Any:
+        """Run a Chroma query, rebuilding once from schemas/*.json on HNSW segment errors."""
+        self._ensure_collection_ready()
+        try:
+            return query_fn(col_getter())
+        except Exception as exc:
+            if not self._is_hnsw_segment_error(exc):
+                raise
+            logger.warning(
+                "Chroma query failed with HNSW/segment error (%s); rebuilding KB once from %s and retrying.",
+                exc,
+                self.schemas_dir,
+            )
+            self._rebuild_from_schemas()
+            return query_fn(col_getter())
+
     def retrieve_fields(
         self,
         doc_type: str,
@@ -223,24 +301,26 @@ class SchemaKB:
         n_results: int = 40,
     ) -> List[SchemaField]:
         """Retrieve relevant fields for doc_type from Chroma and always include required ones."""
-        self.ensure_loaded()
+        self._ensure_collection_ready()
         schema = self._schemas.get(doc_type)
         if schema is None:
             raise ValueError(f"Unknown document type: {doc_type}")
         if not schema.fields:
             return []
 
-        assert self._field_col is not None
         queries = [q.strip() for q in (query_texts or []) if q and q.strip()]
         if doc_type not in queries:
             queries.append(doc_type)
 
         k = max(1, min(n_results, len(schema.fields)))
-        res = self._field_col.query(
-            query_texts=queries,
-            n_results=k,
-            where={"doc_type": doc_type},
-            include=["metadatas"],
+        res = self._query_with_recovery(
+            lambda: self._field_col,
+            lambda col: col.query(
+                query_texts=queries,
+                n_results=k,
+                where={"doc_type": doc_type},
+                include=["metadatas"],
+            ),
         )
 
         matched_keys: Set[Tuple[str, str]] = set()
@@ -271,7 +351,7 @@ class SchemaKB:
         n_results: int = 5,
     ) -> List[RetrievedFieldHit]:
         """Semantic search over field_definitions, optionally filtered by doc_type."""
-        self.ensure_loaded()
+        self._ensure_collection_ready()
         assert self._field_col is not None
 
         total_available = (
@@ -291,7 +371,10 @@ class SchemaKB:
         if doc_type:
             kwargs["where"] = {"doc_type": doc_type}
 
-        res = self._field_col.query(**kwargs)
+        res = self._query_with_recovery(
+            lambda: self._field_col,
+            lambda col: col.query(**kwargs),
+        )
         metas = (res.get("metadatas") or [[]])[0]
         dists = (res.get("distances") or [[]])[0]
 
@@ -321,15 +404,17 @@ class SchemaKB:
 
     def query_doc_type_profiles(self, text: str) -> Dict[str, float]:
         """Return cosine similarity scores against doc_type_profiles for a page text."""
-        self.ensure_loaded()
-        assert self._profile_col is not None
+        self._ensure_collection_ready()
         if not text.strip() or not self._schemas:
             return {dt: 0.0 for dt in self._schemas}
 
-        res = self._profile_col.query(
-            query_texts=[text[:2000]],
-            n_results=len(self._schemas),
-            include=["metadatas", "distances"],
+        res = self._query_with_recovery(
+            lambda: self._profile_col,
+            lambda col: col.query(
+                query_texts=[text[:2000]],
+                n_results=len(self._schemas),
+                include=["metadatas", "distances"],
+            ),
         )
         metas = (res.get("metadatas") or [[]])[0]
         dists = (res.get("distances") or [[]])[0]

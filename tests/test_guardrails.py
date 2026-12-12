@@ -45,9 +45,11 @@ def _doc_field(
     )
 
 
-def test_grounding_whitespace_lookalikes_lakh_amounts_and_rejection(tmp_path: Path) -> None:
+def test_grounding_whitespace_lookalikes_lakh_amounts_and_rejection(
+    session_kb: SchemaKB,
+) -> None:
     """Grounding handles line breaks, O/0 I/l/1 S/5 B/8 lookalikes, lakh commas, and rejects fakes."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     cfg = Settings(grounding_min_value_score=0.70, conf_ok=0.80)
 
     page1_text = (
@@ -119,9 +121,9 @@ def test_grounding_whitespace_lookalikes_lakh_amounts_and_rejection(tmp_path: Pa
     assert parse_amount("1.234,56") == 1234.56
 
 
-def test_date_normalization_dayfirst_monthfirst_and_ambiguous(tmp_path: Path) -> None:
+def test_date_normalization_dayfirst_monthfirst_and_ambiguous(session_kb: SchemaKB) -> None:
     """Date normalizer learns from unambiguous dates, currency/tax context, or flags ambiguity."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     cfg = Settings()
 
     # Case (a): unambiguous due_date (25/10/2026) teaches day-first for 05/10/2026
@@ -211,9 +213,9 @@ def test_date_normalization_dayfirst_monthfirst_and_ambiguous(tmp_path: Path) ->
     assert any("ambiguous_date" in w for w in out3.warnings)
 
 
-def test_label_consistency_detects_swapped_party_fields(tmp_path: Path) -> None:
+def test_label_consistency_detects_swapped_party_fields(session_kb: SchemaKB) -> None:
     """Label matching another field of the same doc type sets label_consistent=False & -0.30 conf."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     cfg = Settings(conf_ok=0.80)
 
     group = DocumentGroup(
@@ -260,9 +262,9 @@ def test_label_consistency_detects_swapped_party_fields(tmp_path: Path) -> None:
     assert out.fields["supplier_name"].checks.get("label_consistent") is True
 
 
-def test_arithmetic_grn_boe_missing_line_items_and_injection(tmp_path: Path) -> None:
+def test_arithmetic_grn_boe_missing_line_items_and_injection(session_kb: SchemaKB) -> None:
     """Verify invoice arithmetic failures, missing line_items warnings, GRN, BoE, and injection flag."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     cfg = Settings()
 
     # 1. Dropped empty line items warning + passed=None on arithmetic checks when line items missing

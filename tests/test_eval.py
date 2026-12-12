@@ -306,7 +306,9 @@ def test_hand_computed_metrics_and_errors_csv() -> None:
     assert len(errors) == 3
 
 
-def test_run_evaluation_custom_dataset_and_preserved_prose(tmp_path: Path) -> None:
+def test_run_evaluation_custom_dataset_and_preserved_prose(
+    tmp_path: Path, session_kb: SchemaKB
+) -> None:
     """Verify --dataset custom dir, baseline saving, and prose preservation across reruns."""
     ds_dir = tmp_path / "unseen_ds"
     (ds_dir / "pdfs").mkdir(parents=True)
@@ -358,7 +360,7 @@ def test_run_evaluation_custom_dataset_and_preserved_prose(tmp_path: Path) -> No
         encoding="utf-8",
     )
 
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     cfg = Settings(mock_llm=True)
 
     results, errors = run_evaluation(
