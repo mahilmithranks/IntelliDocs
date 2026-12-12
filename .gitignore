@@ -18,6 +18,7 @@ venv/
 .cache/
 .chroma/
 debug_out/
+eval/real/
 
 # OS / IDE
 .DS_Store
