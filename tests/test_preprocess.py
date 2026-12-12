@@ -7,6 +7,7 @@ from typing import Any
 
 import cv2
 import numpy as np
+import pytest
 
 from app.ingest import ingest_pdf
 from app.models import PageMode
@@ -36,6 +37,7 @@ def _make_synthetic_doc_image() -> np.ndarray:
     return img
 
 
+@pytest.mark.slow
 def test_orientation_and_skew_correction_on_synthetic_image() -> None:
     """A synthetic image rotated 90/180 deg and skewed 7 deg must be corrected."""
     base = _make_synthetic_doc_image()
@@ -87,6 +89,7 @@ def test_border_crop_never_exceeds_25_percent() -> None:
     assert not_cropped.shape == huge_border.shape
 
 
+@pytest.mark.slow
 def test_noisy_rotated_samples_are_corrected() -> None:
     """Acceptance check: grn_noisy_01.pdf (90 CW -> 270) and boe_noisy_01.pdf (180 -> 180)."""
     grn_pages = ingest_pdf(Path("eval/dataset/pdfs/grn_noisy_01.pdf").read_bytes())
