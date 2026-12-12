@@ -1,0 +1,439 @@
+{
+  "request_id": "cfc27dcc64dd",
+  "filename": "grn_clean_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 434,
+  "timings_ms": {
+    "ingest": 5,
+    "preprocess": 0,
+    "classify": 207,
+    "extract": 207,
+    "guardrails": 15
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "text",
+      "rotation_applied": 0,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "grn",
+      "type_confidence": 0.9273,
+      "pages": [
+        1
+      ],
+      "needs_review": true,
+      "fields": {
+        "grn_number": {
+          "value": "GRN-2026-500",
+          "normalized_value": "GRN-2026-500",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "GRN No.: GRN-2026-500",
+          "bbox": [
+            0.2358,
+            0.1026,
+            0.3356,
+            0.1133
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "grn_date": {
+          "value": "07/01/2026",
+          "normalized_value": "07/01/2026",
+          "confidence": 0.92,
+          "status": "ok",
+          "page": 1,
+          "evidence": "GRN Date: 07/01/2026",
+          "bbox": [
+            0.2358,
+            0.1192,
+            0.3128,
+            0.1299
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "ambiguous_date": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-6417",
+          "normalized_value": "PO-2026-6417",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Against PO: PO-2026-6417",
+          "bbox": [
+            0.2358,
+            0.1359,
+            0.3329,
+            0.1465
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_name": {
+          "value": "Wiggins Ltd",
+          "normalized_value": "Wiggins Ltd",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Supplier: Wiggins Ltd",
+          "bbox": [
+            0.0762,
+            0.1192,
+            0.3329,
+            0.1632
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_invoice_number": {
+          "value": "SINV-1110",
+          "normalized_value": "SINV-1110",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Supplier Inv #: SINV-1110",
+          "bbox": [
+            0.2358,
+            0.1691,
+            0.3072,
+            0.1798
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "delivery_note_number": {
+          "value": "DN-865",
+          "normalized_value": "DN-865",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Delivery Note: DN-865",
+          "bbox": [
+            0.6764,
+            0.1525,
+            0.7288,
+            0.1632
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "received_by": {
+          "value": "Jeanne Smith",
+          "normalized_value": "Jeanne Smith",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Received By: Jeanne Smith",
+          "bbox": [
+            0.0762,
+            0.1026,
+            0.7649,
+            0.1798
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "warehouse_location": {
+          "value": "WH-North Dock 1",
+          "normalized_value": "WH-North Dock 1",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Warehouse: WH-North Dock 1",
+          "bbox": [
+            0.5168,
+            0.1026,
+            0.7968,
+            0.1299
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vehicle_number": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "inspection_status": {
+          "value": "Passed",
+          "normalized_value": "Passed",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Inspection: Passed",
+          "bbox": [
+            0.6764,
+            0.1359,
+            0.7222,
+            0.1465
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "remarks": {
+          "value": "All cartons intact on arrival",
+          "normalized_value": "All cartons intact on arrival",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Remarks: All cartons intact on arrival",
+          "bbox": [
+            0.0762,
+            0.3525,
+            0.8327,
+            0.396
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        }
+      },
+      "discovered_fields": {
+        "gate_entry_no": {
+          "value": "GATE-5900",
+          "normalized_value": "GATE-5900",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Gate Entry No: GATE-5900",
+          "bbox": [
+            0.6764,
+            0.1691,
+            0.7507,
+            0.1798
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "carrier_name": {
+          "value": "Martinez Logistics",
+          "normalized_value": "Martinez Logistics",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Carrier Name: Martinez Logistics",
+          "bbox": [
+            0.5168,
+            0.1691,
+            0.7963,
+            0.1964
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "shift_code": {
+          "value": "SHIFT-B",
+          "normalized_value": "SHIFT-B",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Shift Code: SHIFT-B",
+          "bbox": [
+            0.6764,
+            0.2024,
+            0.7292,
+            0.2131
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-105 Shielded Power Cable 4-Core (50m) ROLL 15 15 14 1 1 damaged seal",
+          "cells": {
+            "item_code": "ITM-105",
+            "description": "Shielded Power Cable 4-Core (50m)",
+            "uom": "ROLL",
+            "ordered_quantity": "15",
+            "received_quantity": "15",
+            "accepted_quantity": "14",
+            "rejected_quantity": "1",
+            "remarks": "1 damaged seal"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-104 Hydraulic Control Valve HV-40 PCS 24 23 23 0 OK",
+          "cells": {
+            "item_code": "ITM-104",
+            "description": "Hydraulic Control Valve HV-40",
+            "uom": "PCS",
+            "ordered_quantity": "24",
+            "received_quantity": "23",
+            "accepted_quantity": "23",
+            "rejected_quantity": "0",
+            "remarks": "OK"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-107 Thermal Transfer Barcode Labels BOX 10 10 10 0 OK",
+          "cells": {
+            "item_code": "ITM-107",
+            "description": "Thermal Transfer Barcode Labels",
+            "uom": "BOX",
+            "ordered_quantity": "10",
+            "received_quantity": "10",
+            "accepted_quantity": "10",
+            "rejected_quantity": "0",
+            "remarks": "OK"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-109 Optical Proximity Sensor M18 PCS 25 25 25 0 OK",
+          "cells": {
+            "item_code": "ITM-109",
+            "description": "Optical Proximity Sensor M18",
+            "uom": "PCS",
+            "ordered_quantity": "25",
+            "received_quantity": "25",
+            "accepted_quantity": "25",
+            "rejected_quantity": "0",
+            "remarks": "OK"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "grn_qty_reconcile",
+            "passed": true,
+            "detail": "Verified accepted + rejected == received across 4 row(s)."
+          }
+        ]
+      },
+      "warnings": [
+        "Field 'grn_date': ambiguous_date (07/01/2026)."
+      ]
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

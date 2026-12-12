@@ -13,12 +13,12 @@
 | Abstention accuracy (GT null) | 100.00% | 34/34 null fields |
 | Hallucination rate (GT null) | 0.00% | 0/34 null fields |
 | Line-item row P / R / F1 | 100.00% / 100.00% / 100.00% | 76/76 GT rows (pred 76) |
-| Line-item cell accuracy | 95.40% | 477/500 cells in matched rows |
+| Line-item cell accuracy | 100.00% | 477/477 cells in matched rows |
 | Discovery Precision / Recall / F1 | 100.00% / 100.00% / 100.00% | TP=51/51 planted (pred 51) |
 | Page-citation accuracy | 100.00% | 227/227 correct non-null fields |
 | Guardrail rejections (true catches) | 0 (0 raw wrong) | False rejections=0 |
 | Wrong values with `status=ok` | 2 | 0.87% of `ok` (2/229); 100.00% of wrong (2/2) |
-| `needs_review` precision / recall | 100.00% / 50.00% | flagged=2, with_error=4 |
+| `needs_review` precision / recall | 100.00% / 100.00% | flagged=2, with_error=2 |
 
 ### Breakdown by Document Type
 
@@ -33,10 +33,10 @@
 
 | Condition | Slots | Accuracy | Precision | Recall | F1 | Mean s/doc | Mean s/page | OCR s/page | Classify s/page | Extract s/page |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `clean` | 128/129 | 99.22% | 99.10% | 99.10% | 99.10% | 0.539 | 0.479 | 0.014 | 0.238 | 0.192 |
-| `hybrid` | 18/19 | 94.74% | 92.86% | 92.86% | 92.86% | 7.031 | 3.515 | 3.042 | 0.341 | 0.117 |
-| `noisy` | 115/115 | 100.00% | 100.00% | 100.00% | 100.00% | 15.399 | 11.977 | 11.406 | 0.356 | 0.193 |
-| **overall** | 261/263 | 99.24% | 99.13% | 99.13% | 99.13% | 7.446 (med 3.805) | 5.957 (med 2.036) | 5.443 | 0.302 | 0.185 |
+| `clean` | 128/129 | 99.22% | 99.10% | 99.10% | 99.10% | 0.538 | 0.479 | 0.014 | 0.234 | 0.197 |
+| `hybrid` | 18/19 | 94.74% | 92.86% | 92.86% | 92.86% | 7.016 | 3.508 | 3.018 | 0.345 | 0.127 |
+| `noisy` | 115/115 | 100.00% | 100.00% | 100.00% | 100.00% | 15.380 | 11.963 | 11.394 | 0.359 | 0.188 |
+| **overall** | 261/263 | 99.24% | 99.13% | 99.13% | 99.13% | 7.437 (med 3.851) | 5.949 (med 2.097) | 5.436 | 0.301 | 0.186 |
 
 ### Confidence Calibration Buckets
 
@@ -117,18 +117,18 @@
 
 | File | Condition | Pages | Docs (Pred/GT) | Split OK | Field Acc | F1 | Time (s) |
 |---|---|---|---|---|---|---|---|
-| `boe_clean_01.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.547 |
-| `boe_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 16.028 |
-| `grn_clean_01.pdf` | clean | 1 | 1/1 | True | 90.91% | 90.00% | 0.443 |
-| `grn_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 16.019 |
-| `inv_clean_01.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.520 |
-| `inv_clean_02.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.503 |
-| `inv_hybrid_multipage_01.pdf` | hybrid | 2 | 1/1 | True | 94.74% | 92.86% | 7.031 |
-| `inv_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 8.751 |
-| `mixed_clean_01.pdf` | clean | 4 | 3/3 | True | 100.00% | 100.00% | 1.740 |
-| `mixed_noisy_01.pdf` | noisy | 5 | 3/3 | True | 100.00% | 100.00% | 57.141 |
-| `po_clean_01.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.557 |
-| `po_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 9.856 |
+| `boe_clean_01.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.686 |
+| `boe_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 16.324 |
+| `grn_clean_01.pdf` | clean | 1 | 1/1 | True | 90.91% | 90.00% | 0.534 |
+| `grn_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 15.783 |
+| `inv_clean_01.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.502 |
+| `inv_clean_02.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.488 |
+| `inv_hybrid_multipage_01.pdf` | hybrid | 2 | 1/1 | True | 94.74% | 92.86% | 7.016 |
+| `inv_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 9.343 |
+| `mixed_clean_01.pdf` | clean | 4 | 3/3 | True | 100.00% | 100.00% | 1.603 |
+| `mixed_noisy_01.pdf` | noisy | 5 | 3/3 | True | 100.00% | 100.00% | 56.501 |
+| `po_clean_01.pdf` | clean | 1 | 1/1 | True | 100.00% | 100.00% | 0.494 |
+| `po_noisy_01.pdf` | noisy | 1 | 1/1 | True | 100.00% | 100.00% | 9.712 |
 
 **Total warnings emitted:** 18
 
@@ -140,19 +140,82 @@
 | `page_rotated` | 4 |
 <!-- GENERATED_EVAL_TABLES_END -->
 
-## Failure Modes (from `eval/results/errors.csv`)
+## Cross-Dataset Summary (Dev vs Hold-out vs Final Unseen Set)
 
-After Phase 8 improvements (column-aware PDF text ordering, strengthened line-item extraction + repair retry, and `needs_review` triggers), all **4** baseline two-column party-swap errors (`po_clean_01.pdf` and `mixed_clean_01.pdf`) and all **4** missed `inv_noisy_01.pdf` line-item rows were eliminated (`Line-Item F1 = 100.00%`, `76/76` rows). Only **2** rows remain in [`eval/results/errors.csv`](file:///d:/Project/IntelliDocs/eval/results/errors.csv):
+> **Development disclosure:** Both **dev** ([`eval/dataset/`](../eval/dataset)) and **hold-out** ([`eval/holdout/`](../eval/holdout)) were used during development (Phases 1–8 error analysis and generalization checks). The **final unseen set** ([`eval/test_final/`](../eval/test_final), `--seed 9000`) was generated once in Phase 9 and evaluated **a single time** with the frozen code ([`eval/results/test_final_results.json`](../eval/results/test_final_results.json)); no model, prompt, or threshold tuning was performed afterwards.
 
-| Category | Count in `errors.csv` | Real Example (`errors.csv`) | Root Cause & Current Handling |
+| Metric | Dev (`eval/results/results.json`) | Hold-out (`eval/results/holdout_results.json`) | Final Unseen Set (`eval/results/test_final_results.json`) |
 |---|---|---|---|
-| **Ambiguous numeric dates kept raw** | **2** (`grn_clean_01.pdf` `grn_date`, `inv_hybrid_multipage_01.pdf` `invoice_date`) | `inv_hybrid_multipage_01.pdf`: predicted `'10/02/2026'` (`conf=0.92`, `ok`, warning `ambiguous_date`, `needs_review=True`) vs GT `'2026-10-02'` | Both day and month are `<= 12` with no unambiguous dates (`> 12`) or `INR`/`USD` cues (`grn_clean_01` has no currency; `inv_hybrid_multipage_01` uses `EUR` with `MM/DD` ordering). Guardrails intentionally refused to guess `DD/MM` (which would invert `10/02/2026` to Feb 10) and Phase 8 Step 3 now flags both documents for human review (`needs_review=True`). |
+| Dataset role | Development (Layouts A & B) | Phase 8 dev generalization (Layout C, seed 5000) | **Final unseen set** (Layout C, seed 9000, run once) |
+| Document-type accuracy | 100.00% (16/16) | 100.00% (16/16) | 100.00% (16/16) |
+| Page classification accuracy | 100.00% (20/20) | 100.00% (20/20) | 100.00% (20/20) |
+| Split accuracy (all / mixed) | 100.00% / 100.00% | 100.00% / 100.00% | 100.00% / 100.00% |
+| Field accuracy (all slots) | 99.24% (261/263) | 98.10% (258/263) | 99.62% (262/263) |
+| Field Precision / Recall / F1 | 99.13% / 99.13% / 99.13% | 97.87% / 97.87% / 97.87% | 99.57% / 99.57% / 99.57% |
+| Abstention / Hallucination | 100.00% / 0.00% (34/34) | 100.00% / 0.00% (28/28) | 100.00% / 0.00% (28/28) |
+| Line-item row P / R / F1 | 100.00% (76/76) | 97.37% (74/76, pred 76) | 100.00% (72/72) |
+| Line-item cell accuracy | 100.00% (477/477) | 99.59% (480/482) | 99.16% (472/476) |
+| Discovery P / R / F1 | 100.00% / 100.00% / 100.00% | 98.04% / 98.04% / 98.04% | 100.00% / 100.00% / 100.00% |
+| Page-citation accuracy | 100.00% (227/227) | 100.00% (230/230) | 100.00% (234/234) |
+| Guardrail rejections (raw wrong) | 0 (0) | 0 (0) | 0 (0) |
+| Wrong values with `status=ok` | 2 / 229 (0.87%) | 5 / 235 (2.13%) | 1 / 235 (0.43%) |
+| `needs_review` P / R | 100.00% / 100.00% (2/2) | 100.00% / 100.00% (6/6) | 50.00% / 40.00% (flagged=4, err=5) |
+| Mean latency (s/doc \| s/page) | 7.437s \| 5.949s *(warm cache)* | 8.641s \| 6.913s *(warm cache)* | 55.854s \| 44.683s *(cold uncached)* |
 
-*Secondary line-item observation (outside header `errors.csv`):* All **23** missing cells across matched rows (`477/500 = 95.40%` cell accuracy) are omitted `tax_rate` values (`None` vs `'10%'`) on Layout B invoices (`inv_clean_02.pdf`, `inv_hybrid_multipage_01.pdf`, `mixed_clean_01.pdf`), whose PDF tables omit the `Tax` column entirely (so `'10%'` is never printed on the page).
+## Phase 8 Before vs After Comparison
+
+Historical snapshots [`eval/results/baseline_results.json`](../eval/results/baseline_results.json) (Phase 7 dev baseline) and [`eval/results/holdout_baseline.json`](../eval/results/holdout_baseline.json) (Phase 8 Step 0 hold-out baseline) remain untouched.
+
+| Dataset | Stage | Field Acc | Field F1 | Line-Item F1 | Cell Acc | Wrong w/ `ok` | `needs_review` P / R | Mean s/doc |
+|---|---|---|---|---|---|---|---|---|
+| **Dev** | **Phase 7 Baseline** | 97.72% | 97.38% | 97.30% (72/76) | 95.13% (449/472) | 5/228 | 100.00% / 14.29% | 10.713s |
+| **Dev** | **After Phase 8 + GT fix** | **99.24%** | **99.13%** | **100.00%** (76/76) | **100.00%** (477/477) | **2/229** | **100.00% / 100.00%** | **7.437s** |
+| **Hold-out** | **Phase 8 Step 0 Baseline** | 92.40% | 91.49% | 88.24% (60/76) | 99.74% (385/386) | 20/234 | 0.00% / 0.00% | 46.858s *(cold)* |
+| **Hold-out** | **After Phase 8 + GT fix** | **98.10%** | **97.87%** | **97.37%** (74/76) | **99.59%** (480/482) | **5/235** | **100.00% / 100.00%** | **8.641s** |
+
+## Ground-truth Corrections
+
+Phase 8 exposed two generator ground-truth bugs where JSON ground truth recorded text that did not exist on the PDF:
+1. **Unprinted `tax_rate` on Layout B invoices (`eval/dataset/`):** Layout B renders columns `Qty | Unit | Item Description | Unit Rate | Line Total` without a Tax column, yet ground truth stored `"tax_rate": "10%"` on **23** rows (`inv_clean_02.json`: 3, `inv_hybrid_multipage_01.json`: 10, `mixed_clean_01.json`: 10). Fixed `draw_invoice` in [`scripts/generate_samples.py`](../scripts/generate_samples.py) to record `"tax_rate": null` for Layout B.
+2. **Ellipsis-truncated table text on Layout C GRNs (`eval/holdout/`):** ReportLab's `_draw_table` truncates cells exceeding `col_width - 8` (`"1 damaged seal"` -> `"1 damaged..."` in the 58-pt `Condition` column on `grn_clean_01`, `grn_noisy_01`, and `mixed_clean_01` Doc 2). Extracted `_truncate_table_text` so ground-truth `line_items` record the exact printed string.
+
+Using `python -m scripts.build_dataset --gt-only`, **only** the ground-truth JSONs in `eval/dataset/ground_truth/` and `eval/holdout/ground_truth/` were regenerated. All **24 existing PDFs** (`eval/dataset/pdfs/` and `eval/holdout/pdfs/`) were verified **byte-identical** via SHA-256 hashes before and after, and all three historical baseline files (`eval/results/baseline_results.json`, `docs/baseline_summary.md`, `eval/results/holdout_baseline.json`) were left untouched.
+
+| Dataset | Metric Affected | Old GT | New GT | Delta / Explanation |
+|---|---|---|---|---|
+| **Dev** | Line-item cell accuracy | 95.40% (477/500) | **100.00%** (477/477) | 23 unprinted Layout B `tax_rate` cells removed from GT |
+| **Dev** | `needs_review` recall (`docs_with_errors`) | 50.00% (2/4) | **100.00%** (2/2) | `inv_clean_02` & `mixed_clean_01` Doc 0 no longer falsely marked as having cell errors |
+| **Hold-out** | Line-item cell accuracy | 98.96% (477/482) | **99.59%** (480/482) | 3 Layout C GRN `remarks` cells updated from `"1 damaged seal"` to printed `"1 damaged..."` |
+
+*(Note: `eval/test_final/` was generated and evaluated once before the generator fix, so its 4 unmatched cell slots out of 476 (`99.16%`) still reflect the raw pre-fix generator output.)*
+
+## Failure Modes (from Real `errors.csv` Files)
+
+After Phase 8 fixes (column-aware PDF text ordering, strengthened line-item extraction + repair retry, and general `needs_review` triggers), all **4** dev and **14** hold-out two-column party-swap errors and all **4** missed dev `inv_noisy_01.pdf` line-item rows were eliminated. Only **2** rows remain in [`eval/results/errors.csv`](../eval/results/errors.csv) (dev), **5** rows in [`eval/results/holdout_errors.csv`](../eval/results/holdout_errors.csv) (hold-out), and **1** row in [`eval/results/test_final_errors.csv`](../eval/results/test_final_errors.csv) (final unseen set):
+
+| Category | Count & Scope | Real Example from `errors.csv` | Root Cause & Mitigation |
+|---|---|---|---|
+| **Ambiguous numeric dates kept raw** | **2** on dev (`errors.csv`), **5** on hold-out (`holdout_errors.csv`) | Dev `inv_hybrid_multipage_01.pdf` (`invoice_date`): predicted `'10/02/2026'` (`conf=0.92`, `ok`, `evidence='Issue Date: 10/02/2026'`) vs GT `'2026-10-02'`; Hold-out `grn_clean_01.pdf` (`grn_date`): predicted `'06/04/2026'` (`conf=0.92`, `ok`) vs GT `'2026-06-04'` | Both day and month are `<= 12` with no unambiguous calendar cues (`> 12`) or `INR`/`USD` locale hints. Guardrails refuse to guess `DD/MM` vs `MM/DD` (preventing silent month/day inversion) and flag `ambiguous_date` + `needs_review=True` (`100%` review recall on dev & hold-out). Mitigation: supply tenant locale hints or ISO dates. |
+| **Trailing punctuation in noisy OCR text** | **1** on final unseen set (`test_final_errors.csv`) | `mixed_noisy_01.pdf` (`bill_of_exchange`, `tenor`): predicted `'120 days after sight.'` (`conf=0.98`, `ok`, `evidence='Usance:\n120 days after sight.'`) vs GT `'120 days after sight'` | RapidOCR or the vision model included a trailing period on a degraded scan, and `tenor` uses exact normalized string comparison rather than trailing-punctuation stripping. Mitigation: strip trailing sentence punctuation on non-sentence string fields or allow `rapidfuzz.ratio >= 95` on `tenor`. |
+| **Heavy scan line-item row splits/drops & cell omissions** | **2** unmatched rows on hold-out (`74/76`, `480/482` cells); **4/476** cells on final unseen set | Hold-out `mixed_noisy_01.pdf` PO: `74/76` matched GT rows across set (`1` `line_items_rows_without_cells` warning) | Severe perspective + JPEG compression on rotated multi-page scans occasionally drops/alters a row cell or produces a partial row (`needs_review=True` catches this on hold-out). On `test_final`, 4 cell mismatches out of 476 (`99.16%`) include unprinted/truncated generator cells prior to the Part B fix. |
+
+## Confidence Calibration & Guardrails
+
+Across all three sets, abstention on absent fields is **100.00%** (`34/34` dev, `28/28` hold-out, `28/28` final unseen set; **0.00%** hallucination rate), and guardrail rejections (`rejected_ungrounded`) are `0` because `GeminiClient` stayed grounded on the visible text/images.
+
+| Confidence Bucket | Dev (`results.json`) | Hold-out (`holdout_results.json`) | Final Unseen (`test_final_results.json`) |
+|---|---|---|---|
+| `[0,0.5)` | `0` (N/A) | `0` (N/A) | `0` (N/A) |
+| `[0.5,0.8)` | `0` (N/A) | `0` (N/A) | `0` (N/A) |
+| `[0.8,1.0]` | `227/229` (**99.13%**) | `230/235` (**97.87%**) | `234/235` (**99.57%**) |
+
+## Latency Breakdown
+
+With the warm `.cache/llm` disk cache, clean digital pages process in **~0.48s/page** while noisy scanned pages average **11.96s–14.08s/page** (over 95% spent in CPU RapidOCR orientation/recognition; `classify` and `extract` stay ~0.2s–0.38s/page cached). On the **cold uncached** final unseen set (`test_final`), live multimodal Gemini API calls averaged **4.717s/page** (`classify`) and **19.073s/page** (`extract`), bringing overall uncached latency to **55.854s/doc** (`44.683s/page`, median `47.879s/doc`).
 
 ## Manual Metric Recompute Walkthrough (`po_clean_01.pdf` Phase 7 Baseline)
 
-Using the untouched Phase 7 baseline snapshot in [`eval/dataset/ground_truth/po_clean_01.json`](file:///d:/Project/IntelliDocs/eval/dataset/ground_truth/po_clean_01.json) and [`eval/results/baseline_results.json`](file:///d:/Project/IntelliDocs/eval/results/baseline_results.json):
+Using the untouched Phase 7 baseline snapshot in [`eval/dataset/ground_truth/po_clean_01.json`](../eval/dataset/ground_truth/po_clean_01.json) and [`eval/results/baseline_results.json`](../eval/results/baseline_results.json):
 
 1. **Ground-truth header slots:** `po_clean_01` has **17** schema fields (`16` non-null + `1` null field `incoterms`).
 2. **Baseline outcome per slot:**
@@ -166,15 +229,8 @@ Using the untouched Phase 7 baseline snapshot in [`eval/dataset/ground_truth/po_
    - `F1 = 2 * 0.8750 * 0.8750 / (0.8750 + 0.8750) = 0.8750` (**87.50%**).
    These match `per_file` for `po_clean_01.pdf` in `baseline_results.json` to the fourth decimal place.
 
-## Determinism Check (Run 1 vs Run 2)
+## Determinism Check & Limitations
 
-Re-running `python -m eval.run_eval` twice back-to-back in Phase 7 with `MOCK_LLM=false` and the warm `.cache/llm` cache produced:
-- `eval/results/errors.csv`: **byte-identical (`True`)**.
-- All deterministic accuracy, F1, abstention, line-item, discovery, page-citation, calibration, and warning counts in `results.json` + `per_file`: **100% identical (`True`)**.
-- Wall-clock OCR timing varied slightly across runs as expected (`10.713s` vs `10.509s` mean per document).
-
-## Limitations
-
-- **Synthetic dataset (dev + holdout):** All 12 dev PDFs (`eval/dataset/`) and 12 holdout PDFs (`eval/holdout/`) were synthetically generated (`reportlab` + `faker` + seeded OpenCV image noise); dev layouts were also inspected during Phases 1–6 development, so accuracy on arbitrary real-world scanned invoices may be lower. Real unseen PDFs can be evaluated anytime via `python -m eval.run_eval --dataset <dir>`.
-- **Determinism was measured with cached model responses:** The determinism check (comparing Run 1 and Run 2) used the warm local `.cache/llm` cache; live uncached LLM calls can still vary slightly across repeated API invocations even at temperature `0.0`.
-- **Small low-confidence calibration sample:** Most predictions score in `[0.8, 1.0]` (`229/229` on current dev run), leaving the `[0, 0.5)` and `[0.5, 0.8)` buckets unsampled on dev after the 2-column swap was eliminated.
+- **Cached determinism:** Re-running `python -m eval.run_eval` twice back-to-back with `MOCK_LLM=false` and the warm `.cache/llm` disk cache produced byte-identical `eval/results/errors.csv` (`True`) and 100% identical accuracy, F1, abstention, line-item, discovery, page-citation, calibration, and warning counts across `results.json` and `per_file`. Live **uncached** API calls can still show slight nondeterminism across repeated calls even at `temperature=0.0`.
+- **Synthetic dataset scope:** All three 12-PDF suites (`eval/dataset/`, `eval/holdout/`, `eval/test_final/`) were synthetically generated (`reportlab` + `faker` + seeded OpenCV image noise). Dev and hold-out layouts were inspected during development; real-world documents with handwriting, stamps overlapping text, or irregular merged tables will vary more.
+- **Unsampled low-confidence buckets:** After Phase 8 eliminated two-column party swaps, `100%` of non-null predictions on dev (`229/229`), hold-out (`235/235`), and final unseen (`235/235`) scored in `[0.8, 1.0]`, leaving `[0, 0.5)` and `[0.5, 0.8)` unsampled in the real-model evaluation (though unit-tested in `tests/test_confidence.py` and `tests/test_eval.py`).

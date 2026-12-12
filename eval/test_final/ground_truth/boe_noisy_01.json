@@ -1,0 +1,55 @@
+{
+  "file": "boe_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "bill_of_exchange",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "bill_number": "BOE-2026-314",
+        "issue_date": "2026-09-21",
+        "place_of_issue": "Cheyennehaven",
+        "drawer": "Banks, Clark and Mata",
+        "drawee": "Flores Group",
+        "payee": "Jones, Sharp and Hicks Bank",
+        "amount_figures": "80000.00",
+        "amount_words": "Eighty Thousand US Dollars Only",
+        "currency": "USD",
+        "tenor": "120 days after sight",
+        "maturity_date": "2027-01-19",
+        "place_of_payment": "Suarezport",
+        "drawn_under_reference": "LC-51786",
+        "acceptance_status": "Accepted",
+        "acceptor_signature_present": "true",
+        "endorsements": null
+      },
+      "field_pages": {
+        "bill_number": 1,
+        "issue_date": 1,
+        "place_of_issue": 1,
+        "drawer": 1,
+        "drawee": 1,
+        "payee": 1,
+        "amount_figures": 1,
+        "amount_words": 1,
+        "currency": 1,
+        "tenor": 1,
+        "maturity_date": 1,
+        "place_of_payment": 1,
+        "drawn_under_reference": 1,
+        "acceptance_status": 1,
+        "acceptor_signature_present": 1,
+        "endorsements": null
+      },
+      "discovered_fields": {
+        "protest_instructions": "Protest if Dishonored",
+        "bank_branch_code": "BR-746",
+        "customer_ref": "CUST-2109"
+      },
+      "line_items": [],
+      "line_item_pages": []
+    }
+  ]
+}

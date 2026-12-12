@@ -1,0 +1,91 @@
+{
+  "file": "grn_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "grn",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-942",
+        "grn_date": "2026-02-20",
+        "po_reference": "PO-2026-7830",
+        "supplier_name": "Rodriguez, Brown and Howell",
+        "supplier_invoice_number": "SINV-2955",
+        "delivery_note_number": "DN-775",
+        "received_by": "Latoya Butler",
+        "warehouse_location": "WH-West Dock 3",
+        "vehicle_number": "MH-12-AB-1088",
+        "inspection_status": "Passed with minor remarks",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 1,
+        "grn_date": 1,
+        "po_reference": 1,
+        "supplier_name": 1,
+        "supplier_invoice_number": 1,
+        "delivery_note_number": 1,
+        "received_by": 1,
+        "warehouse_location": 1,
+        "vehicle_number": 1,
+        "inspection_status": 1,
+        "remarks": 1
+      },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-3767",
+        "carrier_name": "Medina Logistics",
+        "shift_code": "SHIFT-B"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "ordered_quantity": "5",
+          "received_quantity": "5",
+          "accepted_quantity": "4",
+          "rejected_quantity": "1",
+          "uom": "BOX",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-106",
+          "description": "PLC I/O Expansion Module",
+          "ordered_quantity": "9",
+          "received_quantity": "8",
+          "accepted_quantity": "8",
+          "rejected_quantity": "0",
+          "uom": "NOS",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "ordered_quantity": "20",
+          "received_quantity": "20",
+          "accepted_quantity": "20",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "ordered_quantity": "6",
+          "received_quantity": "6",
+          "accepted_quantity": "6",
+          "rejected_quantity": "0",
+          "uom": "SET",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

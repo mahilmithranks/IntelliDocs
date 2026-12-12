@@ -1,0 +1,662 @@
+{
+  "request_id": "18cbd0516904",
+  "filename": "inv_hybrid_multipage_01.pdf",
+  "num_pages": 2,
+  "processing_ms": 7337,
+  "timings_ms": {
+    "ingest": 6,
+    "preprocess": 6338,
+    "classify": 723,
+    "extract": 249,
+    "guardrails": 21
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "text",
+      "rotation_applied": 0,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    },
+    {
+      "page": 2,
+      "mode": "image",
+      "rotation_applied": 0,
+      "deskew_angle": 5.48,
+      "border_cropped": true,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "invoice",
+      "type_confidence": 0.7889,
+      "pages": [
+        1,
+        2
+      ],
+      "needs_review": true,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-27769",
+          "normalized_value": "INV-27769",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Inv No.: INV-27769",
+          "bbox": [
+            0.8389,
+            0.0637,
+            0.9238,
+            0.0755
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "invoice_date": {
+          "value": "10/02/2026",
+          "normalized_value": "10/02/2026",
+          "confidence": 0.92,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Issue Date: 10/02/2026",
+          "bbox": [
+            0.2274,
+            0.1691,
+            0.3044,
+            0.1798
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "ambiguous_date": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "due_date": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "vendor_name": {
+          "value": "Lynch-Williams",
+          "normalized_value": "Lynch-Williams",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "From:\nLynch-Williams",
+          "bbox": [
+            0.0762,
+            0.11,
+            0.1967,
+            0.1219
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_address": {
+          "value": "8220 Summers Trace, Danielleberg 12327",
+          "normalized_value": "8220 Summers Trace, Danielleberg 12327",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "8220 Summers Trace, Danielleberg 12327",
+          "bbox": [
+            0.0762,
+            0.095,
+            0.6293,
+            0.1357
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_tax_id": {
+          "value": "DE705108956",
+          "normalized_value": "DE705108956",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax ID: DE705108956",
+          "bbox": [
+            0.1222,
+            0.1387,
+            0.2087,
+            0.1488
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Roberts-Jones",
+          "normalized_value": "Roberts-Jones",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Roberts-Jones",
+          "bbox": [
+            0.5168,
+            0.11,
+            0.6293,
+            0.1219
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "07404 Mark Ports, Phillipsside 69235",
+          "normalized_value": "07404 Mark Ports, Phillipsside 69235",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "07404 Mark Ports, Phillipsside 69235",
+          "bbox": [
+            0.0762,
+            0.1256,
+            0.7466,
+            0.1488
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_tax_id": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "po_reference": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "currency": {
+          "value": "EUR",
+          "normalized_value": "EUR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: EUR",
+          "bbox": [
+            0.2274,
+            0.1857,
+            0.2545,
+            0.1964
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "subtotal": {
+          "value": "EUR4,180.42",
+          "normalized_value": "4180.42",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Subtotal: EUR4,180.42",
+          "bbox": [
+            0.8279,
+            0.2565,
+            0.9157,
+            0.2685
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "EUR418.04",
+          "normalized_value": "418.04",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "TaxTotal: EUR418.04",
+          "bbox": [
+            0.8393,
+            0.273,
+            0.9157,
+            0.2855
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "discount_total": {
+          "value": "EUR25.00",
+          "normalized_value": "25.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Discount: EUR25.00",
+          "bbox": [
+            0.8479,
+            0.2915,
+            0.9171,
+            0.3035
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "shipping_charges": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "total_amount": {
+          "value": "EUR4,573.46",
+          "normalized_value": "4573.46",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Total Amount: EUR4,573.46",
+          "bbox": [
+            0.8171,
+            0.3085,
+            0.9171,
+            0.3205
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_due": {
+          "value": "EUR4,573.46",
+          "normalized_value": "4573.46",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 2,
+          "evidence": "Amount Due: EUR4,573.46",
+          "bbox": [
+            0.8171,
+            0.3085,
+            0.9171,
+            0.3205
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "Immediate on Receipt",
+          "normalized_value": "Immediate on Receipt",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Terms: Immediate on Receipt",
+          "bbox": [
+            0.0762,
+            0.1691,
+            0.3739,
+            0.2131
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bank_details": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        }
+      },
+      "discovered_fields": {
+        "salesperson": {
+          "value": "Candace Hansen",
+          "normalized_value": "Candace Hansen",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Salesperson: Candace Hansen",
+          "bbox": [
+            0.0762,
+            0.1857,
+            0.3739,
+            0.2297
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-697",
+          "normalized_value": "PRJ-697",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Project Code: PRJ-697",
+          "bbox": [
+            0.2274,
+            0.2356,
+            0.2808,
+            0.2463
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-3636",
+          "normalized_value": "CUST-3636",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Customer Ref: CUST-3636",
+          "bbox": [
+            0.2274,
+            0.2523,
+            0.3017,
+            0.2629
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "3 PCS Hydraulic Control Valve HV-40 EUR 34.38 EUR 103.14",
+          "cells": {
+            "quantity": "3",
+            "unit": "PCS",
+            "description": "Hydraulic Control Valve HV-40",
+            "unit_price": "EUR 34.38",
+            "amount": "EUR 103.14"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "10 PCS Optical Proximity Sensor M18 EUR 11.13 EUR 111.30",
+          "cells": {
+            "quantity": "10",
+            "unit": "PCS",
+            "description": "Optical Proximity Sensor M18",
+            "unit_price": "EUR 11.13",
+            "amount": "EUR 111.30"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "8 ROLL Heavy Duty Pallet Wrapping Film EUR 8.00 EUR 64.00",
+          "cells": {
+            "quantity": "8",
+            "unit": "ROLL",
+            "description": "Heavy Duty Pallet Wrapping Film",
+            "unit_price": "EUR 8.00",
+            "amount": "EUR 64.00"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "12 NOS PLC I/O Expansion Module EUR 70.00 EUR 840.00",
+          "cells": {
+            "quantity": "12",
+            "unit": "NOS",
+            "description": "PLC I/O Expansion Module",
+            "unit_price": "EUR 70.00",
+            "amount": "EUR 840.00"
+          }
+        },
+        {
+          "row": 5,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "12 PCS Pneumatic Actuator Cylinder 63mm EUR 27.38 EUR 328.56",
+          "cells": {
+            "quantity": "12",
+            "unit": "PCS",
+            "description": "Pneumatic Actuator Cylinder 63mm",
+            "unit_price": "EUR 27.38",
+            "amount": "EUR 328.56"
+          }
+        },
+        {
+          "row": 6,
+          "page": 2,
+          "confidence": 0.9945,
+          "evidence": "18 PCS Industrial Servo Motor 2kW EUR 53.13 EUR 956.34",
+          "cells": {
+            "quantity": "18",
+            "unit": "PCS",
+            "description": "Industrial Servo Motor 2kW",
+            "unit_price": "EUR 53.13",
+            "amount": "EUR 956.34"
+          }
+        },
+        {
+          "row": 7,
+          "page": 2,
+          "confidence": 1.0,
+          "evidence": "16 SET CNC Precision Spindle Bearing EUR 23.13 EUR 370.08",
+          "cells": {
+            "quantity": "16",
+            "unit": "SET",
+            "description": "CNC Precision Spindle Bearing",
+            "unit_price": "EUR 23.13",
+            "amount": "EUR 370.08"
+          }
+        },
+        {
+          "row": 8,
+          "page": 2,
+          "confidence": 1.0,
+          "evidence": "11 SET Safety Light Curtain Pair EUR 77.50 EUR 852.50",
+          "cells": {
+            "quantity": "11",
+            "unit": "SET",
+            "description": "Safety Light Curtain Pair",
+            "unit_price": "EUR 77.50",
+            "amount": "EUR 852.50"
+          }
+        },
+        {
+          "row": 9,
+          "page": 2,
+          "confidence": 0.9924,
+          "evidence": "2 UNIT VFD Drive 5.5HP Three Phase EUR 117.50 EUR 235.00",
+          "cells": {
+            "quantity": "2",
+            "unit": "UNIT",
+            "description": "VFD Drive 5.5HP Three Phase",
+            "unit_price": "EUR 117.50",
+            "amount": "EUR 235.00"
+          }
+        },
+        {
+          "row": 10,
+          "page": 2,
+          "confidence": 0.9952,
+          "evidence": "18 ROLL Shielded Power Cable 4-Core (50m) EUR 17.75 EUR 319.50",
+          "cells": {
+            "quantity": "18",
+            "unit": "ROLL",
+            "description": "Shielded Power Cable 4-Core (50m)",
+            "unit_price": "EUR 17.75",
+            "amount": "EUR 319.50"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 10 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=4180.42 vs subtotal=4180.42"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "4180.42 + 418.04 - 25.00 + 0.00 = 4573.46 vs total_amount=4573.46"
+          }
+        ]
+      },
+      "warnings": [
+        "Page 2 was deskewed by +5.48 degrees",
+        "Field 'invoice_date': ambiguous_date (10/02/2026)."
+      ]
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

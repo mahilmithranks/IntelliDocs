@@ -1,0 +1,496 @@
+{
+  "request_id": "a40c6436124b",
+  "filename": "boe_clean_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 528,
+  "timings_ms": {
+    "ingest": 5,
+    "preprocess": 0,
+    "classify": 283,
+    "extract": 213,
+    "guardrails": 28
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "text",
+      "rotation_applied": 0,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "bill_of_exchange",
+      "type_confidence": 0.9233,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "bill_number": {
+          "value": "BOE-2026-419",
+          "normalized_value": "BOE-2026-419",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bill No: BOE-2026-419",
+          "bbox": [
+            0.1655,
+            0.1088,
+            0.2791,
+            0.1207
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "issue_date": {
+          "value": "19/06/2026",
+          "normalized_value": "2026-06-19",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Date of Issue: 19/06/2026",
+          "bbox": [
+            0.8157,
+            0.1306,
+            0.8969,
+            0.1419
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "place_of_issue": {
+          "value": "Beverlyville",
+          "normalized_value": "Beverlyville",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Place of Issue: Beverlyville",
+          "bbox": [
+            0.2058,
+            0.1306,
+            0.284,
+            0.1419
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawer": {
+          "value": "Collins PLC",
+          "normalized_value": "Collins PLC",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Drawer: Collins PLC",
+          "bbox": [
+            0.1031,
+            0.2708,
+            0.752,
+            0.3201
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawee": {
+          "value": "Carter-Horn",
+          "normalized_value": "Carter-Horn",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Drawee: Carter-Horn",
+          "bbox": [
+            0.3467,
+            0.3278,
+            0.4312,
+            0.3391
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payee": {
+          "value": "Potter and Sons Bank",
+          "normalized_value": "Potter and Sons Bank",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Payee: Potter and Sons Bank",
+          "bbox": [
+            0.3782,
+            0.1634,
+            0.6825,
+            0.1753
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_figures": {
+          "value": "₹79,500.00",
+          "normalized_value": "79500.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Amount in Figures: ₹79,500.00",
+          "bbox": [
+            0.7639,
+            0.1088,
+            0.8503,
+            0.1207
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_words": {
+          "value": "Seventy Nine Thousand Five Hundred Indian Rupees Only",
+          "normalized_value": "Seventy Nine Thousand Five Hundred Indian Rupees Only",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Amount in Words: Seventy Nine Thousand Five Hundred Indian Rupees Only",
+          "bbox": [
+            0.1031,
+            0.1634,
+            0.8941,
+            0.1931
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "currency": {
+          "value": "INR",
+          "normalized_value": "INR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: INR",
+          "bbox": [
+            0.8549,
+            0.1088,
+            0.8969,
+            0.1207
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tenor": {
+          "value": "60 days after sight",
+          "normalized_value": "60 days after sight",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tenor: 60 days after sight",
+          "bbox": [
+            0.1031,
+            0.1306,
+            0.8969,
+            0.1753
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "maturity_date": {
+          "value": "18/08/2026",
+          "normalized_value": "2026-08-18",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Maturity Date: 18/08/2026",
+          "bbox": [
+            0.3467,
+            0.2328,
+            0.4279,
+            0.2441
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "place_of_payment": {
+          "value": "Lake Randyburgh",
+          "normalized_value": "Lake Randyburgh",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Place of Payment: Lake Randyburgh",
+          "bbox": [
+            0.1031,
+            0.3468,
+            0.4972,
+            0.3771
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "drawn_under_reference": {
+          "value": "LC-53869",
+          "normalized_value": "LC-53869",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Drawn Under LC: LC-53869",
+          "bbox": [
+            0.3467,
+            0.4228,
+            0.4134,
+            0.4341
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "acceptance_status": {
+          "value": "Pending Acceptance",
+          "normalized_value": "Pending Acceptance",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Acceptance Status: Pending Acceptance",
+          "bbox": [
+            0.1031,
+            0.3658,
+            0.4901,
+            0.3961
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "acceptor_signature_present": {
+          "value": "No",
+          "normalized_value": "false",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Acceptor Signature Present: No",
+          "bbox": [
+            0.1328,
+            0.1088,
+            0.1609,
+            0.1207
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "endorsements": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        }
+      },
+      "discovered_fields": {
+        "protest_instructions": {
+          "value": "No Protest",
+          "normalized_value": "No Protest",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Protest Instructions: No Protest",
+          "bbox": [
+            0.1031,
+            0.4228,
+            0.4221,
+            0.4531
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "bank_branch_code": {
+          "value": "BR-970",
+          "normalized_value": "BR-970",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bank Branch Code: BR-970",
+          "bbox": [
+            0.3467,
+            0.4608,
+            0.3975,
+            0.4721
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-6706",
+          "normalized_value": "CUST-6706",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Customer Ref: CUST-6706",
+          "bbox": [
+            0.3467,
+            0.4799,
+            0.4251,
+            0.4911
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "amount_figures_matches_words",
+            "passed": true,
+            "detail": "amount_figures=79500.00 vs amount_words=79500.00"
+          },
+          {
+            "name": "maturity_after_issue_date",
+            "passed": true,
+            "detail": "maturity_date=2026-08-18 vs issue_date=2026-06-19"
+          }
+        ]
+      },
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

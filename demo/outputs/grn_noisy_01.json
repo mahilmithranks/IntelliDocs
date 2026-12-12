@@ -1,0 +1,438 @@
+{
+  "request_id": "cf9082000c9d",
+  "filename": "grn_noisy_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 15613,
+  "timings_ms": {
+    "ingest": 1,
+    "preprocess": 14877,
+    "classify": 455,
+    "extract": 270,
+    "guardrails": 10
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "image",
+      "rotation_applied": 270,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "grn",
+      "type_confidence": 0.9263,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "grn_number": {
+          "value": "GRN-2026-273",
+          "normalized_value": "GRN-2026-273",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "GRN No.: GRN-2026-273",
+          "bbox": [
+            0.2341,
+            0.1015,
+            0.3359,
+            0.113
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "grn_date": {
+          "value": "22/09/2026",
+          "normalized_value": "2026-09-22",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "GRN Date: 22/09/2026",
+          "bbox": [
+            0.2348,
+            0.118,
+            0.3147,
+            0.13
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-5685",
+          "normalized_value": "PO-2026-5685",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Against PO: PO-2026-5685",
+          "bbox": [
+            0.2348,
+            0.1345,
+            0.3345,
+            0.1465
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_name": {
+          "value": "Sandoval, Jackson and Johnston",
+          "normalized_value": "Sandoval, Jackson and Johnston",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Supplier: Sandoval, Jackson and Johnston",
+          "bbox": [
+            0.2348,
+            0.1505,
+            0.4512,
+            0.164
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_invoice_number": {
+          "value": "SINV-2496",
+          "normalized_value": "SINV-2496",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Supplier Inv #: SINV-2496",
+          "bbox": [
+            0.2341,
+            0.168,
+            0.3098,
+            0.18
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "delivery_note_number": {
+          "value": "DN-828",
+          "normalized_value": "DN-828",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Delivery Note: DN-828",
+          "bbox": [
+            0.6754,
+            0.1505,
+            0.7306,
+            0.163
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "received_by": {
+          "value": "Michael Miller",
+          "normalized_value": "Michael Miller",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Received By: Michael Miller",
+          "bbox": [
+            0.6747,
+            0.1005,
+            0.773,
+            0.114
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "warehouse_location": {
+          "value": "WH-Central Dock 2",
+          "normalized_value": "WH-Central Dock 2",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Warehouse: WH-Central Dock 2",
+          "bbox": [
+            0.6747,
+            0.1175,
+            0.8076,
+            0.1305
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vehicle_number": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "inspection_status": {
+          "value": "Passed",
+          "normalized_value": "Passed",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Inspection: Passed",
+          "bbox": [
+            0.674,
+            0.1335,
+            0.7249,
+            0.1475
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "remarks": {
+          "value": "All cartons intact on arrival",
+          "normalized_value": "All cartons intact on arrival",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Remarks: All cartons intact on arrival",
+          "bbox": [
+            0.1733,
+            0.384,
+            0.3522,
+            0.3955
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        }
+      },
+      "discovered_fields": {
+        "gate_entry_no": {
+          "value": "GATE-8253",
+          "normalized_value": "GATE-8253",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Gate Entry No: GATE-8253",
+          "bbox": [
+            0.6761,
+            0.168,
+            0.7525,
+            0.18
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "carrier_name": {
+          "value": "Martin Logistics",
+          "normalized_value": "Martin Logistics",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Carrier Name: Martin Logistics",
+          "bbox": [
+            0.6747,
+            0.1835,
+            0.7829,
+            0.197
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "shift_code": {
+          "value": "SHIFT-C",
+          "normalized_value": "SHIFT-C",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Shift Code: SHIFT-C",
+          "bbox": [
+            0.6747,
+            0.2005,
+            0.7334,
+            0.214
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-110 Heavy Duty Pallet Wrapping Film ROLL 7 7 6 1 1 damaged seal",
+          "cells": {
+            "item_code": "ITM-110",
+            "description": "Heavy Duty Pallet Wrapping Film",
+            "uom": "ROLL",
+            "ordered_quantity": "7",
+            "received_quantity": "7",
+            "accepted_quantity": "6",
+            "rejected_quantity": "1",
+            "remarks": "1 damaged seal"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-105 Shielded Power Cable 4-Core (50m) ROLL 5 4 4 0 OK",
+          "cells": {
+            "item_code": "ITM-105",
+            "description": "Shielded Power Cable 4-Core (50m)",
+            "uom": "ROLL",
+            "ordered_quantity": "5",
+            "received_quantity": "4",
+            "accepted_quantity": "4",
+            "rejected_quantity": "0",
+            "remarks": "OK"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-108 Pneumatic Actuator Cylinder 63mm PCS 9 9 9 0 OK",
+          "cells": {
+            "item_code": "ITM-108",
+            "description": "Pneumatic Actuator Cylinder 63mm",
+            "uom": "PCS",
+            "ordered_quantity": "9",
+            "received_quantity": "9",
+            "accepted_quantity": "9",
+            "rejected_quantity": "0",
+            "remarks": "OK"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-101 Industrial Servo Motor 2kW PCS 12 12 12 0 OK",
+          "cells": {
+            "item_code": "ITM-101",
+            "description": "Industrial Servo Motor 2kW",
+            "uom": "PCS",
+            "ordered_quantity": "12",
+            "received_quantity": "12",
+            "accepted_quantity": "12",
+            "rejected_quantity": "0",
+            "remarks": "OK"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "grn_qty_reconcile",
+            "passed": true,
+            "detail": "Verified accepted + rejected == received across 4 row(s)."
+          }
+        ]
+      },
+      "warnings": [
+        "Page 1 was rotated 270 degrees clockwise to upright"
+      ]
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

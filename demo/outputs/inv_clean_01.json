@@ -1,0 +1,657 @@
+{
+  "request_id": "25106e71a805",
+  "filename": "inv_clean_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 495,
+  "timings_ms": {
+    "ingest": 9,
+    "preprocess": 0,
+    "classify": 227,
+    "extract": 218,
+    "guardrails": 41
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "text",
+      "rotation_applied": 0,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "invoice",
+      "type_confidence": 0.9246,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "invoice_number": {
+          "value": "INV/26-4754",
+          "normalized_value": "INV/26-4754",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax Invoice #: INV/26-4754",
+          "bbox": [
+            0.6764,
+            0.105,
+            0.7619,
+            0.1157
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "invoice_date": {
+          "value": "07/10/2026",
+          "normalized_value": "2026-10-07",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Invoice Date: 07/10/2026",
+          "bbox": [
+            0.6764,
+            0.1216,
+            0.7534,
+            0.1323
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "due_date": {
+          "value": "06/11/2026",
+          "normalized_value": "2026-11-06",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Due Date: 06/11/2026",
+          "bbox": [
+            0.6764,
+            0.1715,
+            0.7534,
+            0.1822
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_name": {
+          "value": "Boone, Kerr and Ryan",
+          "normalized_value": "Boone, Kerr and Ryan",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Boone, Kerr and Ryan",
+          "bbox": [
+            0.0762,
+            0.0717,
+            0.907,
+            0.1327
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_address": {
+          "value": "0839 Samantha Oval Apt. 571, Jamesland 58855",
+          "normalized_value": "0839 Samantha Oval Apt. 571, Jamesland 58855",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "0839 Samantha Oval Apt. 571, Jamesland 58855",
+          "bbox": [
+            0.0762,
+            0.1202,
+            0.3771,
+            0.1476
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_tax_id": {
+          "value": "27RFFHS2901C8Z8",
+          "normalized_value": "27RFFHS2901C8Z8",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "GSTIN: 27RFFHS2901C8Z8",
+          "bbox": [
+            0.1225,
+            0.1506,
+            0.2413,
+            0.1607
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Richardson, Ruiz and Nguyen",
+          "normalized_value": "Richardson, Ruiz and Nguyen",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Richardson, Ruiz and Nguyen",
+          "bbox": [
+            0.0762,
+            0.2546,
+            0.7781,
+            0.3238
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "3167 Lewis Run Suite 466, South Chase 98080",
+          "normalized_value": "3167 Lewis Run Suite 466, South Chase 98080",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "3167 Lewis Run Suite 466, South Chase 98080",
+          "bbox": [
+            0.0762,
+            0.3275,
+            0.3639,
+            0.3376
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_tax_id": {
+          "value": "07EUGUK0426T6ZR",
+          "normalized_value": "07EUGUK0426T6ZR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Buyer GSTIN: 07EUGUK0426T6ZR",
+          "bbox": [
+            0.1621,
+            0.3406,
+            0.285,
+            0.3507
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-901",
+          "normalized_value": "PO-2026-901",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "P.O. Ref: PO-2026-901",
+          "bbox": [
+            0.6764,
+            0.1881,
+            0.7654,
+            0.1988
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "currency": {
+          "value": "INR",
+          "normalized_value": "INR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: INR",
+          "bbox": [
+            0.6764,
+            0.1382,
+            0.7008,
+            0.1489
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "subtotal": {
+          "value": "₹1,04,130.00",
+          "normalized_value": "104130.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Subtotal: ₹1,04,130.00",
+          "bbox": [
+            0.8406,
+            0.5088,
+            0.9238,
+            0.5195
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "₹18,743.40",
+          "normalized_value": "18743.40",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax Total: ₹18,743.40",
+          "bbox": [
+            0.8521,
+            0.5266,
+            0.9238,
+            0.5373
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "discount_total": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "shipping_charges": {
+          "value": "₹450.00",
+          "normalized_value": "450.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Shipping: ₹450.00",
+          "bbox": [
+            0.8716,
+            0.5445,
+            0.9238,
+            0.5551
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "total_amount": {
+          "value": "₹1,23,323.40",
+          "normalized_value": "123323.40",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Total Amount: ₹1,23,323.40",
+          "bbox": [
+            0.8282,
+            0.5618,
+            0.9238,
+            0.5731
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_due": {
+          "value": "₹1,23,323.40",
+          "normalized_value": "123323.40",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Amount Due: ₹1,23,323.40",
+          "bbox": [
+            0.8282,
+            0.5618,
+            0.9238,
+            0.5731
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "Net 30 Days",
+          "normalized_value": "Net 30 Days",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Payment Terms: Net 30 Days",
+          "bbox": [
+            0.5168,
+            0.1216,
+            0.7573,
+            0.1655
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bank_details": {
+          "value": "HDFC Bank, A/C 2854515713, IFSC HDFC0000384",
+          "normalized_value": "HDFC Bank, A/C 2854515713, IFSC HDFC0000384",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bank Details: HDFC Bank, A/C 2854515713, IFSC HDFC0000384",
+          "bbox": [
+            0.0762,
+            0.6102,
+            0.5071,
+            0.6203
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        }
+      },
+      "discovered_fields": {
+        "salesperson": {
+          "value": "Abigail Marshall",
+          "normalized_value": "Abigail Marshall",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Salesperson: Abigail Marshall",
+          "bbox": [
+            0.5168,
+            0.1715,
+            0.7833,
+            0.2154
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-167",
+          "normalized_value": "PRJ-167",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Project Code: PRJ-167",
+          "bbox": [
+            0.6764,
+            0.2214,
+            0.7298,
+            0.2321
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-3470",
+          "normalized_value": "CUST-3470",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Customer Ref: CUST-3470",
+          "bbox": [
+            0.6764,
+            0.238,
+            0.7507,
+            0.2487
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "e_way_bill_no": {
+          "value": "EWB-64314515",
+          "normalized_value": "EWB-64314515",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "E-Way Bill No: EWB-64314515",
+          "bbox": [
+            0.6764,
+            0.2546,
+            0.7781,
+            0.2653
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "Hydraulic Control Valve HV-40 8481 13 PCS ₹2,750.00 18% ₹35,750.00",
+          "cells": {
+            "description": "Hydraulic Control Valve HV-40",
+            "hsn_sac_code": "8481",
+            "quantity": "13",
+            "unit": "PCS",
+            "unit_price": "₹2,750.00",
+            "tax_rate": "18%",
+            "amount": "₹35,750.00"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "Heavy Duty Pallet Wrapping Film 3920 2 ROLL ₹640.00 18% ₹1,280.00",
+          "cells": {
+            "description": "Heavy Duty Pallet Wrapping Film",
+            "hsn_sac_code": "3920",
+            "quantity": "2",
+            "unit": "ROLL",
+            "unit_price": "₹640.00",
+            "tax_rate": "18%",
+            "amount": "₹1,280.00"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "PLC I/O Expansion Module 8537 10 NOS ₹5,600.00 18% ₹56,000.00",
+          "cells": {
+            "description": "PLC I/O Expansion Module",
+            "hsn_sac_code": "8537",
+            "quantity": "10",
+            "unit": "NOS",
+            "unit_price": "₹5,600.00",
+            "tax_rate": "18%",
+            "amount": "₹56,000.00"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "CNC Precision Spindle Bearing 8482 6 SET ₹1,850.00 18% ₹11,100.00",
+          "cells": {
+            "description": "CNC Precision Spindle Bearing",
+            "hsn_sac_code": "8482",
+            "quantity": "6",
+            "unit": "SET",
+            "unit_price": "₹1,850.00",
+            "tax_rate": "18%",
+            "amount": "₹11,100.00"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 4 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=104130.00 vs subtotal=104130.00"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "104130.00 + 18743.40 - 0.00 + 450.00 = 123323.40 vs total_amount=123323.40"
+          },
+          {
+            "name": "due_date_after_invoice_date",
+            "passed": true,
+            "detail": "due_date=2026-11-06 vs invoice_date=2026-10-07"
+          }
+        ]
+      },
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

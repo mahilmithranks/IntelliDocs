@@ -1,0 +1,1004 @@
+{
+  "classification_and_splitting": {
+    "document_count_gt": 16,
+    "document_type_correct": 16,
+    "document_type_accuracy": 1.0,
+    "page_count_gt": 20,
+    "page_classification_correct": 20,
+    "page_classification_accuracy": 1.0,
+    "pdfs_total": 12,
+    "document_split_correct": 12,
+    "document_split_accuracy": 1.0,
+    "mixed_pdfs_total": 2,
+    "mixed_split_correct": 2,
+    "mixed_split_accuracy": 1.0,
+    "confusion_matrix": {
+      "bill_of_exchange": {
+        "bill_of_exchange": 3
+      },
+      "grn": {
+        "grn": 3
+      },
+      "invoice": {
+        "invoice": 6
+      },
+      "purchase_order": {
+        "purchase_order": 4
+      }
+    }
+  },
+  "fields": {
+    "overall_slots": 263,
+    "overall_correct_slots": 262,
+    "accuracy_overall": 0.9962,
+    "tp": 234,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9957,
+    "recall": 0.9957,
+    "f1": 0.9957,
+    "gt_null_total": 28,
+    "abstention_count": 28,
+    "abstention_accuracy": 1.0,
+    "hallucination_count": 0,
+    "hallucination_rate": 0.0,
+    "by_doc_type": {
+      "bill_of_exchange": {
+        "total_slots": 48,
+        "correct_slots": 47,
+        "accuracy": 0.9792,
+        "tp": 44,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9778,
+        "recall": 0.9778,
+        "f1": 0.9778
+      },
+      "grn": {
+        "total_slots": 33,
+        "correct_slots": 33,
+        "accuracy": 1.0,
+        "tp": 33,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invoice": {
+        "total_slots": 114,
+        "correct_slots": 114,
+        "accuracy": 1.0,
+        "tp": 95,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "purchase_order": {
+        "total_slots": 68,
+        "correct_slots": 68,
+        "accuracy": 1.0,
+        "tp": 62,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "by_condition": {
+      "clean": {
+        "total_slots": 129,
+        "correct_slots": 129,
+        "accuracy": 1.0,
+        "tp": 117,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hybrid": {
+        "total_slots": 19,
+        "correct_slots": 19,
+        "accuracy": 1.0,
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "noisy": {
+        "total_slots": 115,
+        "correct_slots": 114,
+        "accuracy": 0.9913,
+        "tp": 103,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9904,
+        "recall": 0.9904,
+        "f1": 0.9904
+      }
+    },
+    "by_field": {
+      "acceptance_status": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "acceptor_signature_present": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "amount_due": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "amount_figures": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "amount_words": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "approved_by": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "bank_details": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "bill_number": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "bill_to": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "buyer_address": {
+        "total_slots": 10,
+        "correct_slots": 10,
+        "accuracy": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "buyer_name": {
+        "total_slots": 10,
+        "correct_slots": 10,
+        "accuracy": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "buyer_tax_id": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "currency": {
+        "total_slots": 13,
+        "correct_slots": 13,
+        "accuracy": 1.0,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "delivery_date": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "delivery_note_number": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "discount_total": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "drawee": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "drawer": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "drawn_under_reference": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "due_date": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "endorsements": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "grn_date": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "grn_number": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "incoterms": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inspection_status": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invoice_date": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invoice_number": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "issue_date": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "maturity_date": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "payee": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "payment_terms": {
+        "total_slots": 10,
+        "correct_slots": 10,
+        "accuracy": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "place_of_issue": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "place_of_payment": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "po_date": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "po_number": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "po_reference": {
+        "total_slots": 9,
+        "correct_slots": 9,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "received_by": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "remarks": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "requisition_number": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ship_to": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "shipping_charges": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "subtotal": {
+        "total_slots": 10,
+        "correct_slots": 10,
+        "accuracy": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supplier_address": {
+        "total_slots": 4,
+        "correct_slots": 4,
+        "accuracy": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supplier_invoice_number": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supplier_name": {
+        "total_slots": 7,
+        "correct_slots": 7,
+        "accuracy": 1.0,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tax_total": {
+        "total_slots": 10,
+        "correct_slots": 10,
+        "accuracy": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tenor": {
+        "total_slots": 3,
+        "correct_slots": 2,
+        "accuracy": 0.6667,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      "total_amount": {
+        "total_slots": 10,
+        "correct_slots": 10,
+        "accuracy": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vehicle_number": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vendor_address": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vendor_name": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vendor_tax_id": {
+        "total_slots": 6,
+        "correct_slots": 6,
+        "accuracy": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "warehouse_location": {
+        "total_slots": 3,
+        "correct_slots": 3,
+        "accuracy": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "line_items": {
+    "pred_rows": 72,
+    "gt_rows": 72,
+    "matched_rows": 72,
+    "fp_rows": 0,
+    "fn_rows": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "cell_total": 476,
+    "cell_correct": 472,
+    "cell_accuracy": 0.9916
+  },
+  "discovery": {
+    "pred_count": 51,
+    "gt_count": 51,
+    "tp": 51,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "page_citation": {
+    "total_evaluated": 234,
+    "correct": 234,
+    "accuracy": 1.0
+  },
+  "guardrails_and_calibration": {
+    "rejected_ungrounded_count": 0,
+    "rejected_raw_wrong_count": 0,
+    "rejected_raw_right_count": 0,
+    "rejection_precision": null,
+    "confidence_buckets": {
+      "[0,0.5)": {
+        "count": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      "[0.5,0.8)": {
+        "count": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      "[0.8,1.0]": {
+        "count": 235,
+        "correct": 234,
+        "accuracy": 0.9957
+      }
+    },
+    "ok_nonnull_count": 235,
+    "wrong_nonnull_count": 1,
+    "wrong_but_ok_count": 1,
+    "wrong_share_within_ok": 0.0043,
+    "ok_share_within_wrong": 1.0,
+    "needs_review_flagged": 4,
+    "needs_review_true_errors": 2,
+    "docs_with_errors": 5,
+    "needs_review_precision": 0.5,
+    "needs_review_recall": 0.4
+  },
+  "warnings": {
+    "total_warnings": 20,
+    "by_category": {
+      "duplicate_citation": 1,
+      "line_items_rows_without_cells": 3,
+      "page_deskewed": 9,
+      "page_rotated": 7
+    }
+  },
+  "latency": {
+    "overall": {
+      "files": 12,
+      "docs": 16,
+      "pages": 20,
+      "mean_s_per_doc": 55.8541,
+      "median_s_per_doc": 47.879,
+      "mean_s_per_page": 44.6833,
+      "median_s_per_page": 33.5401,
+      "stage_mean_s_per_page": {
+        "ocr_ingest_preprocess": 20.8226,
+        "classify": 4.7166,
+        "extract": 19.0733,
+        "guardrails": 0.0473
+      }
+    },
+    "by_condition": {
+      "clean": {
+        "files": 6,
+        "docs": 8,
+        "pages": 9,
+        "mean_s_per_doc": 27.4921,
+        "median_s_per_doc": 9.2395,
+        "mean_s_per_page": 24.4374,
+        "median_s_per_page": 9.2395,
+        "stage_mean_s_per_page": {
+          "ocr_ingest_preprocess": 0.0529,
+          "classify": 2.0409,
+          "extract": 22.246,
+          "guardrails": 0.0639
+        }
+      },
+      "hybrid": {
+        "files": 1,
+        "docs": 1,
+        "pages": 2,
+        "mean_s_per_doc": 52.372,
+        "median_s_per_doc": 52.372,
+        "mean_s_per_page": 26.186,
+        "median_s_per_page": 26.186,
+        "stage_mean_s_per_page": {
+          "ocr_ingest_preprocess": 6.9905,
+          "classify": 9.561,
+          "extract": 9.578,
+          "guardrails": 0.0485
+        }
+      },
+      "noisy": {
+        "files": 5,
+        "docs": 7,
+        "pages": 9,
+        "mean_s_per_doc": 88.7651,
+        "median_s_per_doc": 96.066,
+        "mean_s_per_page": 69.0396,
+        "median_s_per_page": 73.699,
+        "stage_mean_s_per_page": {
+          "ocr_ingest_preprocess": 44.6661,
+          "classify": 6.3159,
+          "extract": 18.0108,
+          "guardrails": 0.0304
+        }
+      }
+    }
+  },
+  "per_file": [
+    {
+      "file": "boe_clean_01.pdf",
+      "condition": "clean",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 7.58
+    },
+    {
+      "file": "boe_noisy_01.pdf",
+      "condition": "noisy",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 43.386
+    },
+    {
+      "file": "grn_clean_01.pdf",
+      "condition": "clean",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 8.322
+    },
+    {
+      "file": "grn_noisy_01.pdf",
+      "condition": "noisy",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 105.296
+    },
+    {
+      "file": "inv_clean_01.pdf",
+      "condition": "clean",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 10.157
+    },
+    {
+      "file": "inv_clean_02.pdf",
+      "condition": "clean",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 7.644
+    },
+    {
+      "file": "inv_hybrid_multipage_01.pdf",
+      "condition": "hybrid",
+      "pages": 2,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 52.372
+    },
+    {
+      "file": "inv_noisy_01.pdf",
+      "condition": "noisy",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 110.777
+    },
+    {
+      "file": "mixed_clean_01.pdf",
+      "condition": "clean",
+      "pages": 4,
+      "docs_gt": 3,
+      "docs_pred": 3,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 163.577
+    },
+    {
+      "file": "mixed_noisy_01.pdf",
+      "condition": "noisy",
+      "pages": 5,
+      "docs_gt": 3,
+      "docs_pred": 3,
+      "split_correct": true,
+      "field_accuracy": 0.9808,
+      "precision": 0.9796,
+      "recall": 0.9796,
+      "f1": 0.9796,
+      "processing_s": 288.198
+    },
+    {
+      "file": "po_clean_01.pdf",
+      "condition": "clean",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 22.657
+    },
+    {
+      "file": "po_noisy_01.pdf",
+      "condition": "noisy",
+      "pages": 1,
+      "docs_gt": 1,
+      "docs_pred": 1,
+      "split_correct": true,
+      "field_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "processing_s": 73.699
+    }
+  ]
+}

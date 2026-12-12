@@ -1,0 +1,583 @@
+{
+  "request_id": "2649583655f2",
+  "filename": "po_clean_01.pdf",
+  "num_pages": 1,
+  "processing_ms": 598,
+  "timings_ms": {
+    "ingest": 5,
+    "preprocess": 0,
+    "classify": 310,
+    "extract": 251,
+    "guardrails": 32
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "text",
+      "rotation_applied": 0,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "purchase_order",
+      "type_confidence": 0.8922,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "po_number": {
+          "value": "PO-2026-2278",
+          "normalized_value": "PO-2026-2278",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "PO Number: PO-2026-2278",
+          "bbox": [
+            0.2526,
+            0.1026,
+            0.3497,
+            0.1133
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "po_date": {
+          "value": "24/08/2026",
+          "normalized_value": "2026-08-24",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Order Date: 24/08/2026",
+          "bbox": [
+            0.2526,
+            0.1192,
+            0.3296,
+            0.1299
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Bryant, Higgins and Navarro",
+          "normalized_value": "Bryant, Higgins and Navarro",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bryant, Higgins and Navarro",
+          "bbox": [
+            0.0762,
+            0.266,
+            0.6544,
+            0.2928
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "191 Murray Junction, South Christopherbury 76948",
+          "normalized_value": "191 Murray Junction, South Christopherbury 76948",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "191 Murray Junction, South Christopherbury 76948",
+          "bbox": [
+            0.0762,
+            0.2815,
+            0.608,
+            0.3068
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_name": {
+          "value": "Williams Inc",
+          "normalized_value": "Williams Inc",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Williams Inc",
+          "bbox": [
+            0.0762,
+            0.266,
+            0.6544,
+            0.2928
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "supplier_address": {
+          "value": "842 Valencia Prairie, Perezshire 81447",
+          "normalized_value": "842 Valencia Prairie, Perezshire 81447",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "842 Valencia Prairie, Perezshire 81447",
+          "bbox": [
+            0.2117,
+            0.2967,
+            0.7535,
+            0.3068
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bill_to": {
+          "value": "191 Murray Junction, South Christopherbury 76948",
+          "normalized_value": "191 Murray Junction, South Christopherbury 76948",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Bill To: 191 Murray Junction, South Christopherbury 76948",
+          "bbox": [
+            0.0762,
+            0.2815,
+            0.608,
+            0.3068
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "ship_to": {
+          "value": "Warehouse 5, North Mike Industrial Park",
+          "normalized_value": "Warehouse 5, North Mike Industrial Park",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Ship To: Warehouse 5, North Mike Industrial Park",
+          "bbox": [
+            0.0762,
+            0.3216,
+            0.4236,
+            0.3317
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "delivery_date": {
+          "value": "11/09/2026",
+          "normalized_value": "2026-09-11",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Delivery Date: 11/09/2026",
+          "bbox": [
+            0.2526,
+            0.1359,
+            0.3296,
+            0.1465
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "50% Advance, 50% on Delivery",
+          "normalized_value": "50% Advance, 50% on Delivery",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Payment Terms: 50% Advance, 50% on Delivery",
+          "bbox": [
+            0.0762,
+            0.1525,
+            0.4578,
+            0.1798
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "incoterms": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "currency": {
+          "value": "INR",
+          "normalized_value": "INR",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: INR",
+          "bbox": [
+            0.2526,
+            0.1525,
+            0.277,
+            0.1632
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "requisition_number": {
+          "value": "REQ-524",
+          "normalized_value": "REQ-524",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Requisition No: REQ-524",
+          "bbox": [
+            0.2526,
+            0.1857,
+            0.3112,
+            0.1964
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "subtotal": {
+          "value": "₹1,53,400.00",
+          "normalized_value": "153400.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Subtotal: ₹1,53,400.00",
+          "bbox": [
+            0.8406,
+            0.4969,
+            0.9238,
+            0.5076
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "₹27,612.00",
+          "normalized_value": "27612.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax Total: ₹27,612.00",
+          "bbox": [
+            0.8521,
+            0.5148,
+            0.9238,
+            0.5255
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "total_amount": {
+          "value": "₹1,81,012.00",
+          "normalized_value": "181012.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Total Amount: ₹1,81,012.00",
+          "bbox": [
+            0.8282,
+            0.5321,
+            0.9238,
+            0.5434
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "approved_by": {
+          "value": "Theresa Montgomery",
+          "normalized_value": "Theresa Montgomery",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Approved By: Theresa Montgomery",
+          "bbox": [
+            0.0762,
+            0.5148,
+            0.9238,
+            0.5728
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        }
+      },
+      "discovered_fields": {
+        "department_code": {
+          "value": "DEPT-ENG",
+          "normalized_value": "DEPT-ENG",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Department Code: DEPT-ENG",
+          "bbox": [
+            0.2526,
+            0.2024,
+            0.3226,
+            0.2131
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-863",
+          "normalized_value": "PRJ-863",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Project Code: PRJ-863",
+          "bbox": [
+            0.2526,
+            0.219,
+            0.306,
+            0.2297
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "buyer_contact": {
+          "value": "David Campbell",
+          "normalized_value": "David Campbell",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Buyer Contact: David Campbell",
+          "bbox": [
+            0.0762,
+            0.2024,
+            0.3579,
+            0.2463
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-112 Safety Light Curtain Pair 6 SET ₹6,200.00 ₹37,200.00",
+          "cells": {
+            "item_code": "ITM-112",
+            "description": "Safety Light Curtain Pair",
+            "quantity": "6",
+            "uom": "SET",
+            "unit_price": "₹6,200.00",
+            "amount": "₹37,200.00"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-103 CNC Precision Spindle Bearing 7 SET ₹1,850.00 ₹12,950.00",
+          "cells": {
+            "item_code": "ITM-103",
+            "description": "CNC Precision Spindle Bearing",
+            "quantity": "7",
+            "uom": "SET",
+            "unit_price": "₹1,850.00",
+            "amount": "₹12,950.00"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-104 Hydraulic Control Valve HV-40 19 PCS ₹2,750.00 ₹52,250.00",
+          "cells": {
+            "item_code": "ITM-104",
+            "description": "Hydraulic Control Valve HV-40",
+            "quantity": "19",
+            "uom": "PCS",
+            "unit_price": "₹2,750.00",
+            "amount": "₹52,250.00"
+          }
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "ITM-101 Industrial Servo Motor 2kW 12 PCS ₹4,250.00 ₹51,000.00",
+          "cells": {
+            "item_code": "ITM-101",
+            "description": "Industrial Servo Motor 2kW",
+            "quantity": "12",
+            "uom": "PCS",
+            "unit_price": "₹4,250.00",
+            "amount": "₹51,000.00"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 4 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=153400.00 vs subtotal=153400.00"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "153400.00 + 27612.00 - 0.00 + 0.00 = 181012.00 vs total_amount=181012.00"
+          },
+          {
+            "name": "delivery_date_after_po_date",
+            "passed": true,
+            "detail": "delivery_date=2026-09-11 vs po_date=2026-08-24"
+          }
+        ]
+      },
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

@@ -1,0 +1,328 @@
+{
+  "file": "mixed_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV/25-9955",
+        "invoice_date": "2026-02-25",
+        "due_date": "2026-03-27",
+        "vendor_name": "Combs, Davis and Carlson",
+        "vendor_address": "1063 George Isle Apt. 754, West Kelly 63358",
+        "vendor_tax_id": "27BFDDO4312P1ZK",
+        "buyer_name": "Jackson Inc",
+        "buyer_address": "49393 Nathan Fall, Maryview 09117",
+        "buyer_tax_id": "27CFSHF9909L5ZE",
+        "po_reference": "PO-2026-356",
+        "currency": "INR",
+        "subtotal": "325950.00",
+        "tax_total": "58671.00",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "385071.00",
+        "amount_due": "385071.00",
+        "payment_terms": "Immediate on Receipt",
+        "bank_details": "HDFC Bank, A/C 9637789831, IFSC HDFC0000309"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": 2,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": 2
+      },
+      "discovered_fields": {
+        "salesperson": "Danielle Payne",
+        "project_code": "PRJ-155",
+        "customer_ref": "CUST-4527",
+        "e_way_bill_no": "EWB-27562558"
+      },
+      "line_items": [
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": "8504",
+          "quantity": "2",
+          "unit": "UNIT",
+          "unit_price": "9400.00",
+          "tax_rate": "18%",
+          "amount": "18800.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "18",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "8640.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": "8501",
+          "quantity": "11",
+          "unit": "PCS",
+          "unit_price": "4250.00",
+          "tax_rate": "18%",
+          "amount": "46750.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "10",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "18500.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "16",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "89600.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": "9031",
+          "quantity": "11",
+          "unit": "PCS",
+          "unit_price": "890.00",
+          "tax_rate": "18%",
+          "amount": "9790.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": "8544",
+          "quantity": "7",
+          "unit": "ROLL",
+          "unit_price": "1420.00",
+          "tax_rate": "18%",
+          "amount": "9940.00"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": "8536",
+          "quantity": "16",
+          "unit": "SET",
+          "unit_price": "6200.00",
+          "tax_rate": "18%",
+          "amount": "99200.00"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": "7307",
+          "quantity": "2",
+          "unit": "NOS",
+          "unit_price": "320.00",
+          "tax_rate": "18%",
+          "amount": "640.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": "8412",
+          "quantity": "11",
+          "unit": "PCS",
+          "unit_price": "2190.00",
+          "tax_rate": "18%",
+          "amount": "24090.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        3
+      ],
+      "fields": {
+        "po_number": "PO-2026-9884",
+        "po_date": "2026-01-20",
+        "buyer_name": "Jarvis Group",
+        "buyer_address": "83285 Robert Shoals, Cynthiaview 88491",
+        "supplier_name": "Collins-Wallace",
+        "supplier_address": "984 Jennifer Center, Port David 61718",
+        "bill_to": "83285 Robert Shoals, Cynthiaview 88491",
+        "ship_to": "Warehouse 5, New Zacharyside Industrial Park",
+        "delivery_date": "2026-02-04",
+        "payment_terms": "Net 30 Days",
+        "incoterms": "FOB",
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "3117.78",
+        "tax_total": "249.42",
+        "total_amount": "3367.20",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 3,
+        "po_date": 3,
+        "buyer_name": 3,
+        "buyer_address": 3,
+        "supplier_name": 3,
+        "supplier_address": 3,
+        "bill_to": 3,
+        "ship_to": 3,
+        "delivery_date": 3,
+        "payment_terms": 3,
+        "incoterms": 3,
+        "currency": 3,
+        "requisition_number": null,
+        "subtotal": 3,
+        "tax_total": 3,
+        "total_amount": 3,
+        "approved_by": null
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-475",
+        "buyer_contact": "Linda Smith"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-103",
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "6",
+          "uom": "SET",
+          "unit_price": "23.13",
+          "amount": "138.78"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "18",
+          "uom": "UNIT",
+          "unit_price": "117.50",
+          "amount": "2115.00"
+        },
+        {
+          "item_code": "ITM-106",
+          "description": "PLC I/O Expansion Module",
+          "quantity": "12",
+          "uom": "NOS",
+          "unit_price": "70.00",
+          "amount": "840.00"
+        },
+        {
+          "item_code": "ITM-110",
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "3",
+          "uom": "ROLL",
+          "unit_price": "8.00",
+          "amount": "24.00"
+        }
+      ],
+      "line_item_pages": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "document_type": "grn",
+      "pages": [
+        4
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-624",
+        "grn_date": "2026-04-23",
+        "po_reference": "PO-2026-8491",
+        "supplier_name": "Johnson Group",
+        "supplier_invoice_number": "SINV-9714",
+        "delivery_note_number": "DN-693",
+        "received_by": "Melinda Richards",
+        "warehouse_location": "WH-West Dock 2",
+        "vehicle_number": "MH-12-AB-1779",
+        "inspection_status": "Passed with minor remarks",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 4,
+        "grn_date": 4,
+        "po_reference": 4,
+        "supplier_name": 4,
+        "supplier_invoice_number": 4,
+        "delivery_note_number": 4,
+        "received_by": 4,
+        "warehouse_location": 4,
+        "vehicle_number": 4,
+        "inspection_status": 4,
+        "remarks": 4
+      },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-1295",
+        "carrier_name": "Bennett Logistics",
+        "shift_code": "SHIFT-C"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "ordered_quantity": "11",
+          "received_quantity": "11",
+          "accepted_quantity": "10",
+          "rejected_quantity": "1",
+          "uom": "PCS",
+          "remarks": "1 damaged seal"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "ordered_quantity": "17",
+          "received_quantity": "16",
+          "accepted_quantity": "16",
+          "rejected_quantity": "0",
+          "uom": "BOX",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "ordered_quantity": "13",
+          "received_quantity": "13",
+          "accepted_quantity": "13",
+          "rejected_quantity": "0",
+          "uom": "NOS",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

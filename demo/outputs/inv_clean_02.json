@@ -1,0 +1,557 @@
+{
+  "request_id": "4c4daed8d19b",
+  "filename": "inv_clean_02.pdf",
+  "num_pages": 1,
+  "processing_ms": 457,
+  "timings_ms": {
+    "ingest": 4,
+    "preprocess": 0,
+    "classify": 204,
+    "extract": 230,
+    "guardrails": 19
+  },
+  "pages": [
+    {
+      "page": 1,
+      "mode": "text",
+      "rotation_applied": 0,
+      "deskew_angle": 0.0,
+      "border_cropped": false,
+      "document_index": 0
+    }
+  ],
+  "documents": [
+    {
+      "document_index": 0,
+      "document_type": "invoice",
+      "type_confidence": 0.9098,
+      "pages": [
+        1
+      ],
+      "needs_review": false,
+      "fields": {
+        "invoice_number": {
+          "value": "INV-78106",
+          "normalized_value": "INV-78106",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Inv No.: INV-78106",
+          "bbox": [
+            0.8389,
+            0.0637,
+            0.9238,
+            0.0755
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "invoice_date": {
+          "value": "10/12/2026",
+          "normalized_value": "2026-10-12",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Issue Date: 10/12/2026",
+          "bbox": [
+            0.2274,
+            0.1691,
+            0.3044,
+            0.1798
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "due_date": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "vendor_name": {
+          "value": "Rhodes LLC",
+          "normalized_value": "Rhodes LLC",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Rhodes LLC",
+          "bbox": [
+            0.0762,
+            0.0637,
+            0.9238,
+            0.1219
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_address": {
+          "value": "926 Williamson Port, Lake Alyssahaven 24794",
+          "normalized_value": "926 Williamson Port, Lake Alyssahaven 24794",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "926 Williamson Port, Lake Alyssahaven 24794",
+          "bbox": [
+            0.0762,
+            0.11,
+            0.7326,
+            0.1357
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "vendor_tax_id": {
+          "value": "EIN-17-6365056",
+          "normalized_value": "EIN-17-6365056",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax ID: EIN-17-6365056",
+          "bbox": [
+            0.1222,
+            0.1387,
+            0.2246,
+            0.1488
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_name": {
+          "value": "Gibbs, Alexander and Hicks",
+          "normalized_value": "Gibbs, Alexander and Hicks",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Gibbs, Alexander and Hicks",
+          "bbox": [
+            0.0762,
+            0.095,
+            0.7326,
+            0.1219
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_address": {
+          "value": "29978 Jennifer Pine, South Christine 83098",
+          "normalized_value": "29978 Jennifer Pine, South Christine 83098",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "29978 Jennifer Pine, South Christine 83098",
+          "bbox": [
+            0.1014,
+            0.1256,
+            0.7847,
+            0.1488
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "arithmetic_passed": true
+          }
+        },
+        "buyer_tax_id": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "po_reference": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "currency": {
+          "value": "USD",
+          "normalized_value": "USD",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Currency: USD",
+          "bbox": [
+            0.2274,
+            0.1857,
+            0.2564,
+            0.1964
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "subtotal": {
+          "value": "$1,627.50",
+          "normalized_value": "1627.50",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Subtotal: $1,627.50",
+          "bbox": [
+            0.8602,
+            0.4019,
+            0.9238,
+            0.4126
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "tax_total": {
+          "value": "$162.75",
+          "normalized_value": "162.75",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Tax Total: $162.75",
+          "bbox": [
+            0.8716,
+            0.4197,
+            0.9238,
+            0.4304
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "discount_total": {
+          "value": "$25.00",
+          "normalized_value": "25.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Discount: $25.00",
+          "bbox": [
+            0.8798,
+            0.4376,
+            0.9238,
+            0.4482
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "shipping_charges": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        },
+        "total_amount": {
+          "value": "$1,765.25",
+          "normalized_value": "1765.25",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Total Amount: $1,765.25",
+          "bbox": [
+            0.8509,
+            0.4549,
+            0.9238,
+            0.4662
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "amount_due": {
+          "value": "$1,765.25",
+          "normalized_value": "1765.25",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Amount Due: $1,765.25",
+          "bbox": [
+            0.8509,
+            0.4549,
+            0.9238,
+            0.4662
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "payment_terms": {
+          "value": "Net 15 Days",
+          "normalized_value": "Net 15 Days",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Terms: Net 15 Days",
+          "bbox": [
+            0.0762,
+            0.1691,
+            0.3083,
+            0.2131
+          ],
+          "source": "schema",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true,
+            "label_consistent": true,
+            "arithmetic_passed": true
+          }
+        },
+        "bank_details": {
+          "value": null,
+          "normalized_value": null,
+          "confidence": 0.0,
+          "status": "missing",
+          "page": null,
+          "evidence": null,
+          "bbox": null,
+          "source": "schema",
+          "checks": {}
+        }
+      },
+      "discovered_fields": {
+        "salesperson": {
+          "value": "Barry Carr",
+          "normalized_value": "Barry Carr",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Salesperson: Barry Carr",
+          "bbox": [
+            0.0762,
+            0.1857,
+            0.3083,
+            0.2297
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "project_code": {
+          "value": "PRJ-736",
+          "normalized_value": "PRJ-736",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Project Code: PRJ-736",
+          "bbox": [
+            0.2274,
+            0.2356,
+            0.2808,
+            0.2463
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        },
+        "customer_ref": {
+          "value": "CUST-7750",
+          "normalized_value": "CUST-7750",
+          "confidence": 1.0,
+          "status": "ok",
+          "page": 1,
+          "evidence": "Customer Ref: CUST-7750",
+          "bbox": [
+            0.2274,
+            0.2523,
+            0.3017,
+            0.2629
+          ],
+          "source": "discovered",
+          "checks": {
+            "value_score": 1.0,
+            "grounding": 1.0,
+            "evidence_score": 1.0,
+            "value_grounded": true,
+            "format_valid": true
+          }
+        }
+      },
+      "line_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "18 ROLL Shielded Power Cable 4-Core (50m) $17.75 $319.50",
+          "cells": {
+            "quantity": "18",
+            "unit": "ROLL",
+            "description": "Shielded Power Cable 4-Core (50m)",
+            "unit_price": "$17.75",
+            "amount": "$319.50"
+          }
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "18 NOS PLC I/O Expansion Module $70.00 $1,260.00",
+          "cells": {
+            "quantity": "18",
+            "unit": "NOS",
+            "description": "PLC I/O Expansion Module",
+            "unit_price": "$70.00",
+            "amount": "$1,260.00"
+          }
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "confidence": 1.0,
+          "evidence": "6 ROLL Heavy Duty Pallet Wrapping Film $8.00 $48.00",
+          "cells": {
+            "quantity": "6",
+            "unit": "ROLL",
+            "description": "Heavy Duty Pallet Wrapping Film",
+            "unit_price": "$8.00",
+            "amount": "$48.00"
+          }
+        }
+      ],
+      "missing_required_fields": [],
+      "low_confidence_fields": [],
+      "rejected_fields": [],
+      "validation": {
+        "checks": [
+          {
+            "name": "row_qty_times_unit_price",
+            "passed": true,
+            "detail": "Verified quantity * unit_price == amount across 3 row(s)."
+          },
+          {
+            "name": "line_items_sum_matches_subtotal",
+            "passed": true,
+            "detail": "sum(line amounts)=1627.50 vs subtotal=1627.50"
+          },
+          {
+            "name": "totals_reconcile",
+            "passed": true,
+            "detail": "1627.50 + 162.75 - 25.00 + 0.00 = 1765.25 vs total_amount=1765.25"
+          }
+        ]
+      },
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "debug": null
+}

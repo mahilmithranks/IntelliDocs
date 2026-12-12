@@ -1,0 +1,3 @@
+file,doc_type,field,expected,predicted,confidence,status,evidence
+mixed_noisy_01.pdf,bill_of_exchange,tenor,120 days after sight,120 days after sight.,0.98,ok,"Usance:
+120 days after sight."

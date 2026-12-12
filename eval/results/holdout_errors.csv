@@ -1,0 +1,6 @@
+file,doc_type,field,expected,predicted,confidence,status,evidence
+grn_clean_01.pdf,grn,grn_date,2026-06-04,06/04/2026,0.92,ok,Receipt Date: 06/04/2026
+grn_noisy_01.pdf,grn,grn_date,2026-02-03,02/03/2026,0.9,ok,Receipt Date:         02/03/2026
+inv_hybrid_multipage_01.pdf,invoice,invoice_date,2026-10-09,10/09/2026,0.92,ok,Bill Date: 10/09/2026
+mixed_clean_01.pdf,invoice,invoice_date,2026-03-01,03/01/2026,0.92,ok,Bill Date: 03/01/2026
+mixed_clean_01.pdf,grn,grn_date,2026-02-12,12/02/2026,0.92,ok,Receipt Date: 12/02/2026
