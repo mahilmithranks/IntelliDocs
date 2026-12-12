@@ -26,10 +26,9 @@ def _make_page(page_no: int, text: str, mode: PageMode = PageMode.text) -> PageD
     return PageData(page_no=page_no, mode=mode, text=text)
 
 
-def test_keyword_scoring_picks_right_type_for_four_fixtures(tmp_path: Path) -> None:
+def test_keyword_scoring_picks_right_type_for_four_fixtures(session_kb: SchemaKB) -> None:
     """Keyword scoring must pick the right doc type for all 4 fixture texts."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
-    kb.ensure_loaded()
+    kb = session_kb
     schemas = {dt: kb.get_schema(dt) for dt in kb.doc_types}  # type: ignore[misc]
 
     fixtures = {
@@ -86,10 +85,12 @@ def test_grouping_splits_mixed_and_back_to_back_documents() -> None:
     ]
 
 
-def test_classify_pages_offline_mock_mixed_and_unknown(tmp_path: Path) -> None:
+def test_classify_pages_offline_mock_mixed_and_unknown(
+    tmp_path: Path, session_kb: SchemaKB
+) -> None:
     """Offline MockClient ensemble classifies mixed docs and marks gibberish as unknown."""
     cfg = Settings(mock_llm=True, cache_enabled=True, cache_dir=tmp_path / "cache")
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     client = MockClient(settings=cfg)
 
     pages = [

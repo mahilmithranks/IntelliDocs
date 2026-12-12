@@ -24,7 +24,9 @@ from app.models import (
 )
 
 
-def test_chunking_merges_headers_by_confidence_and_concatenates_lines(tmp_path: Path) -> None:
+def test_chunking_merges_headers_by_confidence_and_concatenates_lines(
+    session_kb: SchemaKB,
+) -> None:
     """Multi-page chunking keeps highest-confidence headers, merges collisions, and concats rows."""
 
     class TwoChunkStubClient(LLMClient):
@@ -72,7 +74,7 @@ def test_chunking_merges_headers_by_confidence_and_concatenates_lines(tmp_path: 
             )
 
     cfg = Settings(max_pages_per_llm_call=1, conf_ok=0.80)
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     group = DocumentGroup(
         doc_index=0,
         doc_type="invoice",
@@ -98,10 +100,10 @@ def test_chunking_merges_headers_by_confidence_and_concatenates_lines(tmp_path: 
     assert len(artifacts.prompts_debug) == 2
 
 
-def test_unknown_document_group_skips_extraction(tmp_path: Path) -> None:
+def test_unknown_document_group_skips_extraction(session_kb: SchemaKB) -> None:
     """Unknown document groups return empty fields and needs_review=True."""
     cfg = Settings(mock_llm=True)
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     stub = LLMClient  # not called
     _ = stub
     from app.llm import MockClient
@@ -160,7 +162,7 @@ def test_post_extract_endpoint_offline_and_errors(monkeypatch: Any) -> None:
         get_settings.cache_clear()
 
 
-def test_empty_line_items_are_dropped_during_merge(tmp_path: Path) -> None:
+def test_empty_line_items_are_dropped_during_merge(session_kb: SchemaKB) -> None:
     """Line-item rows with no cells or only empty/whitespace values must be dropped."""
 
     class EmptyRowsStubClient(LLMClient):
@@ -191,7 +193,7 @@ def test_empty_line_items_are_dropped_during_merge(tmp_path: Path) -> None:
             )
 
     cfg = Settings(conf_ok=0.80)
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     group = DocumentGroup(
         doc_index=0,
         doc_type="invoice",
@@ -230,7 +232,7 @@ def test_debug_output_never_contains_api_key(monkeypatch: Any) -> None:
         get_settings.cache_clear()
 
 
-def test_empty_line_items_trigger_one_repair_retry(tmp_path: Path) -> None:
+def test_empty_line_items_trigger_one_repair_retry(session_kb: SchemaKB) -> None:
     """When line_items include empty-cell rows, extract_documents performs one repair retry."""
 
     class RepairStubClient(LLMClient):
@@ -265,7 +267,7 @@ def test_empty_line_items_trigger_one_repair_retry(tmp_path: Path) -> None:
             )
 
     cfg = Settings(conf_ok=0.80)
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
+    kb = session_kb
     group = DocumentGroup(
         doc_index=0,
         doc_type="invoice",

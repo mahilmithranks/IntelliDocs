@@ -87,6 +87,7 @@ def test_triage_text_vs_garbage_vs_image() -> None:
     assert garbage_ok is False
 
 
+@pytest.mark.slow
 def test_ingest_text_and_image_pages() -> None:
     """Clean digital PDFs stay in text mode while image-only PDFs run OCR."""
     clean_bytes = _make_blank_pdf_bytes(

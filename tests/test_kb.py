@@ -27,10 +27,9 @@ def test_reindex_is_idempotent(tmp_path: Path) -> None:
     assert first["doc_type_profiles"] == 4
 
 
-def test_retrieve_returns_all_required_fields_for_all_doc_types(tmp_path: Path) -> None:
+def test_retrieve_returns_all_required_fields_for_all_doc_types(session_kb: SchemaKB) -> None:
     """Every required field of all four document types must be returned by retrieval."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
-    kb.ensure_loaded()
+    kb = session_kb
 
     for doc_type in ALL_DOC_TYPES:
         schema = kb.get_schema(doc_type)
@@ -52,10 +51,9 @@ def test_retrieve_returns_all_required_fields_for_all_doc_types(tmp_path: Path) 
         )
 
 
-def test_semantic_search_finds_expected_fields_and_doc_types(tmp_path: Path) -> None:
+def test_semantic_search_finds_expected_fields_and_doc_types(session_kb: SchemaKB) -> None:
     """Semantic search matches realistic synonyms to the right field and doc type."""
-    kb = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=tmp_path / "chroma")
-    kb.ensure_loaded()
+    kb = session_kb
 
     inv_hits = kb.search_fields("Inv No. 4521", n_results=5)
     assert any(h.doc_type == "invoice" and h.field.name == "invoice_number" for h in inv_hits)
@@ -99,3 +97,85 @@ def test_schema_api_endpoints() -> None:
         assert reindex_resp.status_code == 200
         assert reindex_resp.json()["status"] == "reindexed"
         assert reindex_resp.json()["doc_types"] == 4
+
+
+def test_kb_recovers_from_empty_collection_and_hnsw_segment_error(
+    tmp_path: Path, session_chroma_dir: Path, caplog: object
+) -> None:
+    """SchemaKB reloads empty collections and rebuilds once on HNSW segment InternalError."""
+    import logging
+    import shutil
+    from chromadb import errors as chroma_errors
+    import pytest
+
+    # 1. Empty collections despite _loaded=True must auto-load from schemas/*.json before querying
+    empty_dir = tmp_path / "empty_chroma"
+    kb_empty = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=empty_dir)
+    kb_empty._init_collections()
+    kb_empty._schemas = kb_empty._load_schema_files()
+    kb_empty._loaded = True
+    assert kb_empty._field_col.count() == 0  # type: ignore[union-attr]
+
+    fields_after_empty = kb_empty.retrieve_fields("invoice", ["Invoice No"], n_results=5)
+    assert any(f.name == "invoice_number" for f in fields_after_empty)
+    assert kb_empty._field_col.count() > 0  # type: ignore[union-attr]
+
+    # 2. Missing/half-written HNSW segment in a temporary copy triggers one rebuild + retry
+    corrupt_copy = tmp_path / "corrupt_chroma"
+    shutil.copytree(
+        session_chroma_dir,
+        corrupt_copy,
+        ignore=shutil.ignore_patterns("*.bin", "*.pickle"),
+    )
+    assert list(corrupt_copy.rglob("*.bin")) == []
+
+    kb_corrupt = SchemaKB(schemas_dir=Path("schemas"), chroma_dir=corrupt_copy)
+    kb_corrupt.ensure_loaded()
+
+    orig_col = kb_corrupt._field_col
+    assert orig_col is not None
+    orig_query = orig_col.query
+    query_calls = {"count": 0}
+
+    class _FaultySegmentOnce:
+        def __init__(self, inner: object) -> None:
+            self._inner = inner
+
+        def __getattr__(self, name: str) -> object:
+            return getattr(self._inner, name)
+
+        def query(self, *args: object, **kwargs: object) -> object:
+            query_calls["count"] += 1
+            if query_calls["count"] == 1:
+                raise chroma_errors.InternalError(
+                    "Error creating hnsw segment reader: Nothing found on disk"
+                )
+            return orig_query(*args, **kwargs)
+
+    kb_corrupt._field_col = _FaultySegmentOnce(orig_col)
+    caplog.set_level(logging.WARNING, logger="intellidocs.kb")  # type: ignore[attr-defined]
+
+    recovered_fields = kb_corrupt.retrieve_fields("invoice", ["Inv No"], n_results=5)
+    assert query_calls["count"] == 1
+    assert any(f.name == "invoice_number" for f in recovered_fields)
+    assert any("rebuilding KB once" in rec.message for rec in caplog.records)  # type: ignore[attr-defined]
+    assert len(list(corrupt_copy.rglob("*.bin"))) > 0
+
+    # Same recovery path works for search_fields
+    query_calls["count"] = 0
+    kb_corrupt._field_col = _FaultySegmentOnce(kb_corrupt._field_col)
+    hits = kb_corrupt.search_fields("Drawee", n_results=3)
+    assert any(h.field.name == "drawee" for h in hits)
+
+    # 3. Persistent InternalError must NOT loop more than once (1 initial + 1 retry = 2 calls)
+    attempts = {"n": 0}
+
+    def _always_fail(_col: object) -> object:
+        attempts["n"] += 1
+        raise chroma_errors.InternalError(
+            "Error creating hnsw segment reader: Nothing found on disk"
+        )
+
+    with pytest.raises(chroma_errors.InternalError):
+        kb_corrupt._query_with_recovery(lambda: kb_corrupt._field_col, _always_fail)
+    assert attempts["n"] == 2

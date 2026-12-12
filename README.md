@@ -35,9 +35,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component details, design t
 ## Setup (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
+python -m venv .venv          # or: py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt   # or: pip install -r requirements.lock.txt for exact pinned versions
 Copy-Item .env.example .env
 ```
 
@@ -142,7 +142,8 @@ curl.exe --noproxy "*" -X POST "http://localhost:8000/extract" -F "file=@eval/da
 - **Run unit & API tests offline (`MOCK_LLM=true`)**:
   ```powershell
   $env:MOCK_LLM="true"
-  python -m pytest -v
+  python -m pytest -m "not slow" -v   # fast subset (excludes OCR/real-PDF tests)
+  python -m pytest -v                 # full suite
   ```
 
 ### Offline `MOCK_LLM` Mode
