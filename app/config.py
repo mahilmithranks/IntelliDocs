@@ -50,8 +50,9 @@ class Settings(BaseSettings):
     max_retry_backoff_s: float = 60.0
     warmup_on_startup: bool = True
 
-    # Logging
+    # Logging & optional split-origin CORS (comma-separated URLs)
     log_level: str = "INFO"
+    cors_origins: str = ""
 
 
 @lru_cache

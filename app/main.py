@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 import time
 from typing import Any, AsyncIterator, Dict, List, Optional
 import uuid
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings, setup_logging
 from app.ingest import IngestError
@@ -46,6 +49,16 @@ app = FastAPI(
     description="Extracts structured fields and citations from multi-page business PDFs.",
     lifespan=lifespan,
 )
+
+_cors_list = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+if _cors_list:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_cors_list,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["*"],
+    )
 
 
 @app.get("/health")
@@ -142,3 +155,25 @@ def extract_pdf(
             status_code=500,
             content={"request_id": request_id, "detail": "Internal extraction error."},
         )
+
+
+def mount_frontend_ui(fastapi_app: FastAPI, dist_dir: Path = Path("frontend/dist")) -> bool:
+    """Serve the built React UI from FastAPI when frontend/dist/ exists."""
+    index_html = dist_dir / "index.html"
+    if not index_html.is_file():
+        return False
+    assets_dir = dist_dir / "assets"
+    if assets_dir.is_dir() and not any(
+        getattr(r, "path", None) == "/assets" for r in fastapi_app.routes
+    ):
+        fastapi_app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
+
+    if not any(getattr(r, "path", None) == "/" for r in fastapi_app.routes):
+        @fastapi_app.get("/", include_in_schema=False)
+        def serve_frontend_index() -> FileResponse:
+            return FileResponse(index_html)
+
+    return True
+
+
+mount_frontend_ui(app)

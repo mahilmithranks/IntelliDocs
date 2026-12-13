@@ -2,7 +2,7 @@
 
 IntelliDocs is a FastAPI extraction service that ingests multi-page digital, scanned, or hybrid business PDFs (Invoices, Purchase Orders, Goods Received Notes, and Bills of Exchange), automatically classifies and splits mixed document packets, retrieves schema definitions from a local ChromaDB knowledge base, extracts structured header fields, dynamic `discovered_fields`, and line-item tables using Google Gemini Flash, and verifies every output with deterministic evidence-grounding, normalization, and arithmetic guardrails plus page citations and word bounding boxes.
 
-**Documentation:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md) | [demo/DEMO.md](demo/DEMO.md) | [docs/FINAL_CHECKLIST.md](docs/FINAL_CHECKLIST.md) | [docs/VIVA_NOTES.md](docs/VIVA_NOTES.md)
+**Documentation:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md) | [demo/DEMO.md](demo/DEMO.md) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | [docs/FINAL_CHECKLIST.md](docs/FINAL_CHECKLIST.md) | [docs/VIVA_NOTES.md](docs/VIVA_NOTES.md)
 
 ## Quickstart (Windows PowerShell, Python 3.10)
 
@@ -107,6 +107,16 @@ A single-page React + Vite inspection UI lives in [`frontend/`](frontend/).
    npm run dev
    ```
 3. Open `http://localhost:5173/`. Vite proxies `/extract` (with a 6-minute timeout) and `/health` to `http://127.0.0.1:8000`, so drag-and-drop PDF upload, elapsed-time status, colour-coded confidence tables, evidence snippets, validation checks, and JSON download/inspection work without CORS configuration.
+
+## Deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for single-container deployment (serving FastAPI + built `frontend/dist/` together from [`Dockerfile`](Dockerfile) so no CORS setup is needed and 300 s scan timeouts are supported) on **Google Cloud Run (recommended)**, **Railway**, **local Docker**, or **split Vercel + backend hosting**:
+
+```powershell
+# Local single-container test
+docker build -t intellidocs:latest .
+docker run -p 8000:8000 --env-file .env intellidocs:latest
+```
 
 ### Sample Response (shortened from `demo/outputs/inv_clean_01.json`)
 

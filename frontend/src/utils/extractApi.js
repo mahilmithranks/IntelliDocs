@@ -1,4 +1,5 @@
 export const EXTRACT_TIMEOUT_MS = 360_000; // 6 minutes
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
 
 const STATUS_MESSAGES = {
   400: "Invalid request or PDF validation failed.",
@@ -12,7 +13,7 @@ export async function fetchHealth() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const res = await fetch("/health", { signal: controller.signal });
+    const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
     }
@@ -49,7 +50,7 @@ export async function extractPdf(file, externalSignal) {
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch("/extract", {
+    const res = await fetch(`${API_BASE}/extract`, {
       method: "POST",
       body: formData,
       signal: controller.signal,
