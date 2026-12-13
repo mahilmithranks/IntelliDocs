@@ -1,0 +1,148 @@
+{
+  "file": "ml2_inv_clean_03.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-5285",
+        "invoice_date": "2026-04-20",
+        "due_date": "2026-05-11",
+        "vendor_name": "Short Group",
+        "vendor_address": "45109 Rodriguez Rapids Suite 188, Cartermouth 35566",
+        "vendor_tax_id": "DE127051669",
+        "buyer_name": "Gutierrez-Davenport",
+        "buyer_address": "43113 Erin River, West William 85638",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "2641.85",
+        "tax_total": "264.18",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "2906.03",
+        "amount_due": null,
+        "payment_terms": "Net 30 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "4",
+          "unit": "pcs",
+          "unit_price": "53.13",
+          "amount": "212.52"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "3",
+          "unit": "pcs",
+          "unit_price": "34.38",
+          "amount": "103.14"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "quantity": "12",
+          "unit": "nos",
+          "unit_price": "70.00",
+          "amount": "840.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "6",
+          "unit": "roll",
+          "unit_price": "17.75",
+          "amount": "106.50"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "12",
+          "unit": "box",
+          "unit_price": "6.00",
+          "amount": "72.00"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "11",
+          "unit": "nos",
+          "unit_price": "4.00",
+          "amount": "44.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "7",
+          "unit": "set",
+          "unit_price": "23.13",
+          "amount": "161.91"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "6",
+          "unit": "pcs",
+          "unit_price": "27.38",
+          "amount": "164.28"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "5",
+          "unit": "unit",
+          "unit_price": "117.50",
+          "amount": "587.50"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "5",
+          "unit": "roll",
+          "unit_price": "8.00",
+          "amount": "40.00"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "quantity": "4",
+          "unit": "set",
+          "unit_price": "77.50",
+          "amount": "310.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

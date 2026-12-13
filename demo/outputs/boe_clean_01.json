@@ -1,14 +1,14 @@
 {
-  "request_id": "a40c6436124b",
+  "request_id": "31a28a641ecc",
   "filename": "boe_clean_01.pdf",
   "num_pages": 1,
-  "processing_ms": 528,
+  "processing_ms": 671,
   "timings_ms": {
-    "ingest": 5,
+    "ingest": 20,
     "preprocess": 0,
-    "classify": 283,
-    "extract": 213,
-    "guardrails": 28
+    "classify": 402,
+    "extract": 226,
+    "guardrails": 24
   },
   "pages": [
     {
@@ -24,7 +24,7 @@
     {
       "document_index": 0,
       "document_type": "bill_of_exchange",
-      "type_confidence": 0.9233,
+      "type_confidence": 0.9261,
       "pages": [
         1
       ],

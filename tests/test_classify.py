@@ -250,3 +250,40 @@ def test_mock_never_shares_cache_with_gemini(tmp_path: Path, monkeypatch: object
     assert gemini_calls["count"] == 1
     assert gemini_client.last_cache_hit is True
     assert res2 == res1
+
+
+def test_gemini_retry_backoff_cap_and_info_logging(
+    tmp_path: Path, monkeypatch: Any, caplog: Any
+) -> None:
+    """GeminiClient logs retry waits at INFO and stops retrying once MAX_RETRY_BACKOFF_S is spent."""
+    import logging
+    import pytest
+    from app.llm import LLMResponseError
+
+    cfg = Settings(
+        gemini_api_key="dummy-test-key-not-real",
+        gemini_model="gemini-2.5-flash",
+        cache_enabled=False,
+        cache_dir=tmp_path / "cache",
+        max_retry_backoff_s=5.0,
+    )
+    client = GeminiClient(settings=cfg)
+
+    sleeps: List[float] = []
+    monkeypatch.setattr("app.llm.time.sleep", lambda s: sleeps.append(float(s)))
+
+    def _always_503(model: str, contents: Any, config: Any) -> Any:
+        raise genai_errors.ServerError(503, {"error": {"message": "service unavailable"}}, None)
+
+    monkeypatch.setattr(client._client.models, "generate_content", _always_503)  # type: ignore[attr-defined]
+    caplog.set_level(logging.INFO, logger="intellidocs.llm")
+
+    with pytest.raises(LLMResponseError):
+        client.generate_structured("sys", ["=== PAGE 1 ===\nINV"], ClassificationResult)
+
+    # Exponential sleeps (2.0 + 3.0 capped from 4.0) must never exceed max_retry_backoff_s=5.0
+    assert sleeps == [2.0, 3.0]
+    assert sum(sleeps) <= 5.0
+    info_msgs = [r.message for r in caplog.records if r.levelno == logging.INFO]
+    assert any("Gemini retry attempt 1/5" in m for m in info_msgs)
+    assert any("backoff cap" in m for m in info_msgs)

@@ -27,7 +27,7 @@ def _configure_utf8() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
-def smoke_folder(folder: Path = DEFAULT_REAL_DIR) -> List[ExtractionResponse]:
+def smoke_folder(folder: Path = DEFAULT_REAL_DIR, items: int = 0) -> List[ExtractionResponse]:
     """Run the extraction pipeline on every PDF in folder and print types, fields, and flags."""
     if not folder.exists() or not folder.is_dir():
         print(f"Folder not found: {folder} (place real PDFs in {DEFAULT_REAL_DIR} and re-run).")
@@ -95,7 +95,20 @@ def smoke_folder(folder: Path = DEFAULT_REAL_DIR) -> List[ExtractionResponse]:
                         f"(conf={dfld.confidence:.2f}, status={dfld.status.value}, page={dfld.page})"
                     )
 
+            if doc.validation.checks:
+                print("    Validation checks:")
+                for chk in doc.validation.checks:
+                    print(f"      - {chk.name}: passed={chk.passed} ({chk.detail})")
+
             print(f"    Line items: {len(doc.line_items)} row(s)")
+            if items > 0 and doc.line_items:
+                shown = doc.line_items[:items]
+                print(f"    First {len(shown)} line item(s):")
+                for idx, li in enumerate(shown, start=1):
+                    print(
+                        f"      - row {idx} (page={li.page}, conf={li.confidence:.2f}, "
+                        f"checks={li.checks}): {li.cells}"
+                    )
 
     return responses
 
@@ -113,8 +126,15 @@ def main() -> None:
         default=DEFAULT_REAL_DIR,
         help="Folder containing PDFs to test (default: eval/real/).",
     )
+    parser.add_argument(
+        "--items",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Print the first N line items' cells per document (default: 0).",
+    )
     args = parser.parse_args()
-    smoke_folder(args.folder)
+    smoke_folder(args.folder, items=max(0, args.items))
 
 
 if __name__ == "__main__":

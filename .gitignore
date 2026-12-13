@@ -18,6 +18,7 @@ venv/
 .cache/
 .chroma/
 debug_out/
+extract_debug.json
 eval/real/
 
 # OS / IDE

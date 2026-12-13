@@ -1,0 +1,115 @@
+{
+  "file": "ml2_inv_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-5619",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-07-30",
+        "vendor_name": "Martinez-Campbell",
+        "vendor_address": "14325 Kaitlyn Rapid Apt. 834, Jamesborough 55233",
+        "vendor_tax_id": "DE309118181",
+        "buyer_name": "Kelly-Combs",
+        "buyer_address": "974 Amy Haven Apt. 273, West Tiffany 99109",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "2220.14",
+        "tax_total": "222.02",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "2442.16",
+        "amount_due": null,
+        "payment_terms": "Net 30 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 1,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "6",
+          "unit": "pcs",
+          "unit_price": "53.13",
+          "amount": "318.78"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "9",
+          "unit": "pcs",
+          "unit_price": "11.13",
+          "amount": "100.17"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "7",
+          "unit": "nos",
+          "unit_price": "4.00",
+          "amount": "28.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "9",
+          "unit": "box",
+          "unit_price": "6.00",
+          "amount": "54.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "12",
+          "unit": "unit",
+          "unit_price": "117.50",
+          "amount": "1410.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "11",
+          "unit": "set",
+          "unit_price": "23.13",
+          "amount": "254.43"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "2",
+          "unit": "pcs",
+          "unit_price": "27.38",
+          "amount": "54.76"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

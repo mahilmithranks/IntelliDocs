@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any, Sequence, Type
 
 from app.config import Settings
@@ -406,3 +405,332 @@ def test_arithmetic_grn_boe_missing_line_items_and_injection(session_kb: SchemaK
     mat_chk = next(c for c in out_boe.validation.checks if c.name == "maturity_after_issue_date")
     assert boe_chk.passed is True
     assert mat_chk.passed is True
+
+
+def test_line_item_evidence_contiguity_and_row_band_alignment(session_kb: SchemaKB) -> None:
+    """Composite evidence or cross-row cell values fail row_cell_misaligned & trigger review."""
+    kb = session_kb
+    cfg = Settings()
+
+    page_text = (
+        "INVOICE INV-88\n"
+        "Item Description Amount\n"
+        "Servo Motor 200.00\n"
+        "Qty: 2 Unit Price: 100.00\n"
+        "Steel Flange 300.00\n"
+        "Qty: 3 Unit Price: 100.00\n"
+        "Subtotal: 500.00\n"
+        "Total Amount: 500.00"
+    )
+    words = [
+        WordBox(text="Servo", bbox=[0.08, 0.30, 0.14, 0.31]),
+        WordBox(text="Motor", bbox=[0.15, 0.30, 0.21, 0.31]),
+        WordBox(text="200.00", bbox=[0.82, 0.30, 0.90, 0.31]),
+        WordBox(text="2", bbox=[0.12, 0.32, 0.13, 0.33]),
+        WordBox(text="100.00", bbox=[0.25, 0.32, 0.32, 0.33]),
+        WordBox(text="Steel", bbox=[0.08, 0.36, 0.14, 0.37]),
+        WordBox(text="Flange", bbox=[0.15, 0.36, 0.22, 0.37]),
+        WordBox(text="300.00", bbox=[0.82, 0.36, 0.90, 0.37]),
+        WordBox(text="3", bbox=[0.12, 0.38, 0.13, 0.39]),
+        WordBox(text="100.00", bbox=[0.25, 0.38, 0.32, 0.39]),
+    ]
+    grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[PageData(page_no=1, mode=PageMode.text, text=page_text, words=words)],
+    )
+
+    # Case A: Clean aligned 2-line rows -> passes row_cell_misaligned=False
+    doc_ok = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.95,
+        pages=[1],
+        fields={
+            "invoice_number": _doc_field("INV-88", "INVOICE INV-88"),
+            "subtotal": _doc_field("500.00", "Subtotal: 500.00"),
+            "total_amount": _doc_field("500.00", "Total Amount: 500.00"),
+        },
+        line_items=[
+            ExtractedLineItem(
+                row=1,
+                page=1,
+                confidence=0.95,
+                evidence="Servo Motor 200.00\nQty: 2 Unit Price: 100.00",
+                cells={"description": "Servo Motor", "quantity": "2", "unit_price": "100.00", "amount": "200.00"},
+            ),
+            ExtractedLineItem(
+                row=2,
+                page=1,
+                confidence=0.95,
+                evidence="Steel Flange 300.00\nQty: 3 Unit Price: 100.00",
+                cells={"description": "Steel Flange", "quantity": "3", "unit_price": "100.00", "amount": "300.00"},
+            ),
+        ],
+    )
+    out_ok = apply_guardrails([doc_ok], [grp], kb=kb, settings=cfg)[0]
+    assert all(li.checks["row_cell_misaligned"] is False for li in out_ok.line_items)
+    assert not any("line_item_row_inconsistent:" in w for w in out_ok.warnings)
+
+    # Case B: Row 1 has composite non-contiguous evidence + wrong amount from Row 2's vertical band
+    doc_bad = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.95,
+        pages=[1],
+        fields={
+            "invoice_number": _doc_field("INV-88", "INVOICE INV-88"),
+            "subtotal": _doc_field("500.00", "Subtotal: 500.00"),
+            "total_amount": _doc_field("500.00", "Total Amount: 500.00"),
+        },
+        line_items=[
+            ExtractedLineItem(
+                row=1,
+                page=1,
+                confidence=0.95,
+                evidence="Servo Motor 300.00",  # composite non-contiguous + 300.00 is in Row 2's band
+                cells={"description": "Servo Motor", "quantity": "2", "unit_price": "100.00", "amount": "300.00"},
+            ),
+            ExtractedLineItem(
+                row=2,
+                page=1,
+                confidence=0.95,
+                evidence="Steel Flange 300.00\nQty: 3 Unit Price: 100.00",
+                cells={"description": "Steel Flange", "quantity": "3", "unit_price": "100.00", "amount": "300.00"},
+            ),
+        ],
+    )
+    out_bad = apply_guardrails([doc_bad], [grp], kb=kb, settings=cfg)[0]
+    assert out_bad.line_items[0].checks["evidence_contiguous"] is False
+    assert out_bad.line_items[0].checks["row_cell_misaligned"] is True
+    assert out_bad.line_items[0].confidence < 0.75
+    assert out_bad.line_items[1].checks["row_cell_misaligned"] is False
+    assert any("line_item_row_inconsistent: 1 rows" in w for w in out_bad.warnings)
+    assert out_bad.needs_review is True
+
+
+def test_ambiguous_currency_symbol_requires_supporting_cue(session_kb) -> None:
+    """Bare ambiguous currency symbols ($, kr) keep printed value and warn unless context supports an ISO code."""
+    cfg = Settings()
+
+    # 1. Bare "$" with no ISO code, country, or tax cue -> keep "$", normalized_value=None, emit warning
+    bare_dollar_grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[
+            PageData(
+                page_no=1,
+                mode=PageMode.text,
+                text="Invoice INV-900\nInvoice Date: 2026-03-01\nSubtotal: $90.00\nTotal: $93.50",
+            )
+        ],
+    )
+    bare_dollar_doc = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.95,
+        pages=[1],
+        fields={
+            "invoice_number": _doc_field("INV-900", "Invoice INV-900"),
+            "invoice_date": _doc_field("2026-03-01", "Invoice Date: 2026-03-01"),
+            "vendor_name": _doc_field("Acme", "Invoice INV-900"),
+            "buyer_name": _doc_field("INV-900", "Invoice INV-900"),
+            "currency": _doc_field("$", "Total: $93.50"),
+            "total_amount": _doc_field("$93.50", "Total: $93.50"),
+        },
+    )
+    out_bare = apply_guardrails([bare_dollar_doc], [bare_dollar_grp], kb=session_kb, settings=cfg)[0]
+    curr_bare = out_bare.fields["currency"]
+    assert curr_bare.value == "$"
+    assert curr_bare.normalized_value is None
+    assert curr_bare.checks["format_valid"] is True
+    assert curr_bare.checks.get("ambiguous_currency_symbol") is True
+    assert any("ambiguous_currency_symbol" in w for w in out_bare.warnings)
+
+    # 2. Bare "kr" with no Scandinavian ISO/country cue -> keep "kr", normalized_value=None, emit warning
+    bare_kr_grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[PageData(page_no=1, mode=PageMode.text, text="Invoice INV-901\nTotal: kr 500.00")],
+    )
+    bare_kr_doc = bare_dollar_doc.model_copy(
+        update={
+            "fields": {
+                "currency": _doc_field("kr", "Total: kr 500.00"),
+            }
+        }
+    )
+    out_kr = apply_guardrails([bare_kr_doc], [bare_kr_grp], kb=session_kb, settings=cfg)[0]
+    assert out_kr.fields["currency"].value == "kr"
+    assert out_kr.fields["currency"].normalized_value is None
+    assert any("ambiguous_currency_symbol" in w for w in out_kr.warnings)
+
+    # 3. "$" with Canadian context cue ("Canada", "HST") -> normalizes to CAD without warning
+    ca_grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[
+            PageData(
+                page_no=1,
+                mode=PageMode.text,
+                text="Invoice INV-902\nToronto, Canada\nHST 13%: $13.00\nTotal: $113.00",
+            )
+        ],
+    )
+    out_ca = apply_guardrails([bare_dollar_doc], [ca_grp], kb=session_kb, settings=cfg)[0]
+    assert out_ca.fields["currency"].normalized_value == "CAD"
+    assert not any("ambiguous_currency_symbol" in w for w in out_ca.warnings)
+
+    # 4. "kr" with Swedish context cue ("Sverige", "moms") -> normalizes to SEK without warning
+    se_grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[
+            PageData(
+                page_no=1,
+                mode=PageMode.text,
+                text="Faktura\nStockholm, Sverige\nMoms 25%: kr 100.00\nTotal: kr 500.00",
+            )
+        ],
+    )
+    out_se = apply_guardrails([bare_kr_doc], [se_grp], kb=session_kb, settings=cfg)[0]
+    assert out_se.fields["currency"].normalized_value == "SEK"
+    assert not any("ambiguous_currency_symbol" in w for w in out_se.warnings)
+
+
+def test_line_items_fragmented_guardrail_flags_sparse_tables(session_kb: SchemaKB) -> None:
+    """More than 30% of rows having <50% of populated columns emits line_items_fragmented and needs_review."""
+    cfg = Settings()
+    grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[
+            PageData(
+                page_no=1,
+                mode=PageMode.text,
+                text=(
+                    "Invoice INV-888\nInvoice Date: 2026-03-01\nVendor: Acme\nBuyer: Beta\n"
+                    "1. Pump 100.00\nCode-1 2 pcs 50.00\n2. Valve 200.00\nCode-2 4 pcs 50.00\n"
+                    "Total: 300.00"
+                ),
+            )
+        ],
+    )
+    frag_doc = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.95,
+        pages=[1],
+        fields={
+            "invoice_number": _doc_field("INV-888", "Invoice INV-888"),
+            "invoice_date": _doc_field("2026-03-01", "Invoice Date: 2026-03-01"),
+            "vendor_name": _doc_field("Acme", "Vendor: Acme"),
+            "buyer_name": _doc_field("Beta", "Buyer: Beta"),
+            "total_amount": _doc_field("300.00", "Total: 300.00"),
+        },
+        line_items=[
+            ExtractedLineItem(
+                row=1,
+                page=1,
+                confidence=0.9,
+                evidence="1. Pump 100.00",
+                cells={"description": "1. Pump", "amount": "100.00"},
+            ),
+            ExtractedLineItem(
+                row=2,
+                page=1,
+                confidence=0.9,
+                evidence="Code-1 2 pcs 50.00",
+                cells={"description": "Code-1", "quantity": "2", "unit": "pcs", "unit_price": "50.00"},
+            ),
+            ExtractedLineItem(
+                row=3,
+                page=1,
+                confidence=0.9,
+                evidence="2. Valve 200.00",
+                cells={"description": "2. Valve", "amount": "200.00"},
+            ),
+            ExtractedLineItem(
+                row=4,
+                page=1,
+                confidence=0.9,
+                evidence="Code-2 4 pcs 50.00",
+                cells={"description": "Code-2", "quantity": "4", "unit": "pcs", "unit_price": "50.00"},
+            ),
+        ],
+    )
+    out = apply_guardrails([frag_doc], [grp], kb=session_kb, settings=cfg)[0]
+    assert any("line_items_fragmented: 2 rows" in w for w in out.warnings)
+    assert out.needs_review is True
+
+
+def test_multiline_non_contiguous_address_grounds_while_fabricated_rejected(
+    session_kb: SchemaKB,
+) -> None:
+    """Column-interleaved non-contiguous multi-line addresses ground, while fabricated/tampered ones reject."""
+    cfg = Settings(grounding_min_value_score=0.70, conf_ok=0.80)
+    interleaved_page = (
+        "TAX INVOICE   Invoice No: INV-42\n"
+        "From: Northwind Supply   To: Harbor Retail\n"
+        "Unit 4B-200   Invoice Date: 2026-04-10\n"
+        "780 Market Avenue   Order Ref: PO-19\n"
+        "Portland OR 97205   Due Date: 2026-05-10\n"
+        "Subtotal: 100.00   Total: 100.00"
+    )
+    grp = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[PageData(page_no=1, mode=PageMode.text, text=interleaved_page)],
+    )
+    doc = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.95,
+        pages=[1],
+        fields={
+            "invoice_number": _doc_field("INV-42", "Invoice No: INV-42"),
+            "invoice_date": _doc_field("2026-04-10", "Invoice Date: 2026-04-10"),
+            "vendor_name": _doc_field("Northwind Supply", "From: Northwind Supply"),
+            # Non-contiguous interleaved lines in column order
+            "vendor_address": _doc_field(
+                "Unit 4B-200\n780 Market Avenue\nPortland OR 97205",
+                "Unit 4B-200\n780 Market Avenue\nPortland OR 97205",
+            ),
+            # Completely fabricated multi-line address must be rejected
+            "buyer_address": _doc_field(
+                "999 Mirage Lane\nFloor 88\nAtlantis ZZ 00000",
+                "999 Mirage Lane\nAtlantis ZZ 00000",
+            ),
+            "total_amount": _doc_field("100.00", "Total: 100.00"),
+        },
+    )
+    out = apply_guardrails([doc], [grp], kb=session_kb, settings=cfg)[0]
+    assert out.fields["vendor_address"].status == FieldStatus.ok
+    assert out.fields["vendor_address"].checks["value_grounded"] is True
+    assert out.fields["vendor_address"].checks["value_score"] >= 0.85
+
+    assert out.fields["buyer_address"].status == FieldStatus.rejected_ungrounded
+    assert out.fields["buyer_address"].value is None
+    assert any(r.name == "buyer_address" for r in out.rejected_fields)
+
+    # Tampered middle line inside otherwise-real multi-line address must also be rejected
+    tampered_doc = doc.model_copy(
+        update={
+            "fields": {
+                **doc.fields,
+                "vendor_address": _doc_field(
+                    "Unit 4B-200\n999 Fake Boulevard\nPortland OR 97205",
+                    "Unit 4B-200\nPortland OR 97205",
+                ),
+            }
+        }
+    )
+    out_tamp = apply_guardrails([tampered_doc], [grp], kb=session_kb, settings=cfg)[0]
+    assert out_tamp.fields["vendor_address"].status == FieldStatus.rejected_ungrounded

@@ -22,7 +22,7 @@ from app.models import (
     PageSummary,
 )
 from app.prompts import sanitize_untrusted_text
-from app.utils import Timer
+from app.utils import Timer, check_deadline
 
 logger = logging.getLogger("intellidocs.pipeline")
 
@@ -41,6 +41,8 @@ def run_pipeline(
     t_total_start = time.perf_counter()
     cfg = settings or get_settings()
     req_id = request_id or uuid.uuid4().hex[:12]
+    timeout_s = float(getattr(cfg, "request_timeout_s", 0.0))
+    deadline = (t_total_start + timeout_s) if timeout_s > 0 else None
 
     resolved_kb = kb or get_kb()
     resolved_kb.ensure_loaded()
@@ -55,10 +57,17 @@ def run_pipeline(
             use_vision_for_text_pages=use_vision_for_text_pages,
             request_id=req_id,
             timings_out=ingest_sub_timings,
+            deadline=deadline,
+            timeout_s=timeout_s,
+            t_start=t_total_start,
         )
 
     preprocess_ms = ingest_sub_timings.get("preprocess", 0)
     ingest_only_ms = max(0, t_ingest.elapsed_ms - preprocess_ms)
+
+    check_deadline(
+        deadline, request_id=req_id, stage="ingest_and_preprocess", timeout_s=timeout_s, t_start=t_total_start
+    )
 
     top_warnings: List[str] = []
     for p in pages:
@@ -76,6 +85,10 @@ def run_pipeline(
             settings=cfg,
         )
 
+    check_deadline(
+        deadline, request_id=req_id, stage="classify", timeout_s=timeout_s, t_start=t_total_start
+    )
+
     with Timer("extract", request_id=req_id, logger=logger) as t_extract:
         artifacts = extract_documents(
             groups,
@@ -85,6 +98,10 @@ def run_pipeline(
             debug=debug,
         )
 
+    check_deadline(
+        deadline, request_id=req_id, stage="extract", timeout_s=timeout_s, t_start=t_total_start
+    )
+
     with Timer("guardrails", request_id=req_id, logger=logger) as t_guardrails:
         validated_docs = apply_guardrails(
             artifacts.documents,
@@ -92,6 +109,10 @@ def run_pipeline(
             kb=resolved_kb,
             settings=cfg,
         )
+
+    check_deadline(
+        deadline, request_id=req_id, stage="guardrails", timeout_s=timeout_s, t_start=t_total_start
+    )
 
     for vdoc in validated_docs:
         for w in vdoc.warnings:

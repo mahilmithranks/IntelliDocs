@@ -26,11 +26,13 @@ from app.models import (
     FieldSection,
     FieldStatus,
     PageData,
+    PageMode,
     RejectedField,
     SchemaField,
     ValidationCheck,
     ValidationResult,
     ValueType,
+    WordBox,
 )
 from app.prompts import sanitize_untrusted_text
 from app.utils import (
@@ -42,6 +44,7 @@ from app.utils import (
     map_ocr_lookalikes,
     normalize_boolean,
     normalize_currency,
+    normalize_currency_with_ambiguity,
     parse_amount,
     parse_date_with_ambiguity,
     strip_ws,
@@ -84,6 +87,57 @@ def _is_id_like(val: str, schema_field: Optional[SchemaField]) -> bool:
             return True
     s = val.strip()
     return bool(re.search(r"\d", s) and re.search(r"[A-Za-z\-/]", s))
+
+
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+
+
+def _token_presence_share(val: str, page_text: str) -> float:
+    """Return fraction of alphanumeric value tokens present in page_text (OCR whitespace-safe)."""
+    val_tokens = _TOKEN_RE.findall((val or "").lower())
+    if not val_tokens:
+        return 0.0
+    pg_tokens = set(_TOKEN_RE.findall((page_text or "").lower()))
+    pg_now = strip_ws(page_text)
+    pg_look = map_ocr_lookalikes(page_text)
+    matched = 0
+    for tok in val_tokens:
+        if tok in pg_tokens or (len(tok) >= 3 and tok in pg_now):
+            matched += 1
+        elif len(tok) >= 4 and map_ocr_lookalikes(tok) in pg_look:
+            matched += 1
+    return matched / len(val_tokens)
+
+
+def _multiline_text_grounding_score(val: str, page_text: str) -> float:
+    """Score multi-line or column-wrapped text line-by-line (ignoring order/gaps) plus token share."""
+    lines = [ln.strip() for ln in val.splitlines() if ln.strip()]
+    if len(lines) < 2 and "," in val:
+        parts = [p.strip() for p in val.split(",") if p.strip()]
+        if len(parts) >= 2:
+            lines = parts
+
+    token_share = _token_presence_share(val, page_text)
+    if len(lines) >= 2:
+        line_scores: List[float] = []
+        weights: List[int] = []
+        for ln in lines:
+            ls = _fuzzy_partial(ln, page_text)
+            if ls < 0.85:
+                ls = max(ls, _token_presence_share(ln, page_text) * 0.92)
+            line_scores.append(ls)
+            weights.append(max(1, len(strip_ws(ln))))
+        w_mean = sum(s * w for s, w in zip(line_scores, weights)) / sum(weights)
+        min_line = min(line_scores)
+        # Penalize if any single line is fabricated/tampered while allowing mild OCR blur
+        blended = min(w_mean, 0.55 * w_mean + 0.45 * min_line)
+        return clamp01(min(blended, token_share if token_share < 0.80 else max(blended, token_share * 0.95)))
+
+    # Single-line multi-token wrapped value split by column interleaving: require >= 85% token share
+    val_tokens = _TOKEN_RE.findall(val.lower())
+    if len(val_tokens) >= 5 and token_share >= 0.85:
+        return clamp01(token_share * 0.95)
+    return 0.0
 
 
 def _value_grounding_score(
@@ -151,6 +205,16 @@ def _value_grounding_score(
 
     # Base whitespace-insensitive text score
     score = _fuzzy_partial(val, page_text)
+
+    # Multi-line or column-wrapped text values (e.g. non-contiguous address lines):
+    # compare line by line (ignoring column-interleaved gaps/order) and check token share.
+    if (
+        score < 0.85
+        and vtype not in _NUMERIC_TYPES
+        and vtype not in {ValueType.date, ValueType.currency, ValueType.boolean}
+        and ("\n" in val.strip() or vtype == ValueType.text)
+    ):
+        score = max(score, _multiline_text_grounding_score(val, page_text))
 
     # OCR look-alike mapping (O/0, I/l/1, S/5, B/8) for IDs
     if _is_id_like(val, schema_field):
@@ -277,18 +341,21 @@ def _validate_and_normalize(
     val: str,
     schema_field: Optional[SchemaField],
     inferred_dayfirst: Optional[bool],
-) -> Tuple[Any, bool, bool]:
-    """Validate value against schema type & regex, returning (normalized_value, format_valid, ambiguous_date)."""
+    doc_texts: Sequence[str] = (),
+    field_values: Optional[Dict[str, Optional[str]]] = None,
+) -> Tuple[Any, bool, bool, bool]:
+    """Validate value against schema type & regex, returning (norm_val, format_valid, ambiguous_date, ambiguous_currency)."""
     s = val.strip()
     if schema_field is None:
         # Generic discovered field normalization for Indian amounts/currencies if clear
         amt = parse_amount(s)
         if amt is not None and re.search(r"[₹$€£,]|\.\d{2}$", s):
-            return format_normalized_amount(amt), True, False
-        return s, True, False
+            return format_normalized_amount(amt), True, False, False
+        return s, True, False, False
 
     vt = schema_field.value_type
     ambiguous_date = False
+    ambiguous_currency = False
     format_valid = True
     norm_val: Any = s
 
@@ -320,11 +387,10 @@ def _validate_and_normalize(
         else:
             norm_val = str(int(num)) if float(num).is_integer() else f"{num:g}"
     elif vt == ValueType.currency:
-        curr = normalize_currency(s)
-        if curr is None:
-            format_valid = False
-        else:
-            norm_val = curr
+        curr, format_valid, ambiguous_currency = normalize_currency_with_ambiguity(
+            s, doc_texts=doc_texts, field_values=field_values
+        )
+        norm_val = curr
     elif vt == ValueType.boolean:
         b = normalize_boolean(s)
         if b is None:
@@ -334,12 +400,12 @@ def _validate_and_normalize(
     else:
         norm_val = re.sub(r"\s+", " ", s).strip() if vt == ValueType.text else s
 
-    if schema_field.validation_regex:
+    if schema_field.validation_regex and not ambiguous_currency:
         target = str(norm_val) if vt == ValueType.currency and norm_val is not None else s
         if not re.fullmatch(schema_field.validation_regex, target):
             format_valid = False
 
-    return norm_val, format_valid, ambiguous_date
+    return norm_val, format_valid, ambiguous_date, ambiguous_currency
 
 
 def _find_bbox_for_value(val: str, page: Optional[PageData]) -> Optional[List[float]]:
@@ -395,6 +461,288 @@ def _find_bbox_for_value(val: str, page: Optional[PageData]) -> Optional[List[fl
                 return _union(boxes)
 
     return None
+
+
+def _is_evidence_contiguous(
+    evidence: Optional[str],
+    page_text: str,
+    is_image_page: bool,
+) -> bool:
+    """Return True if whitespace-normalized evidence appears as one contiguous page span."""
+    if not evidence or not evidence.strip() or not page_text or not page_text.strip():
+        return True
+    ev_ws = collapse_ws(evidence)
+    pg_ws = collapse_ws(page_text)
+    if ev_ws in pg_ws or strip_ws(evidence) in strip_ws(page_text):
+        return True
+
+    alignment = fuzz.partial_ratio_alignment(ev_ws, pg_ws)
+    best_win = ""
+    best_score = 0.0
+    best_span = len(ev_ws)
+    if alignment is not None:
+        best_score = float(alignment.score)
+        best_span = int(alignment.dest_end - alignment.dest_start)
+        best_win = pg_ws[alignment.dest_start : alignment.dest_end]
+
+    if is_image_page:
+        # RapidOCR often drops spaces between label and number; align without whitespace too.
+        ev_now = strip_ws(evidence)
+        pg_now = strip_ws(page_text)
+        now_align = fuzz.partial_ratio_alignment(ev_now, pg_now)
+        if now_align is not None and float(now_align.score) > best_score:
+            best_score = float(now_align.score)
+            best_span = int(now_align.dest_end - now_align.dest_start)
+            best_win = pg_now[now_align.dest_start : now_align.dest_end]
+            ev_ref_len = len(ev_now)
+        else:
+            ev_ref_len = len(ev_ws)
+        if not best_win:
+            return False
+        ev_nums = [ds for ds, _ in extract_numeric_tokens_for_grounding(ev_ws)]
+        win_nums = {ds for ds, _ in extract_numeric_tokens_for_grounding(best_win)}
+        if ev_nums:
+            win_look = map_ocr_lookalikes(best_win)
+            win_digits = digits_stream(best_win)
+            matched_nums = sum(
+                1
+                for n in ev_nums
+                if (
+                    n in win_nums
+                    or map_ocr_lookalikes(n) in win_look
+                    or (len(n) >= 2 and n in win_digits)
+                )
+            )
+            if matched_nums / len(ev_nums) < 0.6:
+                return False
+        return best_score >= 80.0 and best_span <= max(int(ev_ref_len * 1.40), ev_ref_len + 15)
+
+    if not best_win:
+        return False
+    ev_nums = [ds for ds, _ in extract_numeric_tokens_for_grounding(ev_ws)]
+    win_nums = {ds for ds, _ in extract_numeric_tokens_for_grounding(best_win)}
+    if ev_nums and not all(n in win_nums for n in ev_nums):
+        return False
+    return best_score >= 96.0 and best_span <= max(int(len(ev_ws) * 1.15), len(ev_ws) + 6)
+
+
+def _locate_value_y_ranges(val: str, words: Sequence[WordBox]) -> List[Tuple[float, float]]:
+    """Find all normalized [y0, y1] vertical spans matching val inside PageData.words."""
+    if not words or not val.strip():
+        return []
+    target_ws = strip_ws(val)
+    target_look = map_ocr_lookalikes(val)
+    target_digits = digits_stream(val)
+    val_num = parse_amount(val)
+    is_num = bool(target_digits and val_num is not None)
+
+    matches: List[Tuple[float, float]] = []
+
+    def _add_box(boxes: Sequence[WordBox]) -> None:
+        y0 = min(b.bbox[1] for b in boxes)
+        y1 = max(b.bbox[3] for b in boxes)
+        if not any(abs(y0 - py0) <= 0.005 and abs(y1 - py1) <= 0.005 for py0, py1 in matches):
+            matches.append((y0, y1))
+
+    n = len(words)
+    for start in range(n):
+        wb = words[start]
+        if len(wb.bbox) != 4:
+            continue
+        w_ws = strip_ws(wb.text)
+        if target_ws and target_ws in w_ws:
+            _add_box([wb])
+            continue
+        if is_num and len(target_digits) >= 3:
+            wb_tokens = extract_numeric_tokens_for_grounding(wb.text)
+            if any(
+                tok_d == target_digits
+                or (val_num is not None and tok_f is not None and abs(tok_f - val_num) <= 1e-4)
+                for tok_d, tok_f in wb_tokens
+            ):
+                _add_box([wb])
+                continue
+        if len(target_look) >= 4 and target_look in map_ocr_lookalikes(wb.text):
+            _add_box([wb])
+            continue
+
+        # Multi-word sliding window on the same or adjacent wrapped line:
+        # require >=2 chars for exact start (and >=3 chars for OCR-lookalike start)
+        # so single-char tokens like "5" never pollute an adjacent line's anchor.
+        w_look = map_ocr_lookalikes(wb.text)
+        starts_target = bool(len(w_ws) >= 2 and target_ws.startswith(w_ws))
+        starts_look = bool(len(target_look) >= 4 and len(w_look) >= 3 and target_look.startswith(w_look))
+        if not (starts_target or starts_look):
+            continue
+
+        acc_text = wb.text
+        boxes = [wb]
+        for end in range(start + 1, min(n, start + 10)):
+            nxt = words[end]
+            if len(nxt.bbox) != 4:
+                break
+            if abs(nxt.bbox[1] - boxes[-1].bbox[1]) > 0.035:
+                break
+            acc_text += nxt.text
+            boxes.append(nxt)
+            if starts_target and target_ws in strip_ws(acc_text):
+                _add_box(boxes)
+                break
+            if starts_look and target_look in map_ocr_lookalikes(acc_text):
+                _add_box(boxes)
+                break
+
+    return matches
+
+
+def _check_line_item_rows_alignment(
+    line_items: List[ExtractedLineItem],
+    page_by_no: Dict[int, PageData],
+    default_page: PageData,
+    warnings: List[str],
+) -> List[ExtractedLineItem]:
+    """Verify line-item evidence contiguity and vertical row-band cell placement."""
+    if not line_items:
+        return line_items
+
+    by_page: Dict[int, List[int]] = {}
+    for idx, item in enumerate(line_items):
+        pno = item.page if (item.page in page_by_no) else default_page.page_no
+        by_page.setdefault(pno, []).append(idx)
+
+    # Locate monotonic row description y-anchors per page
+    row_anchors: Dict[int, Optional[Tuple[float, float]]] = {}
+    for pno, idxs in by_page.items():
+        pg = page_by_no.get(pno, default_page)
+        prev_y = -0.1
+        for idx in idxs:
+            desc = str(line_items[idx].cells.get("description") or "").strip()
+            anchor: Optional[Tuple[float, float]] = None
+            if desc and pg.words:
+                cands = _locate_value_y_ranges(desc, pg.words)
+                for y0, y1 in cands:
+                    if y0 >= prev_y - 0.005:
+                        anchor = (y0, y1)
+                        prev_y = y0
+                        break
+            row_anchors[idx] = anchor
+
+    # Compute each row's vertical band up to the next anchored row on the same page
+    row_bands: Dict[int, Optional[Tuple[float, float]]] = {}
+    first_row_top_by_page: Dict[int, float] = {}
+    for pno, idxs in by_page.items():
+        tops = [row_anchors[idx][0] for idx in idxs if row_anchors.get(idx) is not None]
+        if tops:
+            first_row_top_by_page[pno] = min(tops) - 0.004
+        for pos, idx in enumerate(idxs):
+            anc = row_anchors.get(idx)
+            if anc is None:
+                row_bands[idx] = None
+                continue
+            band_top = anc[0] - 0.015
+            band_bot = 1.0
+            for nxt_pos in range(pos + 1, len(idxs)):
+                nxt_anc = row_anchors.get(idxs[nxt_pos])
+                if nxt_anc is not None and nxt_anc[0] > anc[0] + 0.005:
+                    band_bot = nxt_anc[0] - 0.004
+                    break
+            row_bands[idx] = (band_top, band_bot)
+
+    updated: List[ExtractedLineItem] = []
+    inconsistent_rows = 0
+    for idx, item in enumerate(line_items):
+        pno = item.page if (item.page in page_by_no) else default_page.page_no
+        pg = page_by_no.get(pno, default_page)
+
+        prev_pg = page_by_no.get(pno - 1)
+        next_pg = page_by_no.get(pno + 1)
+        ev_cross_page = False
+        ev_ok = _is_evidence_contiguous(
+            item.evidence, pg.text, is_image_page=(pg.mode == PageMode.image)
+        )
+        if not ev_ok and item.evidence:
+            ev_lines = [ln.strip() for ln in item.evidence.splitlines() if ln.strip()]
+            if len(ev_lines) >= 2:
+                ev_p1 = ev_lines[0]
+                ev_p2 = "\n".join(ev_lines[1:])
+                for first_pg, second_pg in ((pg, next_pg), (prev_pg, pg)):
+                    if first_pg is None or second_pg is None:
+                        continue
+                    tail_txt = "\n".join(first_pg.text.splitlines()[-4:])
+                    head_txt = "\n".join(second_pg.text.splitlines()[:6])
+                    if _is_evidence_contiguous(
+                        ev_p1, tail_txt, is_image_page=(first_pg.mode == PageMode.image)
+                    ) and _is_evidence_contiguous(
+                        ev_p2, head_txt, is_image_page=(second_pg.mode == PageMode.image)
+                    ):
+                        ev_ok = True
+                        ev_cross_page = True
+                        break
+        band_ok = True
+        band = row_bands.get(idx)
+        first_top = first_row_top_by_page.get(pno, 0.0)
+        if band is not None and pg.words and not ev_cross_page:
+            b_top, b_bot = band
+            for ck, cv in item.cells.items():
+                if ck == "description" or cv is None:
+                    continue
+                val_s = str(cv).strip()
+                if len(val_s) < 2:
+                    continue
+                occ_y = [
+                    (oy0, oy1)
+                    for oy0, oy1 in _locate_value_y_ranges(val_s, pg.words)
+                    if oy1 >= first_top
+                ]
+                if not occ_y:
+                    continue
+                if not any(oy1 >= b_top and oy0 <= b_bot for oy0, oy1 in occ_y):
+                    band_ok = False
+                    break
+
+        misaligned = (not ev_ok) or (not band_ok)
+        checks = dict(item.checks)
+        checks["evidence_contiguous"] = ev_ok
+        checks["row_cell_misaligned"] = misaligned
+
+        new_conf = item.confidence
+        if misaligned:
+            inconsistent_rows += 1
+            new_conf = clamp01(item.confidence - 0.25)
+
+        updated.append(
+            item.model_copy(update={"confidence": new_conf, "checks": checks})
+        )
+
+    if inconsistent_rows > 0:
+        warnings.append(f"line_item_row_inconsistent: {inconsistent_rows} rows")
+    return updated
+
+
+def _check_line_items_fragmented(
+    line_items: Sequence[ExtractedLineItem],
+    warnings: List[str],
+) -> None:
+    """Emit line_items_fragmented warning when >30% of rows have <50% of populated columns."""
+    if len(line_items) < 2:
+        return
+    all_cols = {
+        ck
+        for item in line_items
+        for ck, cv in item.cells.items()
+        if cv is not None and str(cv).strip() != ""
+    }
+    num_cols = len(all_cols)
+    if num_cols < 2:
+        return
+    sparse_rows = sum(
+        1
+        for item in line_items
+        if sum(1 for cv in item.cells.values() if cv is not None and str(cv).strip() != "")
+        < (num_cols / 2.0)
+    )
+    if sparse_rows / len(line_items) > 0.30:
+        warnings.append(f"line_items_fragmented: {sparse_rows} rows")
 
 
 def _resolve_field_grounding(
@@ -850,13 +1198,20 @@ def apply_guardrails(
                 continue
 
             checks_dict["value_grounded"] = True
-            norm_val, format_valid, ambiguous_date = _validate_and_normalize(
-                raw_val, sf, inferred_dayfirst
+            norm_val, format_valid, ambiguous_date, ambiguous_currency = _validate_and_normalize(
+                raw_val,
+                sf,
+                inferred_dayfirst,
+                doc_texts=doc_texts,
+                field_values=raw_field_values,
             )
             checks_dict["format_valid"] = format_valid
             if ambiguous_date:
                 checks_dict["ambiguous_date"] = True
                 warnings.append(f"Field '{fname}': ambiguous_date ({raw_val}).")
+            if ambiguous_currency:
+                checks_dict["ambiguous_currency_symbol"] = True
+                warnings.append(f"Field '{fname}': ambiguous_currency_symbol ({raw_val}).")
 
             label_ok, detected_lbl, better_field = _check_label_consistency(
                 fname, orig_fld.evidence, raw_val, header_aliases
@@ -925,7 +1280,9 @@ def apply_guardrails(
                 continue
 
             dchecks["value_grounded"] = True
-            dnorm, dfmt, damb = _validate_and_normalize(raw_dval, None, inferred_dayfirst)
+            dnorm, dfmt, damb, _ = _validate_and_normalize(
+                raw_dval, None, inferred_dayfirst, doc_texts=doc_texts, field_values=raw_field_values
+            )
             dchecks["format_valid"] = dfmt
             dconf = compute_field_confidence(
                 llm_confidence=orig_dfld.confidence,
@@ -951,13 +1308,24 @@ def apply_guardrails(
                 }
             )
 
-        # Ground line item rows gently (adjust confidence from page grounding)
+        # Ground line item rows and verify evidence contiguity & vertical row-band alignment
         grounded_line_items: List[ExtractedLineItem] = []
         for item in doc.line_items:
             pg_obj = page_by_no.get(item.page or doc_pages[0].page_no) or doc_pages[0]
-            ev_s = _fuzzy_partial(item.evidence, pg_obj.text) if item.evidence else None
+            prev_pg = page_by_no.get(pg_obj.page_no - 1)
+            next_pg = page_by_no.get(pg_obj.page_no + 1)
+            row_text = pg_obj.text
+            if item.evidence and "\n" in item.evidence:
+                parts_txt = []
+                if prev_pg is not None:
+                    parts_txt.append(prev_pg.text)
+                parts_txt.append(pg_obj.text)
+                if next_pg is not None:
+                    parts_txt.append(next_pg.text)
+                row_text = "\n".join(parts_txt)
+            ev_s = _fuzzy_partial(item.evidence, row_text) if item.evidence else None
             cell_scores = [
-                _value_grounding_score(str(v), None, pg_obj.text)
+                _value_grounding_score(str(v), None, row_text)
                 for v in item.cells.values()
                 if v is not None and str(v).strip()
             ]
@@ -969,6 +1337,14 @@ def apply_guardrails(
             grounded_line_items.append(
                 item.model_copy(update={"page": pg_obj.page_no, "confidence": row_conf})
             )
+
+        grounded_line_items = _check_line_item_rows_alignment(
+            grounded_line_items,
+            page_by_no=page_by_no,
+            default_page=doc_pages[0],
+            warnings=warnings,
+        )
+        _check_line_items_fragmented(grounded_line_items, warnings)
 
         # Cross-field & arithmetic checks
         doc_for_checks = doc.model_copy(

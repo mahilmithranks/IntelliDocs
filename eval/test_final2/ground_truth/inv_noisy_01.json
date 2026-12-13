@@ -1,0 +1,124 @@
+{
+  "file": "inv_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-9745",
+        "invoice_date": "2026-07-17",
+        "due_date": "2026-08-07",
+        "vendor_name": "King-Ballard",
+        "vendor_address": "534 Darrell Burg Apt. 734, Feliciaborough 33304",
+        "vendor_tax_id": "DE292151829",
+        "buyer_name": "Snyder-Green",
+        "buyer_address": "546 Lawson Forges, Troymouth 71800",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "2147.70",
+        "tax_total": "214.77",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "2362.47",
+        "amount_due": null,
+        "payment_terms": "Net 30 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "7",
+          "unit": "pcs",
+          "unit_price": "53.13",
+          "amount": "371.91"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "10",
+          "unit": "pcs",
+          "unit_price": "34.38",
+          "amount": "343.80"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "quantity": "7",
+          "unit": "nos",
+          "unit_price": "70.00",
+          "amount": "490.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "12",
+          "unit": "set",
+          "unit_price": "23.13",
+          "amount": "277.56"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "3",
+          "unit": "roll",
+          "unit_price": "8.00",
+          "amount": "24.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "4",
+          "unit": "unit",
+          "unit_price": "117.50",
+          "amount": "470.00"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "12",
+          "unit": "nos",
+          "unit_price": "4.00",
+          "amount": "48.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "11",
+          "unit": "pcs",
+          "unit_price": "11.13",
+          "amount": "122.43"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

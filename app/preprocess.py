@@ -53,6 +53,13 @@ def _get_ocr_full() -> Any:
     return _create_rapidocr(use_cls=True)
 
 
+def warm_up_ocr_models() -> None:
+    """Eagerly load both RapidOCR ONNX models and run a tiny dummy inference."""
+    dummy = np.zeros((64, 64, 3), dtype=np.uint8)
+    _get_ocr_orientation()(dummy)
+    _get_ocr_full()(dummy)
+
+
 def cap_longest_side(bgr: np.ndarray, max_side: int = MAX_LLM_IMAGE_SIDE) -> np.ndarray:
     """Downscale image proportionally if its longest side exceeds max_side pixels."""
     h, w = bgr.shape[:2]

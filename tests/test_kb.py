@@ -179,3 +179,28 @@ def test_kb_recovers_from_empty_collection_and_hnsw_segment_error(
     with pytest.raises(chroma_errors.InternalError):
         kb_corrupt._query_with_recovery(lambda: kb_corrupt._field_col, _always_fail)
     assert attempts["n"] == 2
+
+
+def test_app_lifespan_warmup_loads_kb_and_logs(
+    session_kb: SchemaKB,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """FastAPI lifespan should run KB + OCR warm-up cleanly when enabled."""
+    import logging
+    import app.main as main_mod
+    from app.config import get_settings
+
+    monkeypatch.setattr(main_mod, "get_kb", lambda: session_kb)
+    monkeypatch.setenv("WARMUP_ON_STARTUP", "true")
+    get_settings.cache_clear()
+    caplog.set_level(logging.INFO, logger="intellidocs")
+
+    try:
+        with TestClient(main_mod.app) as client:
+            resp = client.get("/health")
+            assert resp.status_code == 200
+            assert session_kb.is_loaded is True
+        assert any("Startup warm-up" in rec.message for rec in caplog.records)
+    finally:
+        get_settings.cache_clear()

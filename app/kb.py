@@ -125,6 +125,15 @@ class SchemaKB:
             )
         self._loaded = True
 
+    def warm_up(self) -> None:
+        """Ensure collections exist and warm Chroma's local embedding model."""
+        self.ensure_loaded()
+        if self._profile_col is not None and self._schemas:
+            self._query_with_recovery(
+                lambda: self._profile_col,
+                lambda col: col.query(query_texts=["invoice"], n_results=1),
+            )
+
     def reindex(self) -> Dict[str, int]:
         """Idempotently upsert all schemas/*.json into ChromaDB collections."""
         self._schemas = self._load_schema_files()

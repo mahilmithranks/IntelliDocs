@@ -1,0 +1,109 @@
+{
+  "file": "ml_po_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "po_number": "PO-2026-5582",
+        "po_date": "2026-02-24",
+        "buyer_name": "Thompson Group",
+        "buyer_address": "01114 Nicole Mountains, Carlville 96885",
+        "supplier_name": "Mcmillan, Steele and Porter",
+        "supplier_address": "4292 Soto Glen Apt. 852, Mcleanmouth 77668",
+        "bill_to": null,
+        "ship_to": "01114 Nicole Mountains, Carlville 96885",
+        "delivery_date": "2026-03-17",
+        "payment_terms": "Net 15 Days",
+        "incoterms": null,
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "1863.20",
+        "tax_total": "186.33",
+        "total_amount": "2049.53",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 1,
+        "po_date": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "supplier_name": 1,
+        "supplier_address": 1,
+        "bill_to": null,
+        "ship_to": 1,
+        "delivery_date": 1,
+        "payment_terms": 1,
+        "incoterms": null,
+        "currency": 1,
+        "requisition_number": null,
+        "subtotal": 1,
+        "tax_total": 1,
+        "total_amount": 1,
+        "approved_by": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "13",
+          "unit_price": "17.75",
+          "amount": "230.75",
+          "item_code": "ITM-105",
+          "uom": "ROLL"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "quantity": "3",
+          "unit_price": "77.50",
+          "amount": "232.50",
+          "item_code": "ITM-112",
+          "uom": "SET"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "12",
+          "unit_price": "53.13",
+          "amount": "637.56",
+          "item_code": "ITM-101",
+          "uom": "PCS"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "3",
+          "unit_price": "8.00",
+          "amount": "24.00",
+          "item_code": "ITM-110",
+          "uom": "ROLL"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "3",
+          "unit_price": "11.13",
+          "amount": "33.39",
+          "item_code": "ITM-109",
+          "uom": "PCS"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "6",
+          "unit_price": "117.50",
+          "amount": "705.00",
+          "item_code": "ITM-111",
+          "uom": "UNIT"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

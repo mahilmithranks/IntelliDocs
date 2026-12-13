@@ -1,14 +1,14 @@
 {
-  "request_id": "cfc27dcc64dd",
+  "request_id": "f82120dae215",
   "filename": "grn_clean_01.pdf",
   "num_pages": 1,
-  "processing_ms": 434,
+  "processing_ms": 424,
   "timings_ms": {
     "ingest": 5,
     "preprocess": 0,
-    "classify": 207,
-    "extract": 207,
-    "guardrails": 15
+    "classify": 184,
+    "extract": 212,
+    "guardrails": 23
   },
   "pages": [
     {
@@ -24,7 +24,7 @@
     {
       "document_index": 0,
       "document_type": "grn",
-      "type_confidence": 0.9273,
+      "type_confidence": 0.9304,
       "pages": [
         1
       ],
@@ -366,6 +366,10 @@
             "accepted_quantity": "14",
             "rejected_quantity": "1",
             "remarks": "1 damaged seal"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -382,6 +386,10 @@
             "accepted_quantity": "23",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -398,6 +406,10 @@
             "accepted_quantity": "10",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -414,6 +426,10 @@
             "accepted_quantity": "25",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

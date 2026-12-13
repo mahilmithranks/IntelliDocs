@@ -143,3 +143,107 @@ def test_column_ordered_text_separates_two_column_blocks() -> None:
     assert idx_cust < idx_alpha < idx_supp < idx_omega
 
 
+def test_column_ordering_preserves_multiline_table_rows_and_respects_flag() -> None:
+    """Column ordering stops at table headers, keeps 2-line rows intact, and honors COLUMN_ORDERING."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    # Header parties side-by-side (spaced tightly)
+    page.insert_text((45, 70), "Buyer:", fontsize=10)
+    page.insert_text((310, 70), "Supplier:", fontsize=10)
+    page.insert_text((45, 82), "Northwind Co", fontsize=10)
+    page.insert_text((310, 82), "Contoso Supply", fontsize=10)
+    page.insert_text((45, 94), "10 Oak Rd", fontsize=10)
+    page.insert_text((310, 94), "20 Pine Ave", fontsize=10)
+
+    # Table header with 3+ column header words
+    page.insert_text((45, 140), "Item / Description", fontsize=9)
+    page.insert_text((260, 140), "Quantity", fontsize=9)
+    page.insert_text((350, 140), "Unit Price", fontsize=9)
+    page.insert_text((480, 140), "Amount", fontsize=9)
+
+    # Row 1 (two lines: description + right-aligned amount, then qty + unit price)
+    page.insert_text((45, 162), "Widget Alpha", fontsize=9)
+    page.insert_text((480, 162), "$200.00", fontsize=9)
+    page.insert_text((55, 174), "Qty: 2  Unit Price: $100.00", fontsize=8.5)
+
+    # Row 2 (two lines)
+    page.insert_text((45, 194), "Widget Beta", fontsize=9)
+    page.insert_text((480, 194), "$300.00", fontsize=9)
+    page.insert_text((55, 206), "Qty: 3  Unit Price: $100.00", fontsize=8.5)
+    pdf_bytes = doc.tobytes()
+    doc.close()
+
+    # With COLUMN_ORDERING=True: parties split cleanly, table rows stay interleaved in row order
+    pages_on = ingest_pdf(pdf_bytes, settings=Settings(column_ordering=True))
+    txt_on = pages_on[0].text
+    assert txt_on.index("Northwind Co") < txt_on.index("10 Oak Rd") < txt_on.index("Supplier:")
+    assert (
+        txt_on.index("Widget Alpha")
+        < txt_on.index("$200.00")
+        < txt_on.index("Qty: 2")
+        < txt_on.index("Widget Beta")
+        < txt_on.index("$300.00")
+        < txt_on.index("Qty: 3")
+    )
+
+    # With COLUMN_ORDERING=False: even header stays strictly row-major
+    pages_off = ingest_pdf(pdf_bytes, settings=Settings(column_ordering=False))
+    txt_off = pages_off[0].text
+    assert txt_off.index("Buyer: Supplier:") < txt_off.index("Northwind Co Contoso Supply")
+
+
+def test_column_ordering_preserves_right_aligned_two_line_money_column() -> None:
+    """Two-line numbered items with right-aligned Amount [EUR] stay interleaved per row."""
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    page.insert_text((50, 60), "Supplier:", fontsize=9)
+    page.insert_text((315, 60), "Buyer:", fontsize=9)
+    page.insert_text((50, 74), "Redwood Supply GmbH", fontsize=9)
+    page.insert_text((315, 74), "Bluebay Retail AG", fontsize=9)
+
+    # Table header with right-aligned Amount [EUR]
+    page.insert_text((50, 125), "# Product", fontsize=9)
+    page.insert_text((275, 125), "Qty / Unit", fontsize=9)
+    page.insert_text((485, 125), "Amount [EUR]", fontsize=9)
+
+    rows = [
+        ("1. Gear Pump Unit", "EUR 250.00", "101-22-3344   5 pcs", "EUR 50.00"),
+        ("2. Check Valve Brass", "EUR 180.00", "204-55-8891   6 pcs", "EUR 30.00"),
+        ("3. Pressure Gauge", "EUR 120.00", "309-11-4420   4 nos", "EUR 30.00"),
+    ]
+    y = 150
+    for title, total_s, meta, unit_s in rows:
+        page.insert_text((50, y), title, fontsize=9)
+        page.insert_text((485, y), total_s, fontsize=9)
+        y += 13
+        page.insert_text((64, y), meta, fontsize=8.5)
+        page.insert_text((485, y), unit_s, fontsize=8.5)
+        y += 22
+
+    pdf_bytes = doc.tobytes()
+    doc.close()
+
+    pages = ingest_pdf(pdf_bytes)
+    txt = pages[0].text
+
+    # Header buyer/supplier still separated vertically
+    assert txt.index("Redwood Supply GmbH") < txt.index("Buyer:")
+    # Every row keeps its own description, line total, code/qty, and unit price together
+    assert (
+        txt.index("1. Gear Pump Unit")
+        < txt.index("EUR 250.00")
+        < txt.index("101-22-3344")
+        < txt.index("EUR 50.00")
+        < txt.index("2. Check Valve Brass")
+        < txt.index("EUR 180.00")
+        < txt.index("204-55-8891")
+        < txt.index("EUR 30.00")
+        < txt.index("3. Pressure Gauge")
+        < txt.index("EUR 120.00")
+        < txt.index("309-11-4420")
+    )
+
+
+

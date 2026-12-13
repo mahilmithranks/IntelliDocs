@@ -282,3 +282,118 @@ def test_empty_line_items_trigger_one_repair_retry(session_kb: SchemaKB) -> None
     assert items[0].cells["description"] == "Pump"
     assert items[0].cells["amount"] == "1000.00"
 
+
+def test_request_timeout_returns_504_with_request_id(monkeypatch: Any) -> None:
+    """POST /extract returns HTTP 504 with request_id when REQUEST_TIMEOUT_S is exceeded."""
+    monkeypatch.setenv("MOCK_LLM", "true")
+    monkeypatch.setenv("REQUEST_TIMEOUT_S", "0.001")
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    try:
+        import time
+
+        real_classify = __import__("app.pipeline", fromlist=["classify_pages"]).classify_pages
+
+        def _slow_classify(*args: Any, **kwargs: Any) -> Any:
+            time.sleep(0.02)
+            return real_classify(*args, **kwargs)
+
+        monkeypatch.setattr("app.pipeline.classify_pages", _slow_classify)
+        with TestClient(app) as client:
+            sample_bytes = Path("eval/dataset/pdfs/inv_clean_01.pdf").read_bytes()
+            resp = client.post(
+                "/extract",
+                files={"file": ("inv_clean_01.pdf", sample_bytes, "application/pdf")},
+            )
+            assert resp.status_code == 504
+            payload = resp.json()
+            assert payload.get("request_id")
+            assert "REQUEST_TIMEOUT_S" in payload.get("detail", "")
+    finally:
+        get_settings.cache_clear()
+
+
+def test_fragmented_rows_consolidated_when_consecutive_and_complementary(session_kb: SchemaKB) -> None:
+    """Fragmented 2-line rows merge when complementary and consecutive, never when both have description."""
+
+    class FragmentedStubClient(LLMClient):
+        def __init__(self) -> None:
+            super().__init__("stub", "stub-frag", cache_enabled=False)
+
+        def _call_uncached(self, system: str, parts: Sequence[PromptPart], response_model: Type[Any]) -> Any:
+            return LLMExtraction(
+                fields=[LLMField(name="invoice_number", value="INV-50", page=1, evidence="INV-50", confidence=0.95)],
+                line_items=[
+                    # Item 1 fragmented across 2 consecutive lines on page 1 (second lacks description/amount)
+                    LLMLineItem(
+                        page=1,
+                        evidence="1. Brass Valve EUR 400.00",
+                        cells=[
+                            LLMCell(name="description", value="Brass Valve"),
+                            LLMCell(name="amount", value="EUR 400.00"),
+                        ],
+                        confidence=0.9,
+                    ),
+                    LLMLineItem(
+                        page=1,
+                        evidence="101-12-9000   4 pcs   EUR 100.00",
+                        cells=[
+                            LLMCell(name="item_code", value="101-12-9000"),
+                            LLMCell(name="quantity", value="4"),
+                            LLMCell(name="unit", value="pcs"),
+                            LLMCell(name="unit_price", value="EUR 100.00"),
+                        ],
+                        confidence=0.9,
+                    ),
+                    # Two separate rows BOTH having descriptions must NEVER merge even if adjacent
+                    LLMLineItem(
+                        page=1,
+                        evidence="2. Copper Pipe EUR 200.00",
+                        cells=[
+                            LLMCell(name="description", value="Copper Pipe"),
+                            LLMCell(name="amount", value="EUR 200.00"),
+                        ],
+                        confidence=0.9,
+                    ),
+                    LLMLineItem(
+                        page=1,
+                        evidence="3. Steel Bolt EUR 50.00",
+                        cells=[
+                            LLMCell(name="description", value="Steel Bolt"),
+                            LLMCell(name="amount", value="EUR 50.00"),
+                        ],
+                        confidence=0.9,
+                    ),
+                ],
+            )
+
+    cfg = Settings(conf_ok=0.80)
+    group = DocumentGroup(
+        doc_index=0,
+        doc_type="invoice",
+        type_confidence=0.95,
+        pages=[
+            PageData(
+                page_no=1,
+                mode=PageMode.text,
+                text=(
+                    "INV-50\n"
+                    "1. Brass Valve EUR 400.00\n"
+                    "101-12-9000   4 pcs   EUR 100.00\n"
+                    "2. Copper Pipe EUR 200.00\n"
+                    "3. Steel Bolt EUR 50.00"
+                ),
+            )
+        ],
+    )
+    artifacts = extract_documents([group], kb=session_kb, llm_client=FragmentedStubClient(), settings=cfg)
+    items = artifacts.documents[0].line_items
+    assert len(items) == 3
+    assert items[0].cells["description"] == "Brass Valve"
+    assert items[0].cells["quantity"] == "4"
+    assert items[0].cells["unit_price"] == "EUR 100.00"
+    assert items[0].cells["amount"] == "EUR 400.00"
+    assert items[1].cells["description"] == "Copper Pipe"
+    assert items[2].cells["description"] == "Steel Bolt"
+

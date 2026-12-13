@@ -1,14 +1,14 @@
 {
-  "request_id": "b10e845c670d",
+  "request_id": "3f4525562c07",
   "filename": "mixed_clean_01.pdf",
   "num_pages": 4,
-  "processing_ms": 1684,
+  "processing_ms": 1732,
   "timings_ms": {
     "ingest": 13,
     "preprocess": 0,
-    "classify": 932,
-    "extract": 678,
-    "guardrails": 61
+    "classify": 837,
+    "extract": 773,
+    "guardrails": 108
   },
   "pages": [
     {
@@ -48,7 +48,7 @@
     {
       "document_index": 0,
       "document_type": "invoice",
-      "type_confidence": 0.7878,
+      "type_confidence": 0.791,
       "pages": [
         1,
         2
@@ -524,6 +524,10 @@
             "description": "Industrial Servo Motor 2kW",
             "unit_price": "EUR 53.13",
             "amount": "EUR 690.69"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -537,6 +541,10 @@
             "description": "VFD Drive 5.5HP Three Phase",
             "unit_price": "EUR 117.50",
             "amount": "EUR 470.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -550,6 +558,10 @@
             "description": "Optical Proximity Sensor M18",
             "unit_price": "EUR 11.13",
             "amount": "EUR 122.43"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -563,6 +575,10 @@
             "description": "CNC Precision Spindle Bearing",
             "unit_price": "EUR 23.13",
             "amount": "EUR 300.69"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -576,6 +592,10 @@
             "description": "Thermal Transfer Barcode Labels",
             "unit_price": "EUR 6.00",
             "amount": "EUR 72.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -589,6 +609,10 @@
             "description": "Stainless Steel Flange 50mm",
             "unit_price": "EUR 4.00",
             "amount": "EUR 28.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -602,6 +626,10 @@
             "description": "PLC I/O Expansion Module",
             "unit_price": "EUR 70.00",
             "amount": "EUR 420.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -615,6 +643,10 @@
             "description": "Heavy Duty Pallet Wrapping Film",
             "unit_price": "EUR 8.00",
             "amount": "EUR 120.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -628,6 +660,10 @@
             "description": "Safety Light Curtain Pair",
             "unit_price": "EUR 77.50",
             "amount": "EUR 310.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -641,6 +677,10 @@
             "description": "Pneumatic Actuator Cylinder 63mm",
             "unit_price": "EUR 27.38",
             "amount": "EUR 82.14"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],
@@ -671,7 +711,7 @@
     {
       "document_index": 1,
       "document_type": "purchase_order",
-      "type_confidence": 0.8601,
+      "type_confidence": 0.8599,
       "pages": [
         3
       ],
@@ -683,7 +723,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 3,
-          "evidence": "P.O. #: PO-2026-8246",
+          "evidence": "P.O. DOCUMENT P.O. #: PO-2026-8246",
           "bbox": [
             0.8099,
             0.0637,
@@ -731,7 +771,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 3,
-          "evidence": "Moore and Sons",
+          "evidence": "Buyer:\nMoore and Sons",
           "bbox": [
             0.0762,
             0.2095,
@@ -745,6 +785,7 @@
             "evidence_score": 1.0,
             "value_grounded": true,
             "format_valid": true,
+            "label_consistent": true,
             "arithmetic_passed": true
           }
         },
@@ -777,7 +818,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 3,
-          "evidence": "Mills, Price and Barnett",
+          "evidence": "Supplier / Vendor:\nMills, Price and Barnett",
           "bbox": [
             0.0762,
             0.2399,
@@ -791,6 +832,7 @@
             "evidence_score": 1.0,
             "value_grounded": true,
             "format_valid": true,
+            "label_consistent": true,
             "arithmetic_passed": true
           }
         },
@@ -1137,6 +1179,10 @@
             "quantity": "20",
             "unit_price": "$77.50",
             "amount": "$1,550.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1151,6 +1197,10 @@
             "quantity": "9",
             "unit_price": "$117.50",
             "amount": "$1,057.50"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1165,6 +1215,10 @@
             "quantity": "7",
             "unit_price": "$53.13",
             "amount": "$371.91"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1179,6 +1233,10 @@
             "quantity": "13",
             "unit_price": "$17.75",
             "amount": "$230.75"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],
@@ -1214,7 +1272,7 @@
     {
       "document_index": 2,
       "document_type": "grn",
-      "type_confidence": 0.9051,
+      "type_confidence": 0.904,
       "pages": [
         4
       ],
@@ -1542,6 +1600,10 @@
             "accepted_quantity": "15",
             "rejected_quantity": "1",
             "remarks": "1 damaged seal"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1558,6 +1620,10 @@
             "accepted_quantity": "21",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1574,6 +1640,10 @@
             "accepted_quantity": "21",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1590,6 +1660,10 @@
             "accepted_quantity": "7",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -1606,6 +1680,10 @@
             "accepted_quantity": "8",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

@@ -1,0 +1,104 @@
+{
+  "file": "ml_inv_noisy_02.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-1119",
+        "invoice_date": "2026-07-21",
+        "due_date": "2026-08-11",
+        "vendor_name": "Warren-Stone",
+        "vendor_address": "148 Adams Estate, East Madeline 47455",
+        "vendor_tax_id": "19QDNGE1836B4ZI",
+        "buyer_name": "Owens, Clark and Morris",
+        "buyer_address": "69664 Alisha View, Port Kimberly 22701",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "INR",
+        "subtotal": "115030.00",
+        "tax_total": "20705.40",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "135735.40",
+        "amount_due": null,
+        "payment_terms": "Net 15 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 1,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "2",
+          "unit_price": "9400.00",
+          "amount": "18800.00",
+          "unit": "UNIT",
+          "tax_rate": "18%"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "3",
+          "unit_price": "2190.00",
+          "amount": "6570.00",
+          "unit": "PCS",
+          "tax_rate": "18%"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "quantity": "14",
+          "unit_price": "5600.00",
+          "amount": "78400.00",
+          "unit": "NOS",
+          "tax_rate": "18%"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "13",
+          "unit_price": "320.00",
+          "amount": "4160.00",
+          "unit": "NOS",
+          "tax_rate": "18%"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "5",
+          "unit_price": "1420.00",
+          "amount": "7100.00",
+          "unit": "ROLL",
+          "tax_rate": "18%"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

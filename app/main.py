@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import time
 from typing import Any, AsyncIterator, Dict, List, Optional
 import uuid
 
@@ -15,6 +16,8 @@ from app.kb import get_kb
 from app.llm import LLMResponseError, RateLimitQuotaError
 from app.models import DocumentSchema, ExtractionResponse, SchemaSummary
 from app.pipeline import run_pipeline
+from app.preprocess import warm_up_ocr_models
+from app.utils import RequestTimeoutError
 
 settings = get_settings()
 logger = setup_logging(settings.log_level)
@@ -22,9 +25,18 @@ logger = setup_logging(settings.log_level)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Initialize the schema knowledge base lazily at server startup."""
+    """Initialize the schema KB and warm OCR/embedding models at server startup."""
+    t0 = time.perf_counter()
     kb = get_kb()
     kb.ensure_loaded()
+    current = get_settings()
+    if current.warmup_on_startup:
+        kb.warm_up()
+        warm_up_ocr_models()
+        logger.info(
+            "Startup warm-up (OCR + embedding) completed in %d ms.",
+            int(round((time.perf_counter() - t0) * 1000)),
+        )
     yield
 
 
@@ -109,6 +121,12 @@ def extract_pdf(
                 "request_id": request_id,
                 "detail": f"{exc} Please retry after a brief pause.",
             },
+        )
+    except RequestTimeoutError as exc:
+        logger.warning("request_id=%s timeout stage=%s", request_id, exc.stage)
+        return JSONResponse(
+            status_code=504,
+            content={"request_id": request_id, "detail": str(exc)},
         )
     except LLMResponseError as exc:
         return JSONResponse(

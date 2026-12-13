@@ -1,0 +1,132 @@
+{
+  "file": "inv_clean_02.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-5216",
+        "invoice_date": "2026-03-24",
+        "due_date": "2026-04-14",
+        "vendor_name": "Yang PLC",
+        "vendor_address": "59661 Brown Parkways Apt. 811, East Joelchester 78965",
+        "vendor_tax_id": "DE037488744",
+        "buyer_name": "Gutierrez-Mercado",
+        "buyer_address": "598 Jennifer Canyon Apt. 424, Villabury 35090",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "1806.16",
+        "tax_total": "180.62",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "1986.78",
+        "amount_due": null,
+        "payment_terms": "Net 30 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "11",
+          "unit": "set",
+          "unit_price": "23.13",
+          "amount": "254.43"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "quantity": "2",
+          "unit": "nos",
+          "unit_price": "70.00",
+          "amount": "140.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "6",
+          "unit": "box",
+          "unit_price": "6.00",
+          "amount": "36.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "5",
+          "unit": "roll",
+          "unit_price": "17.75",
+          "amount": "88.75"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "6",
+          "unit": "pcs",
+          "unit_price": "27.38",
+          "amount": "164.28"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "12",
+          "unit": "pcs",
+          "unit_price": "53.13",
+          "amount": "637.56"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "quantity": "4",
+          "unit": "set",
+          "unit_price": "77.50",
+          "amount": "310.00"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "3",
+          "unit": "pcs",
+          "unit_price": "34.38",
+          "amount": "103.14"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "9",
+          "unit": "roll",
+          "unit_price": "8.00",
+          "amount": "72.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}
