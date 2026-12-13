@@ -3,18 +3,20 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import base64
 from dataclasses import dataclass
 import json
 import logging
 from pathlib import Path
 import re
 import time
-from typing import Any, Dict, List, Optional, Sequence, Type, TypeVar, Union
+from typing import Any, Callable, Dict, List, Optional, Sequence, Type, TypeVar, Union
 
 from diskcache import Cache
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
+import httpx
 from pydantic import BaseModel, ValidationError
 
 from app.config import Settings, get_settings
@@ -65,7 +67,113 @@ def _is_retryable_api_error(exc: BaseException) -> bool:
 
 def _is_rate_limit_error(exc: BaseException) -> bool:
     """Return True if an APIError corresponds to HTTP 429."""
+    if isinstance(exc, _GroqHTTPError):
+        return exc.status_code == 429
     return isinstance(exc, genai_errors.APIError) and getattr(exc, "code", None) == 429
+
+
+def _redact_secret(text: str, secret: Optional[str] = None) -> str:
+    """Scrub API keys and bearer tokens from logs and exception messages."""
+    cleaned = str(text or "")
+    if secret and secret.strip():
+        cleaned = cleaned.replace(secret.strip(), "[REDACTED]")
+    cleaned = re.sub(r"(?i)(Bearer\s+)[A-Za-z0-9._\-]+", r"\1[REDACTED]", cleaned)
+    cleaned = re.sub(r"\b(?:gsk_|AIza)[A-Za-z0-9_\-]{10,}\b", "[REDACTED]", cleaned)
+    return cleaned
+
+
+def _strip_json_wrappers(raw_text: str) -> str:
+    """Remove optional <think> reasoning tags or markdown code fences around JSON."""
+    text = (raw_text or "").strip()
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE).strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+    return text
+
+
+def _pydantic_to_strict_json_schema(response_model: Type[BaseModel]) -> Dict[str, Any]:
+    """Convert a Pydantic schema to an inlined strict JSON schema for Groq/OpenAI."""
+    raw = response_model.model_json_schema()
+    defs = raw.pop("$defs", {})
+
+    def _walk(node: Any) -> Any:
+        if not isinstance(node, dict):
+            return node
+        out = dict(node)
+        if "$ref" in out:
+            ref_name = str(out["$ref"]).split("/")[-1]
+            target = defs.get(ref_name, {})
+            return _walk(dict(target))
+        if "anyOf" in out:
+            out["anyOf"] = [_walk(x) for x in out["anyOf"]]
+        if "items" in out:
+            out["items"] = _walk(out["items"])
+        if out.get("type") == "object" or "properties" in out:
+            props = {k: _walk(v) for k, v in out.get("properties", {}).items()}
+            out["properties"] = props
+            out["required"] = list(props.keys())
+            out["additionalProperties"] = False
+        out.pop("title", None)
+        out.pop("default", None)
+        return out
+
+    return _walk(raw)
+
+
+class _GroqHTTPError(Exception):
+    """Internal redacted HTTP error carrying Groq status code and Retry-After."""
+
+    def __init__(
+        self,
+        status_code: int,
+        message: str,
+        retry_after_s: Optional[float] = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = int(status_code)
+        self.message = message
+        self.retry_after_s = retry_after_s
+
+    @property
+    def is_vision_unsupported(self) -> bool:
+        msg = self.message.lower()
+        return self.status_code == 400 and (
+            "content must be a string" in msg
+            or "image" in msg
+            or "vision" in msg
+            or "multimodal" in msg
+        )
+
+    @property
+    def is_unrecoverable_token_limit(self) -> bool:
+        """True when a single request's tokens exceed the model's entire TPM/size ceiling."""
+        msg = self.message.lower()
+        if self.status_code == 413 or "request too large" in msg:
+            return True
+        if self.status_code == 429:
+            m = re.search(r"limit\s+(\d+).*?requested\s+(\d+)", msg)
+            if m and int(m.group(2)) > int(m.group(1)):
+                return True
+        return False
+
+    @property
+    def is_image_token_limit(self) -> bool:
+        msg = self.message.lower()
+        if "otpm" in msg or "output tokens" in msg:
+            return False
+        return self.is_unrecoverable_token_limit
+
+    @property
+    def is_schema_unsupported(self) -> bool:
+        msg = self.message.lower()
+        return self.status_code == 400 and (
+            "response_format" in msg or "json_schema" in msg or "strict" in msg
+        )
 
 
 class LLMClient(ABC):
@@ -87,6 +195,114 @@ class LLMClient(ABC):
             resolved_dir.mkdir(parents=True, exist_ok=True)
             self._cache = Cache(str(resolved_dir))
         self.last_cache_hit: bool = False
+        self.used_ocr_fallback: bool = False
+        self.vision_fallback_reason: Optional[str] = None
+
+    @property
+    def supports_vision(self) -> bool:
+        """Whether this client/model accepts image attachments cleanly."""
+        return True
+
+    def _run_with_backoff(
+        self,
+        invoke_fn: Callable[[], str],
+        is_retryable_fn: Callable[[BaseException], bool],
+        max_retry_backoff_s: float,
+        provider_label: str,
+        secret: Optional[str] = None,
+    ) -> str:
+        """Execute invoke_fn with capped exponential backoff and INFO retry logging."""
+        max_attempts = 5
+        total_backoff_s = 0.0
+        for attempt in range(max_attempts):
+            try:
+                return invoke_fn()
+            except Exception as exc:
+                if not is_retryable_fn(exc):
+                    raise
+                safe_msg = _redact_secret(str(exc), secret)[:160]
+                if attempt >= max_attempts - 1:
+                    logger.info(
+                        "%s retry exhausted after %d attempts (%s): %s",
+                        provider_label,
+                        max_attempts,
+                        type(exc).__name__,
+                        safe_msg,
+                    )
+                    raise
+                remaining_budget = max_retry_backoff_s - total_backoff_s
+                if remaining_budget <= 0:
+                    logger.info(
+                        "%s retry backoff cap (%.1fs) reached on %s; failing fast.",
+                        provider_label,
+                        max_retry_backoff_s,
+                        type(exc).__name__,
+                    )
+                    raise
+                hint_wait = getattr(exc, "retry_after_s", None)
+                raw_wait = float(hint_wait) if hint_wait is not None else float(2 ** (attempt + 1))
+                raw_wait = min(20.0, max(0.5, raw_wait))
+                sleep_s = min(raw_wait, remaining_budget)
+                total_backoff_s += sleep_s
+                logger.info(
+                    "%s retry attempt %d/%d after %.1fs backoff (total %.1fs/%.1fs) due to %s: %s",
+                    provider_label,
+                    attempt + 1,
+                    max_attempts,
+                    sleep_s,
+                    total_backoff_s,
+                    max_retry_backoff_s,
+                    type(exc).__name__,
+                    safe_msg,
+                )
+                time.sleep(sleep_s)
+        return ""
+
+    def _run_with_repair(
+        self,
+        call_fn: Callable[[Optional[str]], str],
+        response_model: Type[T],
+        provider_label: str,
+        is_rate_limit_fn: Callable[[BaseException], bool] = _is_rate_limit_error,
+        secret: Optional[str] = None,
+    ) -> T:
+        """Call the provider and send up to 2 JSON repair prompts on schema validation failure."""
+        repair_msg: Optional[str] = None
+        last_error: Optional[Exception] = None
+
+        for attempt in range(3):
+            try:
+                raw_text = call_fn(repair_msg)
+            except Exception as exc:
+                if is_rate_limit_fn(exc):
+                    raise RateLimitQuotaError(
+                        f"{provider_label} rate limit / quota exhausted after retries."
+                    ) from exc
+                safe_err = _redact_secret(str(exc), secret)
+                raise LLMResponseError(
+                    f"{provider_label} API call failed: {type(exc).__name__}"
+                    + (f" ({safe_err[:160]})" if safe_err else "")
+                ) from exc
+
+            try:
+                return response_model.model_validate_json(_strip_json_wrappers(raw_text))
+            except ValidationError as exc:
+                last_error = exc
+                logger.warning(
+                    "%s JSON validation failed (attempt %d/3): %s",
+                    provider_label,
+                    attempt + 1,
+                    exc,
+                )
+                repair_msg = (
+                    f"Your previous JSON failed schema validation:\n{exc}\n"
+                    f"Previous output:\n{raw_text[:1500]}\n"
+                    "Fix the JSON to strictly match the required schema."
+                )
+
+        raise LLMResponseError(
+            f"{provider_label} returned invalid JSON after repair retries: {last_error}"
+        )
 
     def _build_cache_key(
         self,
@@ -198,50 +414,20 @@ class GeminiClient(LLMClient):
             response_mime_type="application/json",
             response_schema=response_model,
         )
-        max_attempts = 5
-        total_backoff_s = 0.0
-        for attempt in range(max_attempts):
-            try:
-                resp = self._client.models.generate_content(
+        return self._run_with_backoff(
+            invoke_fn=lambda: (
+                self._client.models.generate_content(
                     model=self.model_name,
                     contents=contents,
                     config=config,
-                )
-                return resp.text or ""
-            except Exception as exc:
-                if not _is_retryable_api_error(exc):
-                    raise
-                if attempt >= max_attempts - 1:
-                    logger.info(
-                        "Gemini retry exhausted after %d attempts (%s): %s",
-                        max_attempts,
-                        type(exc).__name__,
-                        str(exc)[:160],
-                    )
-                    raise
-                remaining_budget = self._max_retry_backoff_s - total_backoff_s
-                if remaining_budget <= 0:
-                    logger.info(
-                        "Gemini retry backoff cap (%.1fs) reached on %s; failing fast.",
-                        self._max_retry_backoff_s,
-                        type(exc).__name__,
-                    )
-                    raise
-                raw_wait = min(20.0, float(2 ** (attempt + 1)))
-                sleep_s = min(raw_wait, remaining_budget)
-                total_backoff_s += sleep_s
-                logger.info(
-                    "Gemini retry attempt %d/%d after %.1fs backoff (total %.1fs/%.1fs) due to %s: %s",
-                    attempt + 1,
-                    max_attempts,
-                    sleep_s,
-                    total_backoff_s,
-                    self._max_retry_backoff_s,
-                    type(exc).__name__,
-                    str(exc)[:160],
-                )
-                time.sleep(sleep_s)
-        return ""
+                ).text
+                or ""
+            ),
+            is_retryable_fn=_is_retryable_api_error,
+            max_retry_backoff_s=self._max_retry_backoff_s,
+            provider_label="Gemini",
+            secret=getattr(get_settings(), "gemini_api_key", None),
+        )
 
     def _call_uncached(
         self,
@@ -251,39 +437,236 @@ class GeminiClient(LLMClient):
     ) -> T:
         """Invoke Gemini with backoff and up to 2 JSON repair retries."""
         base_contents = self._to_sdk_contents(parts)
-        current_contents = list(base_contents)
-        last_error: Optional[Exception] = None
 
-        for attempt in range(3):
-            try:
-                raw_text = self._invoke_with_backoff(system, current_contents, response_model)
-            except Exception as exc:
-                if _is_rate_limit_error(exc):
-                    raise RateLimitQuotaError(
-                        "Gemini rate limit / quota exhausted after retries."
-                    ) from exc
-                raise LLMResponseError(f"Gemini API call failed: {type(exc).__name__}") from exc
+        def _call_once(repair_msg: Optional[str]) -> str:
+            current_contents = list(base_contents)
+            if repair_msg:
+                current_contents.append(genai_types.Part.from_text(text=repair_msg))
+            return self._invoke_with_backoff(system, current_contents, response_model)
 
-            try:
-                return response_model.model_validate_json(raw_text)
-            except ValidationError as exc:
-                last_error = exc
-                logger.warning(
-                    "Gemini JSON validation failed (attempt %d/3): %s",
-                    attempt + 1,
-                    exc,
+        return self._run_with_repair(
+            call_fn=_call_once,
+            response_model=response_model,
+            provider_label="Gemini",
+        )
+
+
+def _is_groq_vision_model(model_name: str) -> bool:
+    """Return True if a Groq model identifier is known to accept image inputs."""
+    low = (model_name or "").strip().lower()
+    return (
+        low.startswith("qwen/qwen3.8")
+        or "vision" in low
+        or "llama-4-scout" in low
+        or "llama-4-maverick" in low
+    )
+
+
+def _is_retryable_groq_error(exc: BaseException) -> bool:
+    """Return True for transient Groq HTTP 429/5xx errors or transport failures."""
+    if isinstance(exc, _GroqHTTPError):
+        if exc.is_unrecoverable_token_limit:
+            return False
+        return exc.status_code in (429, 500, 502, 503, 504)
+    return isinstance(exc, (httpx.TimeoutException, httpx.TransportError))
+
+
+class GroqClient(LLMClient):
+    """Groq OpenAI-compatible structured-output client with OCR-only fallback."""
+
+    _ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+
+    def __init__(
+        self,
+        settings: Optional[Settings] = None,
+        http_client: Optional[httpx.Client] = None,
+    ) -> None:
+        cfg = settings or get_settings()
+        if not cfg.groq_api_key or not cfg.groq_api_key.strip():
+            raise ValueError("GROQ_API_KEY is not set in environment or .env.")
+        super().__init__(
+            provider_name="groq",
+            model_name=cfg.groq_model,
+            cache_enabled=cfg.cache_enabled,
+            cache_dir=cfg.cache_dir,
+        )
+        # Keep key strictly internal; never emit in repr, logs, or exceptions.
+        self._api_key = cfg.groq_api_key.strip()
+        self._max_retry_backoff_s = max(0.0, float(cfg.max_retry_backoff_s))
+        self._http = http_client or httpx.Client(timeout=120.0)
+        self._vision_rejected = False
+        if not _is_groq_vision_model(self.model_name):
+            logger.warning(
+                "Groq model '%s' does not support vision; scanned pages will use text and OCR only.",
+                self.model_name,
+            )
+
+    @property
+    def supports_vision(self) -> bool:
+        """Whether this Groq model supports image attachments."""
+        return (not self._vision_rejected) and _is_groq_vision_model(self.model_name)
+
+    def _build_user_content(
+        self,
+        parts: Sequence[PromptPart],
+        include_images: bool,
+    ) -> Union[str, List[Dict[str, Any]]]:
+        """Convert PromptPart list to Groq string content or multimodal array."""
+        has_images = include_images and any(isinstance(p, ImagePart) for p in parts)
+        if not has_images:
+            texts = [str(p) for p in parts if not isinstance(p, ImagePart)]
+            if any(isinstance(p, ImagePart) for p in parts):
+                texts.append(
+                    "[Note: scanned page images were omitted; rely carefully on the OCR page text above.]"
                 )
-                repair_msg = (
-                    f"Your previous JSON failed schema validation:\n{exc}\n"
-                    f"Previous output:\n{raw_text[:1500]}\n"
-                    "Fix the JSON to strictly match the required schema."
+            return "\n\n".join(texts)
+
+        blocks: List[Dict[str, Any]] = []
+        for p in parts:
+            if isinstance(p, ImagePart):
+                b64 = base64.b64encode(p.data).decode("ascii")
+                blocks.append(
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:{p.mime_type};base64,{b64}"},
+                    }
                 )
-                current_contents = list(base_contents) + [
-                    genai_types.Part.from_text(text=repair_msg)
+            else:
+                blocks.append({"type": "text", "text": str(p)})
+        return blocks
+
+    def _post_chat(
+        self,
+        messages: List[Dict[str, Any]],
+        response_model: Type[BaseModel],
+        schema_mode: str,
+    ) -> str:
+        """Send one chat completion request and return assistant text or raise _GroqHTTPError."""
+        if schema_mode == "strict":
+            rf: Dict[str, Any] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": response_model.__name__,
+                    "strict": True,
+                    "schema": _pydantic_to_strict_json_schema(response_model),
+                },
+            }
+        elif schema_mode == "best_effort":
+            rf = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": response_model.__name__,
+                    "strict": False,
+                    "schema": response_model.model_json_schema(),
+                },
+            }
+        else:
+            rf = {"type": "json_object"}
+
+        payload: Dict[str, Any] = {
+            "model": self.model_name,
+            "temperature": 0.0,
+            "messages": messages,
+            "response_format": rf,
+        }
+        if "gpt-oss" in self.model_name.lower():
+            payload["reasoning_effort"] = "low"
+            payload["max_completion_tokens"] = 4096
+
+        resp = self._http.post(
+            self._ENDPOINT,
+            headers={
+                "Authorization": f"Bearer {self._api_key}",
+                "Content-Type": "application/json",
+            },
+            json=payload,
+        )
+        if resp.status_code >= 400:
+            raw_err = _redact_secret(resp.text, self._api_key)
+            retry_hdr = resp.headers.get("retry-after") or resp.headers.get("x-ratelimit-reset-tokens")
+            retry_s: Optional[float] = None
+            if retry_hdr:
+                m = re.search(r"(\d+(?:\.\d+)?)\s*s", retry_hdr)
+                if m:
+                    retry_s = float(m.group(1)) + 0.2
+                elif retry_hdr.replace(".", "", 1).isdigit():
+                    retry_s = float(retry_hdr)
+            raise _GroqHTTPError(resp.status_code, raw_err[:400], retry_after_s=retry_s)
+
+        data = resp.json()
+        choices = data.get("choices") or []
+        if not choices:
+            return ""
+        msg = choices[0].get("message") or {}
+        return str(msg.get("content") or "")
+
+    def _call_uncached(
+        self,
+        system: str,
+        parts: Sequence[PromptPart],
+        response_model: Type[T],
+    ) -> T:
+        """Invoke Groq with backoff, text/OCR vision fallback, and 2 JSON repair retries."""
+        has_images = any(isinstance(p, ImagePart) for p in parts)
+        state = {"use_images": self.supports_vision and has_images, "schema_mode": "strict"}
+
+        if has_images and not self.supports_vision:
+            self.used_ocr_fallback = True
+            self.vision_fallback_reason = (
+                f"Groq model '{self.model_name}' does not support vision; "
+                "fell back to text and OCR only for scanned pages."
+            )
+            logger.warning("%s", self.vision_fallback_reason)
+
+        def _invoke_with_fallback(repair_msg: Optional[str]) -> str:
+            while True:
+                user_content = self._build_user_content(parts, include_images=state["use_images"])
+                messages: List[Dict[str, Any]] = [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user_content},
                 ]
+                if repair_msg:
+                    messages.append({"role": "user", "content": repair_msg})
+                try:
+                    return self._run_with_backoff(
+                        invoke_fn=lambda: self._post_chat(
+                            messages, response_model, state["schema_mode"]
+                        ),
+                        is_retryable_fn=_is_retryable_groq_error,
+                        max_retry_backoff_s=self._max_retry_backoff_s,
+                        provider_label="Groq",
+                        secret=self._api_key,
+                    )
+                except _GroqHTTPError as exc:
+                    if state["use_images"] and (exc.is_vision_unsupported or exc.is_image_token_limit):
+                        reason = (
+                            f"Groq model '{self.model_name}' rejected image inputs ({exc.status_code}); "
+                            "fell back to text and OCR only for scanned pages."
+                        )
+                        if exc.is_vision_unsupported:
+                            self._vision_rejected = True
+                        self.used_ocr_fallback = True
+                        self.vision_fallback_reason = reason
+                        logger.warning("%s", reason)
+                        state["use_images"] = False
+                        continue
+                    if exc.is_schema_unsupported and state["schema_mode"] != "json_object":
+                        next_mode = "best_effort" if state["schema_mode"] == "strict" else "json_object"
+                        logger.warning(
+                            "Groq model '%s' rejected %s schema mode; retrying with %s.",
+                            self.model_name,
+                            state["schema_mode"],
+                            next_mode,
+                        )
+                        state["schema_mode"] = next_mode
+                        continue
+                    raise
 
-        raise LLMResponseError(
-            f"Gemini returned invalid JSON after repair retries: {last_error}"
+        return self._run_with_repair(
+            call_fn=_invoke_with_fallback,
+            response_model=response_model,
+            provider_label="Groq",
+            secret=self._api_key,
         )
 
 
@@ -549,10 +932,12 @@ class MockClient(LLMClient):
 
 
 def get_llm_client(settings: Optional[Settings] = None) -> LLMClient:
-    """Return MockClient when MOCK_LLM=true, otherwise GeminiClient."""
+    """Return MockClient when MOCK_LLM=true, otherwise GeminiClient or GroqClient."""
     cfg = settings or get_settings()
     if cfg.mock_llm:
         return MockClient(settings=cfg)
     if cfg.llm_provider == "gemini":
         return GeminiClient(settings=cfg)
-    raise ValueError(f"Unsupported LLM provider in Phase 4: {cfg.llm_provider}")
+    if cfg.llm_provider == "groq":
+        return GroqClient(settings=cfg)
+    raise ValueError(f"Unsupported LLM provider: {cfg.llm_provider}")
