@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 from statistics import median
 import sys
-from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from rapidfuzz import fuzz
 
@@ -385,6 +385,12 @@ def _classify_warning(msg: str) -> str:
     low = msg.lower()
     if "line_items_rows_without_cells" in low:
         return "line_items_rows_without_cells"
+    if "line_items_fragmented" in low:
+        return "line_items_fragmented"
+    if "line_item_row_inconsistent" in low:
+        return "line_item_row_inconsistent"
+    if "ambiguous_currency_symbol" in low:
+        return "ambiguous_currency_symbol"
     if "ambiguous_date" in low:
         return "ambiguous_date"
     if "label_consistent=false" in low:

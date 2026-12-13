@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
+import re
 import time
 from typing import Dict, List, Optional, Tuple
 
@@ -14,7 +15,7 @@ import pymupdf
 from app.config import Settings, get_settings
 from app.models import PageData, PageMode, PreprocessingInfo, WordBox
 from app.preprocess import MAX_LLM_IMAGE_SIDE, cap_longest_side, preprocess_page
-from app.utils import cleanup_old_debug_dirs
+from app.utils import check_deadline, cleanup_old_debug_dirs
 
 logger = logging.getLogger("intellidocs.ingest")
 
@@ -68,8 +69,63 @@ def _extract_native_words(page: pymupdf.Page) -> List[WordBox]:
     return words
 
 
-def _extract_column_ordered_text(page: pymupdf.Page, fallback_text: str) -> str:
-    """Order digital PDF lines cleanly, separating stacked 2-column blocks vertically."""
+_TABLE_HEADER_TERMS = {
+    "item", "items", "description", "particulars", "product", "products", "service", "services",
+    "qty", "quantity", "unit", "units", "uom", "measure", "rate", "price", "cost",
+    "tax", "vat", "gst", "hsn", "sac", "amount", "total", "value", "ordered",
+    "received", "accepted", "rejected", "remarks", "condition", "code", "part", "sku",
+}
+_TABLE_HEADER_RE = re.compile(
+    r"\b(?:" + "|".join(sorted(_TABLE_HEADER_TERMS)) + r")\b",
+    re.IGNORECASE,
+)
+_NUMERIC_CURRENCY_WORD_RE = re.compile(
+    r"^(?:[€$£₹]|eur|usd|inr|gbp|chf|cad|aud|sek|nok|dkk|kr|rs\.?)?[\d,.\-/]+%?(?:[€$£₹]|kr)?$",
+    re.IGNORECASE,
+)
+
+
+def _looks_like_table_header(row: List[Tuple[float, float, float, float, str]]) -> bool:
+    """Return True if a visual row contains >= 3 column-header terms across the line."""
+    row_text = " ".join(s[4] for s in row)
+    matches = {m.group(0).lower() for m in _TABLE_HEADER_RE.finditer(row_text)}
+    if len(matches) >= 3:
+        return True
+    if len(row) >= 4 and sum(1 for s in row if ":" not in s[4] and len(s[4]) <= 24) >= 4 and len(matches) >= 2:
+        return True
+    return False
+
+
+def _row_has_multi_col_baseline(row: List[Tuple[float, float, float, float, str]]) -> bool:
+    """Return True when >= 3 distinct spans share a baseline across the page width."""
+    if len(row) >= 3:
+        return True
+    if len(row) == 2 and (row[1][0] - row[0][2]) > 0.25 and ":" not in row[0][4] and ":" not in row[1][4]:
+        # Wide-spaced non-label row where a right-aligned value sits far from a short left phrase
+        if _is_numeric_or_currency_span(row[1][4]):
+            return True
+    return False
+
+
+def _is_numeric_or_currency_span(text: str) -> bool:
+    """Return True if text is mostly numeric, quantity, percentage, or currency tokens."""
+    toks = [t.strip("()[]{}") for t in text.split() if t.strip("()[]{}")]
+    if not toks:
+        return False
+    num_toks = sum(1 for t in toks if _NUMERIC_CURRENCY_WORD_RE.match(t))
+    if num_toks / len(toks) >= 0.5 and any(ch.isdigit() for ch in text):
+        return True
+    digits = sum(1 for ch in text if ch.isdigit())
+    letters = sum(1 for ch in text if ch.isalpha())
+    return digits > 0 and digits >= letters
+
+
+def _extract_column_ordered_text(
+    page: pymupdf.Page,
+    fallback_text: str,
+    enabled: bool = True,
+) -> str:
+    """Order digital PDF lines cleanly, separating 2-column header/party blocks only."""
     rect = page.rect
     pw = float(rect.width) if rect.width > 0 else 1.0
     ph = float(rect.height) if rect.height > 0 else 1.0
@@ -98,12 +154,17 @@ def _extract_column_ordered_text(page: pymupdf.Page, fallback_text: str) -> str:
     for row in rows:
         row.sort(key=lambda t: t[0])
 
+    if not enabled:
+        return "\n".join(" ".join(s[4] for s in r) for r in rows).strip() or fallback_text.strip()
+
     split_x = 0.49
     tol = 0.015
 
     def _split_two_col(
         row: List[Tuple[float, float, float, float, str]],
     ) -> Optional[Tuple[List[Tuple[float, float, float, float, str]], List[Tuple[float, float, float, float, str]]]]:
+        if _row_has_multi_col_baseline(row) or _looks_like_table_header(row):
+            return None
         if any(s[0] < split_x - tol and s[2] > split_x + tol for s in row):
             return None
         left = [s for s in row if s[2] <= split_x + tol]
@@ -117,35 +178,57 @@ def _extract_column_ordered_text(page: pymupdf.Page, fallback_text: str) -> str:
     out_lines: List[str] = []
     i = 0
     n = len(rows)
+    in_table_region = False
+
     while i < n:
-        lr0 = _split_two_col(rows[i])
-        if lr0 is not None and lr0[0] and lr0[1]:
-            j = i
-            band: List[
-                Tuple[
-                    List[Tuple[float, float, float, float, str]],
-                    List[Tuple[float, float, float, float, str]],
-                ]
-            ] = []
-            while j < n:
-                lr = _split_two_col(rows[j])
-                if lr is None:
-                    break
-                if j > i and (rows[j][0][1] - rows[j - 1][0][3]) > 0.035:
-                    break
-                band.append(lr)
-                j += 1
-            both_count = sum(1 for left, right in band if left and right)
-            if both_count >= 2:
-                for left, _right in band:
-                    if left:
-                        out_lines.append(" ".join(s[4] for s in left))
-                out_lines.append("")
-                for _left, right in band:
-                    if right:
-                        out_lines.append(" ".join(s[4] for s in right))
-                i = j
-                continue
+        if _looks_like_table_header(rows[i]):
+            in_table_region = True
+
+        if not in_table_region:
+            lr0 = _split_two_col(rows[i])
+            if lr0 is not None and lr0[0] and lr0[1]:
+                j = i
+                band: List[
+                    Tuple[
+                        List[Tuple[float, float, float, float, str]],
+                        List[Tuple[float, float, float, float, str]],
+                    ]
+                ] = []
+                while j < n:
+                    if _looks_like_table_header(rows[j]):
+                        break
+                    lr = _split_two_col(rows[j])
+                    if lr is None:
+                        break
+                    if j > i and (rows[j][0][1] - rows[j - 1][0][3]) > 0.014:
+                        break
+                    band.append(lr)
+                    j += 1
+
+                both_count = sum(1 for left, right in band if left and right)
+                right_texts = [" ".join(s[4] for s in right) for _l, right in band if right]
+                all_texts = right_texts + [" ".join(s[4] for s in left) for left, _r in band if left]
+                right_num_share = (
+                    sum(1 for t in right_texts if _is_numeric_or_currency_span(t)) / len(right_texts)
+                    if right_texts
+                    else 0.0
+                )
+                all_num_share = (
+                    sum(1 for t in all_texts if _is_numeric_or_currency_span(t)) / len(all_texts)
+                    if all_texts
+                    else 0.0
+                )
+                if both_count >= 2 and right_num_share < 0.5 and all_num_share < 0.5:
+                    for left, _right in band:
+                        if left:
+                            out_lines.append(" ".join(s[4] for s in left))
+                    out_lines.append("")
+                    for _left, right in band:
+                        if right:
+                            out_lines.append(" ".join(s[4] for s in right))
+                    i = j
+                    continue
+
         out_lines.append(" ".join(s[4] for s in rows[i]))
         i += 1
 
@@ -190,6 +273,9 @@ def ingest_pdf(
     use_vision_for_text_pages: Optional[bool] = None,
     request_id: Optional[str] = None,
     timings_out: Optional[Dict[str, int]] = None,
+    deadline: Optional[float] = None,
+    timeout_s: float = 0.0,
+    t_start: float = 0.0,
 ) -> List[PageData]:
     """Validate PDF bytes and triage each page into text mode or preprocessed image mode."""
     cfg = settings or get_settings()
@@ -237,6 +323,13 @@ def ingest_pdf(
         pages: List[PageData] = []
         preprocess_ms = 0
         for idx, page in enumerate(doc):
+            check_deadline(
+                deadline,
+                request_id=request_id or "-",
+                stage="ingest_and_preprocess",
+                timeout_s=timeout_s,
+                t_start=t_start,
+            )
             page_no = idx + 1
             raw_text = page.get_text("text") or ""
             use_text, alnum_share = is_text_page(raw_text, min_text_chars=cfg.min_text_chars)
@@ -245,7 +338,9 @@ def ingest_pdf(
             if use_text:
                 text_poor = has_full_img and alnum_share < 0.70
                 words = _extract_native_words(page)
-                ordered_text = _extract_column_ordered_text(page, raw_text)
+                ordered_text = _extract_column_ordered_text(
+                    page, raw_text, enabled=cfg.column_ordering
+                )
                 image_png: Optional[bytes] = None
                 if render_text_pages or text_poor:
                     bgr = _render_page_bgr(page, dpi=cfg.render_dpi)

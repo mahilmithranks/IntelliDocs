@@ -8,6 +8,7 @@ from app.confidence import (
     assign_field_status,
     compute_field_confidence,
     compute_needs_review,
+    find_duplicate_evidence_or_bbox_pairs,
 )
 from app.config import Settings
 from app.models import (
@@ -172,4 +173,71 @@ def test_compute_needs_review_conditions() -> None:
         }
     )
     assert compute_needs_review(dup_doc, [], cfg) is True
+
+
+def test_duplicate_citation_restricted_to_same_party_kind() -> None:
+    """duplicate_citation triggers for same-kind party fields, not unrelated pairs like amount_due+currency."""
+    cfg = Settings()
+    base = DocumentExtraction(
+        document_index=0,
+        document_type="invoice",
+        type_confidence=0.92,
+        pages=[1],
+    )
+
+    # Different-kind fields sharing one span/bbox ("$93.50") must NOT trigger duplicate_citation
+    shared_money_doc = base.model_copy(
+        update={
+            "fields": {
+                "amount_due": ExtractedField(
+                    value="$93.50",
+                    normalized_value="93.50",
+                    confidence=0.96,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="Total Due: $93.50",
+                    bbox=[0.7, 0.8, 0.85, 0.82],
+                ),
+                "currency": ExtractedField(
+                    value="$",
+                    normalized_value="USD",
+                    confidence=0.95,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="Total Due: $93.50",
+                    bbox=[0.7, 0.8, 0.85, 0.82],
+                ),
+            }
+        }
+    )
+    assert find_duplicate_evidence_or_bbox_pairs(shared_money_doc.fields) == []
+    assert compute_needs_review(shared_money_doc, [], cfg) is False
+
+    # Same-kind party addresses with distinct values sharing evidence/bbox MUST trigger
+    addr_swap_doc = base.model_copy(
+        update={
+            "fields": {
+                "buyer_address": ExtractedField(
+                    value="12 Buyer Rd",
+                    confidence=0.95,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="12 Buyer Rd / 99 Vendor Ave",
+                    bbox=[0.1, 0.25, 0.4, 0.30],
+                ),
+                "vendor_address": ExtractedField(
+                    value="99 Vendor Ave",
+                    confidence=0.95,
+                    status=FieldStatus.ok,
+                    page=1,
+                    evidence="12 Buyer Rd / 99 Vendor Ave",
+                    bbox=[0.1, 0.25, 0.4, 0.30],
+                ),
+            }
+        }
+    )
+    pairs = find_duplicate_evidence_or_bbox_pairs(addr_swap_doc.fields)
+    assert len(pairs) == 1
+    assert compute_needs_review(addr_swap_doc, [], cfg) is True
+
 

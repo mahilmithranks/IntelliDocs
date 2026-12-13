@@ -128,6 +128,44 @@ class Timer:
         )
 
 
+class RequestTimeoutError(Exception):
+    """Raised when total request time exceeds configurable REQUEST_TIMEOUT_S."""
+
+    def __init__(
+        self,
+        request_id: str,
+        stage: str,
+        elapsed_s: float,
+        timeout_s: float,
+    ) -> None:
+        self.request_id = request_id
+        self.stage = stage
+        self.elapsed_s = elapsed_s
+        self.timeout_s = timeout_s
+        super().__init__(
+            f"Request exceeded REQUEST_TIMEOUT_S={timeout_s:.1f}s during '{stage}' "
+            f"(elapsed {elapsed_s:.1f}s)."
+        )
+
+
+def check_deadline(
+    deadline: Optional[float],
+    *,
+    request_id: str,
+    stage: str,
+    timeout_s: float,
+    t_start: float,
+) -> None:
+    """Raise RequestTimeoutError when monotonic deadline has been exceeded."""
+    if deadline is not None and time.perf_counter() > deadline:
+        raise RequestTimeoutError(
+            request_id=request_id,
+            stage=stage,
+            elapsed_s=time.perf_counter() - t_start,
+            timeout_s=timeout_s,
+        )
+
+
 def sha256_bytes(data: bytes) -> str:
     """Return the hex SHA-256 digest of a byte buffer."""
     return hashlib.sha256(data).hexdigest()
@@ -264,6 +302,30 @@ def extract_numeric_tokens_for_grounding(text: str) -> List[Tuple[str, Optional[
     return results
 
 
+_DOLLAR_CUES: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("USD", re.compile(r"(?i)(?:\b(?:usd|united\s+states|usa)\b|u\.s\.a\.?|us\$|\b(?:ein-\d{2}|irs|w-?9|sales\s+tax)\b)")),
+    ("USD", re.compile(r"\b(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\s+\d{5}(?:-\d{4})?\b")),
+    ("CAD", re.compile(r"(?i)(?:\b(?:cad|canada|canadian|ontario|quebec|british\s+columbia|alberta|toronto|vancouver|montreal|gst/hst|hst)\b|(?:ca|c)\$)")),
+    ("AUD", re.compile(r"(?i)(?:\b(?:aud|australia|australian|abn|acn|sydney|melbourne|brisbane|perth)\b|(?:au|a)\$)")),
+    ("SGD", re.compile(r"(?i)(?:\b(?:sgd|singapore|uen)\b|sg?\$)")),
+    ("NZD", re.compile(r"(?i)(?:\b(?:nzd|new\s+zealand|auckland|wellington)\b|nz\$)")),
+    ("HKD", re.compile(r"(?i)(?:\b(?:hkd|hong\s+kong)\b|hk\$)")),
+    ("MXN", re.compile(r"(?i)(?:\b(?:mxn|mexico|rfc)\b|mx\$)")),
+)
+
+_KRONA_CUES: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("SEK", re.compile(r"(?i)\b(?:sek|sweden|swedish|sverige|stockholm|krona|kronor|moms|org\.?\s*nr)\b")),
+    ("NOK", re.compile(r"(?i)\b(?:nok|norway|norwegian|norge|oslo|mva)\b")),
+    ("DKK", re.compile(r"(?i)\b(?:dkk|denmark|danish|danmark|copenhagen|københavn|cvr)\b")),
+    ("ISK", re.compile(r"(?i)\b(?:isk|iceland|icelandic|reykjavik|kennitala)\b")),
+)
+
+_YEN_CUES: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("JPY", re.compile(r"(?i)(?:\b(?:jpy|japan|japanese|tokyo|osaka|yen)\b|円)")),
+    ("CNY", re.compile(r"(?i)(?:\b(?:cny|rmb|china|chinese|beijing|shanghai|yuan)\b|元)")),
+)
+
+
 def normalize_currency(raw: Optional[str]) -> Optional[str]:
     """Normalize currency symbols/names into 3-letter ISO codes when recognized."""
     if raw is None:
@@ -280,6 +342,96 @@ def normalize_currency(raw: Optional[str]) -> Optional[str]:
     if re.fullmatch(r"[A-Za-z]{3}", s):
         return s.upper()
     return None
+
+
+def _resolve_from_cues(
+    cues: Tuple[Tuple[str, re.Pattern[str]], ...], context: str
+) -> Optional[str]:
+    """Return unique ISO code matched by supporting context cues, else None."""
+    if not context.strip():
+        return None
+    matched = {code for code, pat in cues if pat.search(context)}
+    if len(matched) == 1:
+        return next(iter(matched))
+    return None
+
+
+def normalize_currency_with_ambiguity(
+    raw: Optional[str],
+    doc_texts: Sequence[str] = (),
+    field_values: Optional[Dict[str, Optional[str]]] = None,
+) -> Tuple[Optional[str], bool, bool]:
+    """Normalize currency, deferring ambiguous symbols ($, kr, ¥) unless supported by context."""
+    if raw is None:
+        return None, False, False
+    s = str(raw).strip()
+    if not s:
+        return None, False, False
+    key = s.lower().strip().rstrip(".")
+
+    # Explicit 3-letter ISO code or prefixed symbol (e.g., US$, CA$, A$, NZ$, S$, HK$, R$)
+    if re.fullmatch(r"[A-Za-z]{3}", s):
+        return s.upper(), True, False
+    explicit_prefixes: Tuple[Tuple[re.Pattern[str], str], ...] = (
+        (re.compile(r"(?i)^us\$$"), "USD"),
+        (re.compile(r"(?i)^(?:ca|c)\$$"), "CAD"),
+        (re.compile(r"(?i)^(?:au|a)\$$"), "AUD"),
+        (re.compile(r"(?i)^nz\$$"), "NZD"),
+        (re.compile(r"(?i)^sg?\$$"), "SGD"),
+        (re.compile(r"(?i)^hk\$$"), "HKD"),
+        (re.compile(r"(?i)^mx\$$"), "MXN"),
+        (re.compile(r"(?i)^r\$$"), "BRL"),
+    )
+    for pat, code in explicit_prefixes:
+        if pat.match(s):
+            return code, True, False
+
+    unambiguous_words = {
+        "₹": "INR",
+        "rs": "INR",
+        "inr": "INR",
+        "rupee": "INR",
+        "rupees": "INR",
+        "€": "EUR",
+        "eur": "EUR",
+        "euro": "EUR",
+        "euros": "EUR",
+        "£": "GBP",
+        "gbp": "GBP",
+        "pound": "GBP",
+        "pounds": "GBP",
+    }
+    if key in unambiguous_words:
+        return unambiguous_words[key], True, False
+    for sym, code in (("₹", "INR"), ("€", "EUR"), ("£", "GBP")):
+        if sym in s:
+            return code, True, False
+
+    context_parts = [t for t in doc_texts if t]
+    if field_values:
+        context_parts.extend(str(v) for v in field_values.values() if v)
+    context = "\n".join(context_parts)
+
+    # Ambiguous symbols requiring a supporting ISO code, country, or tax cue
+    if key in {"$", "dollar", "dollars"} or ("$" in s and re.fullmatch(r"[\s$]+", s)):
+        resolved = _resolve_from_cues(_DOLLAR_CUES, context)
+        if resolved:
+            return resolved, True, False
+        return None, True, True
+
+    if key in {"kr", "krona", "kronor", "krone", "kroner"}:
+        resolved = _resolve_from_cues(_KRONA_CUES, context)
+        if resolved:
+            return resolved, True, False
+        return None, True, True
+
+    if key in {"¥", "￥", "yen", "yuan"}:
+        resolved = _resolve_from_cues(_YEN_CUES, context)
+        if resolved:
+            return resolved, True, False
+        return None, True, True
+
+    return None, False, False
 
 
 def normalize_boolean(raw: Optional[str]) -> Optional[str]:

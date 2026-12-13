@@ -1,14 +1,14 @@
 {
-  "request_id": "4c4daed8d19b",
+  "request_id": "e027cd50e2e3",
   "filename": "inv_clean_02.pdf",
   "num_pages": 1,
-  "processing_ms": 457,
+  "processing_ms": 421,
   "timings_ms": {
-    "ingest": 4,
+    "ingest": 5,
     "preprocess": 0,
-    "classify": 204,
-    "extract": 230,
-    "guardrails": 19
+    "classify": 199,
+    "extract": 192,
+    "guardrails": 24
   },
   "pages": [
     {
@@ -24,7 +24,7 @@
     {
       "document_index": 0,
       "document_type": "invoice",
-      "type_confidence": 0.9098,
+      "type_confidence": 0.9168,
       "pages": [
         1
       ],
@@ -498,6 +498,10 @@
             "description": "Shielded Power Cable 4-Core (50m)",
             "unit_price": "$17.75",
             "amount": "$319.50"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -511,6 +515,10 @@
             "description": "PLC I/O Expansion Module",
             "unit_price": "$70.00",
             "amount": "$1,260.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -524,6 +532,10 @@
             "description": "Heavy Duty Pallet Wrapping Film",
             "unit_price": "$8.00",
             "amount": "$48.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

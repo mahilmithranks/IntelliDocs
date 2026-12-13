@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     # PDF ingest and rendering
     min_text_chars: int = 50
     use_vision_for_text_pages: bool = False
+    column_ordering: bool = True
     max_pages: int = 30
     max_pages_per_llm_call: int = 6
     max_upload_mb: int = 20
@@ -42,6 +43,11 @@ class Settings(BaseSettings):
     conf_ok: float = 0.80
     conf_low: float = 0.50
     grounding_min_value_score: float = 0.70
+
+    # Latency and retry safety guards
+    request_timeout_s: float = 300.0
+    max_retry_backoff_s: float = 60.0
+    warmup_on_startup: bool = True
 
     # Logging
     log_level: str = "INFO"

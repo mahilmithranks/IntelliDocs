@@ -1,0 +1,165 @@
+{
+  "file": "inv_hybrid_multipage_01.pdf",
+  "condition": "hybrid",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV/25-6114",
+        "invoice_date": "2026-03-21",
+        "due_date": "2026-04-05",
+        "vendor_name": "Williams, Schultz and Caldwell",
+        "vendor_address": "44465 Caitlyn Forges Apt. 290, Lake Kim 21386",
+        "vendor_tax_id": "19HGVRT5266E1ZK",
+        "buyer_name": "Crawford-Jenkins",
+        "buyer_address": "20908 Stone Falls Suite 114, Port Thomas 33282",
+        "buyer_tax_id": "07MKZQM1850P9ZL",
+        "po_reference": "PO-2026-207",
+        "currency": "INR",
+        "subtotal": "381710.00",
+        "tax_total": "68707.80",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "450867.80",
+        "amount_due": "450867.80",
+        "payment_terms": "Immediate on Receipt",
+        "bank_details": "HDFC Bank, A/C 6861819585, IFSC HDFC0000313"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": 2,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": 2
+      },
+      "discovered_fields": {
+        "salesperson": "Kevin Harrington",
+        "project_code": "PRJ-721",
+        "customer_ref": "CUST-6725",
+        "e_way_bill_no": "EWB-57004569"
+      },
+      "line_items": [
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "14",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "6720.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "hsn_sac_code": "8482",
+          "quantity": "7",
+          "unit": "SET",
+          "unit_price": "1850.00",
+          "tax_rate": "18%",
+          "amount": "12950.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "2",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "11200.00"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": "8536",
+          "quantity": "12",
+          "unit": "SET",
+          "unit_price": "6200.00",
+          "tax_rate": "18%",
+          "amount": "74400.00"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "hsn_sac_code": "8501",
+          "quantity": "16",
+          "unit": "PCS",
+          "unit_price": "4250.00",
+          "tax_rate": "18%",
+          "amount": "68000.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": "9031",
+          "quantity": "14",
+          "unit": "PCS",
+          "unit_price": "890.00",
+          "tax_rate": "18%",
+          "amount": "12460.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": "3920",
+          "quantity": "6",
+          "unit": "ROLL",
+          "unit_price": "640.00",
+          "tax_rate": "18%",
+          "amount": "3840.00"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": "7307",
+          "quantity": "14",
+          "unit": "NOS",
+          "unit_price": "320.00",
+          "tax_rate": "18%",
+          "amount": "4480.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": "8504",
+          "quantity": "18",
+          "unit": "UNIT",
+          "unit_price": "9400.00",
+          "tax_rate": "18%",
+          "amount": "169200.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": "8544",
+          "quantity": "13",
+          "unit": "ROLL",
+          "unit_price": "1420.00",
+          "tax_rate": "18%",
+          "amount": "18460.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

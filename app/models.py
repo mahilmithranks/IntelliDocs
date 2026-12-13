@@ -223,6 +223,7 @@ class ExtractedLineItem(BaseModel):
     confidence: float = 0.0
     evidence: Optional[str] = None
     cells: Dict[str, Optional[str]] = Field(default_factory=dict)
+    checks: Dict[str, Any] = Field(default_factory=dict)
 
 
 class RejectedField(BaseModel):

@@ -1,0 +1,140 @@
+{
+  "file": "ml2_inv_clean_02.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-9113",
+        "invoice_date": "2026-09-16",
+        "due_date": "2026-10-07",
+        "vendor_name": "Walker, Silva and Tate",
+        "vendor_address": "59572 Kyle Valley, Sarahton 67095",
+        "vendor_tax_id": "DE791337917",
+        "buyer_name": "Brewer PLC",
+        "buyer_address": "57572 Blair Square, South Nancy 16082",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "1761.37",
+        "tax_total": "176.14",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "1937.51",
+        "amount_due": null,
+        "payment_terms": "Net 15 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "PLC I/O Expansion Module",
+          "quantity": "5",
+          "unit": "nos",
+          "unit_price": "70.00",
+          "amount": "350.00"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "4",
+          "unit": "pcs",
+          "unit_price": "27.38",
+          "amount": "109.52"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "12",
+          "unit": "box",
+          "unit_price": "6.00",
+          "amount": "72.00"
+        },
+        {
+          "description": "CNC Precision Spindle Bearing",
+          "quantity": "3",
+          "unit": "set",
+          "unit_price": "23.13",
+          "amount": "69.39"
+        },
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "12",
+          "unit": "nos",
+          "unit_price": "4.00",
+          "amount": "48.00"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "9",
+          "unit": "roll",
+          "unit_price": "8.00",
+          "amount": "72.00"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "7",
+          "unit": "roll",
+          "unit_price": "17.75",
+          "amount": "124.25"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "6",
+          "unit": "pcs",
+          "unit_price": "34.38",
+          "amount": "206.28"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "5",
+          "unit": "unit",
+          "unit_price": "117.50",
+          "amount": "587.50"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "quantity": "11",
+          "unit": "pcs",
+          "unit_price": "11.13",
+          "amount": "122.43"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

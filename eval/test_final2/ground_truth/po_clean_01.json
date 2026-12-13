@@ -1,0 +1,104 @@
+{
+  "file": "po_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "po_number": "PO-2026-5553",
+        "po_date": "2026-05-14",
+        "buyer_name": "Hoover, Smith and Lynn",
+        "buyer_address": "8694 Thomas Gateway Apt. 990, Lake Toddland 62876",
+        "supplier_name": "Turner, Massey and Zimmerman",
+        "supplier_address": "39331 Kim Streets Suite 458, Matthewview 13592",
+        "bill_to": "8694 Thomas Gateway Apt. 990, Lake Toddland 62876",
+        "ship_to": "Warehouse 5, Jeremyport Industrial Park",
+        "delivery_date": "2026-05-29",
+        "payment_terms": "50% Advance, 50% on Delivery",
+        "incoterms": null,
+        "currency": "INR",
+        "requisition_number": "REQ-520",
+        "subtotal": "184890.00",
+        "tax_total": "33280.20",
+        "total_amount": "218170.20",
+        "approved_by": "Amanda Harper"
+      },
+      "field_pages": {
+        "po_number": 1,
+        "po_date": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "supplier_name": 1,
+        "supplier_address": 1,
+        "bill_to": 1,
+        "ship_to": 1,
+        "delivery_date": 1,
+        "payment_terms": 1,
+        "incoterms": null,
+        "currency": 1,
+        "requisition_number": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "total_amount": 1,
+        "approved_by": 1
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-311",
+        "buyer_contact": "Melody Johnston"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-105",
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "17",
+          "uom": "ROLL",
+          "unit_price": "1420.00",
+          "amount": "24140.00"
+        },
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "14",
+          "uom": "UNIT",
+          "unit_price": "9400.00",
+          "amount": "131600.00"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "16",
+          "uom": "NOS",
+          "unit_price": "320.00",
+          "amount": "5120.00"
+        },
+        {
+          "item_code": "ITM-108",
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "9",
+          "uom": "PCS",
+          "unit_price": "2190.00",
+          "amount": "19710.00"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "9",
+          "uom": "BOX",
+          "unit_price": "480.00",
+          "amount": "4320.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

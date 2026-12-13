@@ -1,14 +1,14 @@
 {
-  "request_id": "9fe644a3f4f2",
+  "request_id": "4c5127045d9e",
   "filename": "inv_noisy_01.pdf",
   "num_pages": 1,
-  "processing_ms": 9255,
+  "processing_ms": 8886,
   "timings_ms": {
-    "ingest": 2,
-    "preprocess": 8482,
-    "classify": 495,
-    "extract": 253,
-    "guardrails": 23
+    "ingest": 1,
+    "preprocess": 8145,
+    "classify": 484,
+    "extract": 219,
+    "guardrails": 36
   },
   "pages": [
     {
@@ -363,10 +363,10 @@
         "total_amount": {
           "value": "89,339.40",
           "normalized_value": "89339.40",
-          "confidence": 1.0,
+          "confidence": 0.9909,
           "status": "ok",
           "page": 1,
-          "evidence": "Total Amount: 89,339.40",
+          "evidence": "Total Amount: ₹89,339.40",
           "bbox": [
             0.8267,
             0.5415,
@@ -376,8 +376,8 @@
           "source": "schema",
           "checks": {
             "value_score": 1.0,
-            "grounding": 1.0,
-            "evidence_score": 1.0,
+            "grounding": 0.9772,
+            "evidence_score": 0.9545,
             "value_grounded": true,
             "format_valid": true,
             "label_consistent": true,
@@ -387,10 +387,10 @@
         "amount_due": {
           "value": "89,339.40",
           "normalized_value": "89339.40",
-          "confidence": 1.0,
+          "confidence": 0.99,
           "status": "ok",
           "page": 1,
-          "evidence": "Amount Due: 89,339.40",
+          "evidence": "Amount Due: ₹89,339.40",
           "bbox": [
             0.8267,
             0.5415,
@@ -400,8 +400,8 @@
           "source": "schema",
           "checks": {
             "value_score": 1.0,
-            "grounding": 1.0,
-            "evidence_score": 1.0,
+            "grounding": 0.975,
+            "evidence_score": 0.95,
             "value_grounded": true,
             "format_valid": true,
             "label_consistent": true,
@@ -558,9 +558,13 @@
             "hsn_sac_code": "7307",
             "quantity": "9",
             "unit": "NOS",
-            "unit_price": "320.00",
+            "unit_price": "₹320.00",
             "tax_rate": "18%",
-            "amount": "2,880.00"
+            "amount": "₹2,880.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -573,9 +577,13 @@
             "hsn_sac_code": "8501",
             "quantity": "9",
             "unit": "PCS",
-            "unit_price": "4,250.00",
+            "unit_price": "₹4,250.00",
             "tax_rate": "18%",
-            "amount": "38,250.00"
+            "amount": "₹38,250.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -588,9 +596,13 @@
             "hsn_sac_code": "8544",
             "quantity": "18",
             "unit": "ROLL",
-            "unit_price": "1,420.00",
+            "unit_price": "₹1,420.00",
             "tax_rate": "18%",
-            "amount": "25,560.00"
+            "amount": "₹25,560.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -603,9 +615,13 @@
             "hsn_sac_code": "4821",
             "quantity": "18",
             "unit": "BOX",
-            "unit_price": "480.00",
+            "unit_price": "₹480.00",
             "tax_rate": "18%",
-            "amount": "8,640.00"
+            "amount": "₹8,640.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

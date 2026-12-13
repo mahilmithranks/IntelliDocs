@@ -1,0 +1,95 @@
+{
+  "file": "ml_inv_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV-2026-4176",
+        "invoice_date": "2026-03-22",
+        "due_date": "2026-04-06",
+        "vendor_name": "George and Sons",
+        "vendor_address": "51409 Kaitlyn Light, Brownbury 14486",
+        "vendor_tax_id": "DE280892629",
+        "buyer_name": "Grant, Hooper and Maynard",
+        "buyer_address": "1430 Lynch Stream, Port Jeremy 51298",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "938.35",
+        "tax_total": "93.83",
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": "1032.18",
+        "amount_due": null,
+        "payment_terms": "Net 15 Days",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": null,
+        "total_amount": 1,
+        "amount_due": null,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {},
+      "line_items": [
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "quantity": "2",
+          "unit_price": "17.75",
+          "amount": "35.50",
+          "unit": "ROLL",
+          "tax_rate": "10%"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "12",
+          "unit_price": "6.00",
+          "amount": "72.00",
+          "unit": "BOX",
+          "tax_rate": "10%"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "9",
+          "unit_price": "27.38",
+          "amount": "246.42",
+          "unit": "PCS",
+          "tax_rate": "10%"
+        },
+        {
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "11",
+          "unit_price": "53.13",
+          "amount": "584.43",
+          "unit": "PCS",
+          "tax_rate": "10%"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

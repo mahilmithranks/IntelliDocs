@@ -1,14 +1,14 @@
 {
-  "request_id": "2649583655f2",
+  "request_id": "933a43f26882",
   "filename": "po_clean_01.pdf",
   "num_pages": 1,
-  "processing_ms": 598,
+  "processing_ms": 440,
   "timings_ms": {
-    "ingest": 5,
+    "ingest": 6,
     "preprocess": 0,
-    "classify": 310,
-    "extract": 251,
-    "guardrails": 32
+    "classify": 194,
+    "extract": 197,
+    "guardrails": 43
   },
   "pages": [
     {
@@ -24,7 +24,7 @@
     {
       "document_index": 0,
       "document_type": "purchase_order",
-      "type_confidence": 0.8922,
+      "type_confidence": 0.8932,
       "pages": [
         1
       ],
@@ -130,7 +130,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Williams Inc",
+          "evidence": "Supplier / Vendor:\nWilliams Inc",
           "bbox": [
             0.0762,
             0.266,
@@ -144,6 +144,7 @@
             "evidence_score": 1.0,
             "value_grounded": true,
             "format_valid": true,
+            "label_consistent": true,
             "arithmetic_passed": true
           }
         },
@@ -503,6 +504,10 @@
             "uom": "SET",
             "unit_price": "₹6,200.00",
             "amount": "₹37,200.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -517,6 +522,10 @@
             "uom": "SET",
             "unit_price": "₹1,850.00",
             "amount": "₹12,950.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -531,6 +540,10 @@
             "uom": "PCS",
             "unit_price": "₹2,750.00",
             "amount": "₹52,250.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -545,6 +558,10 @@
             "uom": "PCS",
             "unit_price": "₹4,250.00",
             "amount": "₹51,000.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

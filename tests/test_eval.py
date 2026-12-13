@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
-from typing import Any, List
+from typing import Any
 
 import pytest
 
@@ -389,15 +389,16 @@ def test_run_evaluation_custom_dataset_and_preserved_prose(
 
 
 def test_docs_headline_numbers_match_results_json() -> None:
-    """Verify README.md and docs/EVALUATION_REPORT.md dev, holdout, and final metrics match JSON."""
+    """Verify README.md and docs/EVALUATION_REPORT.md dev, holdout, test_final, and test_final2 metrics match JSON."""
     import re
 
     readme_txt = Path("README.md").read_text(encoding="utf-8")
     report_txt = Path("docs/EVALUATION_REPORT.md").read_text(encoding="utf-8")
 
     dev = json.loads(Path("eval/results/results.json").read_text(encoding="utf-8"))
-    holdout = json.loads(Path("eval/results/holdout_results.json").read_text(encoding="utf-8"))
+    holdout = json.loads(Path("eval/results/holdout_phase11.json").read_text(encoding="utf-8"))
     final = json.loads(Path("eval/results/test_final_results.json").read_text(encoding="utf-8"))
+    final2 = json.loads(Path("eval/results/test_final2_results.json").read_text(encoding="utf-8"))
 
     def _pct(val: float) -> str:
         return f"{val * 100:.2f}%"
@@ -442,10 +443,16 @@ def test_docs_headline_numbers_match_results_json() -> None:
     overall_row = _extract_table_row(report_txt, "| **overall** |")
     assert f"{lat['mean_s_per_doc']:.3f}" in overall_row
 
-    # 2. Check all 3 datasets (dev, holdout, final) in README.md and docs/EVALUATION_REPORT.md Cross-Dataset Summary
-    cross_section = report_txt.split("## Cross-Dataset Summary", 1)[1].split("## Phase 8 Before vs After", 1)[0]
+    # 2. Check all 4 datasets (dev, holdout, test_final, test_final2) in README.md and docs/EVALUATION_REPORT.md Cross-Dataset Summary
+    cross_section = report_txt.split("## Cross-Dataset Summary", 1)[1].split("### Multiline Table Regression Suites", 1)[0]
 
-    for col_idx, (ds_name, ds) in enumerate([("dev", dev), ("holdout", holdout), ("final", final)], start=1):
+    dataset_rows = [
+        ("dev", "**Dev** (`eval/", dev),
+        ("holdout", "**Hold-out** (`eval/", holdout),
+        ("test_final", "Final unseen set before Phase 11 fixes", final),
+        ("test_final2", "Final unseen set after Phase 11", final2),
+    ]
+    for ds_name, row_marker, ds in dataset_rows:
         d_cs = ds["classification_and_splitting"]
         d_f = ds["fields"]
         d_li = ds["line_items"]
@@ -454,38 +461,23 @@ def test_docs_headline_numbers_match_results_json() -> None:
         d_gr = ds["guardrails_and_calibration"]
         d_lat = ds["latency"]["overall"]
 
-        readme_expected = [
-            ("Document-type accuracy", f"{_pct(d_cs['document_type_accuracy'])} ({d_cs['document_type_correct']}/{d_cs['document_count_gt']})"),
-            ("Page classification accuracy", f"{_pct(d_cs['page_classification_accuracy'])} ({d_cs['page_classification_correct']}/{d_cs['page_count_gt']})"),
-            ("Document split accuracy (all / mixed)", f"{_pct(d_cs['document_split_accuracy'])} / {_pct(d_cs['mixed_split_accuracy'])} ({d_cs['document_split_correct']}/{d_cs['pdfs_total']}; {d_cs['mixed_split_correct']}/{d_cs['mixed_pdfs_total']})"),
-            ("Field accuracy (all slots incl. nulls)", f"{_pct(d_f['accuracy_overall'])} ({d_f['overall_correct_slots']}/{d_f['overall_slots']})"),
-            ("Field Precision / Recall / F1", f"{_pct(d_f['precision'])} / {_pct(d_f['recall'])} / {_pct(d_f['f1'])}"),
-            ("Abstention accuracy / Hallucination rate", f"{_pct(d_f['abstention_accuracy'])} / {_pct(d_f['hallucination_rate'])} ({d_f['abstention_count']}/{d_f['gt_null_total']})"),
-            ("Line-item row F1", f"{_pct(d_li['f1'])} ({d_li['matched_rows']}/{d_li['gt_rows']})"),
-            ("Line-item cell accuracy", f"{_pct(d_li['cell_accuracy'])} ({d_li['cell_correct']}/{d_li['cell_total']})"),
-            ("Discovery P / R / F1", f"{_pct(d_dc['precision'])} / {_pct(d_dc['recall'])} / {_pct(d_dc['f1'])} ({d_dc['tp']}/{d_dc['gt_count']})"),
-            ("Page-citation accuracy", f"{_pct(d_pg['accuracy'])} ({d_pg['correct']}/{d_pg['total_evaluated']})"),
-            ("`needs_review` precision / recall", f"{_pct(d_gr['needs_review_precision'])} / {_pct(d_gr['needs_review_recall'])}"),
-            ("Mean latency (s/doc)", f"{d_lat['mean_s_per_doc']:.3f}s"),
+        expected_cells = [
+            f"{_pct(d_cs['document_type_accuracy'])} ({d_cs['document_type_correct']}/{d_cs['document_count_gt']})",
+            f"{_pct(d_cs['page_classification_accuracy'])} ({d_cs['page_classification_correct']}/{d_cs['page_count_gt']})",
+            f"{_pct(d_cs['document_split_accuracy'])} / {_pct(d_cs['mixed_split_accuracy'])} ({d_cs['document_split_correct']}/{d_cs['pdfs_total']}; {d_cs['mixed_split_correct']}/{d_cs['mixed_pdfs_total']})",
+            f"{_pct(d_f['accuracy_overall'])} ({d_f['overall_correct_slots']}/{d_f['overall_slots']})",
+            f"{_pct(d_f['precision'])} / {_pct(d_f['recall'])} / {_pct(d_f['f1'])}",
+            f"{_pct(d_f['abstention_accuracy'])} / {_pct(d_f['hallucination_rate'])} ({d_f['abstention_count']}/{d_f['gt_null_total']})",
+            f"{_pct(d_li['f1'])} ({d_li['matched_rows']}/{d_li['gt_rows']})",
+            f"{_pct(d_li['cell_accuracy'])} ({d_li['cell_correct']}/{d_li['cell_total']})",
+            f"{_pct(d_dc['precision'])} / {_pct(d_dc['recall'])} / {_pct(d_dc['f1'])}",
+            f"{_pct(d_pg['accuracy'])} ({d_pg['correct']}/{d_pg['total_evaluated']})",
+            f"`{d_gr['wrong_but_ok_count']}/{d_gr['ok_nonnull_count']}`",
+            f"{_pct(d_gr['needs_review_precision'])} / {_pct(d_gr['needs_review_recall'])}",
+            f"{d_lat['mean_s_per_doc']:.3f}s",
         ]
-        for metric_lbl, exp in readme_expected:
-            cells = _split_cells(_extract_table_row(readme_txt, metric_lbl))
-            assert exp in cells[col_idx], f"README {ds_name} mismatch for {metric_lbl}: expected {exp!r} in {cells[col_idx]!r}"
 
-        cross_expected = [
-            ("| Document-type accuracy |", f"{_pct(d_cs['document_type_accuracy'])} ({d_cs['document_type_correct']}/{d_cs['document_count_gt']})"),
-            ("| Page classification accuracy |", f"{_pct(d_cs['page_classification_accuracy'])} ({d_cs['page_classification_correct']}/{d_cs['page_count_gt']})"),
-            ("| Split accuracy (all / mixed) |", f"{_pct(d_cs['document_split_accuracy'])} / {_pct(d_cs['mixed_split_accuracy'])}"),
-            ("| Field accuracy (all slots) |", f"{_pct(d_f['accuracy_overall'])} ({d_f['overall_correct_slots']}/{d_f['overall_slots']})"),
-            ("| Field Precision / Recall / F1 |", f"{_pct(d_f['precision'])} / {_pct(d_f['recall'])} / {_pct(d_f['f1'])}"),
-            ("| Abstention / Hallucination |", f"{_pct(d_f['abstention_accuracy'])} / {_pct(d_f['hallucination_rate'])} ({d_f['abstention_count']}/{d_f['gt_null_total']})"),
-            ("| Line-item row P / R / F1 |", f"{_pct(d_li['f1'])} ({d_li['matched_rows']}/{d_li['gt_rows']}"),
-            ("| Line-item cell accuracy |", f"{_pct(d_li['cell_accuracy'])} ({d_li['cell_correct']}/{d_li['cell_total']})"),
-            ("| Discovery P / R / F1 |", f"{_pct(d_dc['precision'])} / {_pct(d_dc['recall'])} / {_pct(d_dc['f1'])}"),
-            ("| Page-citation accuracy |", f"{_pct(d_pg['accuracy'])} ({d_pg['correct']}/{d_pg['total_evaluated']})"),
-            ("| `needs_review` P / R |", f"{_pct(d_gr['needs_review_precision'])} / {_pct(d_gr['needs_review_recall'])}"),
-            ("| Mean latency (s/doc", f"{d_lat['mean_s_per_doc']:.3f}s"),
-        ]
-        for metric_lbl, exp in cross_expected:
-            cells = _split_cells(_extract_table_row(cross_section, metric_lbl))
-            assert exp in cells[col_idx], f"EVALUATION_REPORT Cross-Dataset {ds_name} mismatch for {metric_lbl}: expected {exp!r} in {cells[col_idx]!r}"
+        for doc_name, txt in [("README.md", readme_txt), ("EVALUATION_REPORT.md", cross_section)]:
+            cells = _split_cells(_extract_table_row(txt, row_marker))
+            for idx, exp in enumerate(expected_cells, start=1):
+                assert exp in cells[idx], f"{doc_name} {ds_name} col {idx} mismatch: expected {exp!r} in {cells[idx]!r}"

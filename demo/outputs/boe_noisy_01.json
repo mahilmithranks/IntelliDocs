@@ -1,13 +1,13 @@
 {
-  "request_id": "050d4bdc1381",
+  "request_id": "8220017091bd",
   "filename": "boe_noisy_01.pdf",
   "num_pages": 1,
-  "processing_ms": 16576,
+  "processing_ms": 15798,
   "timings_ms": {
-    "ingest": 2,
-    "preprocess": 15715,
-    "classify": 554,
-    "extract": 294,
+    "ingest": 3,
+    "preprocess": 15162,
+    "classify": 400,
+    "extract": 222,
     "guardrails": 11
   },
   "pages": [

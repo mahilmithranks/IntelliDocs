@@ -1,14 +1,14 @@
 {
-  "request_id": "25106e71a805",
+  "request_id": "ce1fa58bdbd0",
   "filename": "inv_clean_01.pdf",
   "num_pages": 1,
-  "processing_ms": 495,
+  "processing_ms": 473,
   "timings_ms": {
-    "ingest": 9,
+    "ingest": 6,
     "preprocess": 0,
-    "classify": 227,
-    "extract": 218,
-    "guardrails": 41
+    "classify": 198,
+    "extract": 212,
+    "guardrails": 57
   },
   "pages": [
     {
@@ -24,7 +24,7 @@
     {
       "document_index": 0,
       "document_type": "invoice",
-      "type_confidence": 0.9246,
+      "type_confidence": 0.9286,
       "pages": [
         1
       ],
@@ -178,7 +178,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Richardson, Ruiz and Nguyen",
+          "evidence": "Billed To (Buyer):\nRichardson, Ruiz and Nguyen",
           "bbox": [
             0.0762,
             0.2546,
@@ -192,6 +192,7 @@
             "evidence_score": 1.0,
             "value_grounded": true,
             "format_valid": true,
+            "label_consistent": true,
             "arithmetic_passed": true
           }
         },
@@ -574,6 +575,10 @@
             "unit_price": "₹2,750.00",
             "tax_rate": "18%",
             "amount": "₹35,750.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -589,6 +594,10 @@
             "unit_price": "₹640.00",
             "tax_rate": "18%",
             "amount": "₹1,280.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -604,6 +613,10 @@
             "unit_price": "₹5,600.00",
             "tax_rate": "18%",
             "amount": "₹56,000.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
@@ -619,6 +632,10 @@
             "unit_price": "₹1,850.00",
             "tax_rate": "18%",
             "amount": "₹11,100.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

@@ -15,11 +15,36 @@ _BENIGN_SHARED_VALUE_PAIRS = {
     frozenset({"bill_to", "ship_to"}),
 }
 
+_PARTY_NAME_FIELDS = frozenset({
+    "vendor_name",
+    "buyer_name",
+    "supplier_name",
+    "drawer",
+    "drawee",
+    "payee",
+})
+
+_PARTY_ADDRESS_FIELDS = frozenset({
+    "vendor_address",
+    "buyer_address",
+    "supplier_address",
+    "bill_to",
+    "ship_to",
+})
+
+
+def _same_party_field_kind(k1: str, k2: str) -> bool:
+    """Return True if both fields are party names or both are party addresses."""
+    return (
+        (k1 in _PARTY_NAME_FIELDS and k2 in _PARTY_NAME_FIELDS)
+        or (k1 in _PARTY_ADDRESS_FIELDS and k2 in _PARTY_ADDRESS_FIELDS)
+    )
+
 
 def find_duplicate_evidence_or_bbox_pairs(
     fields: Dict[str, ExtractedField],
 ) -> list[Tuple[str, str, str]]:
-    """Detect distinct populated fields citing the same evidence span or narrow bbox."""
+    """Detect same-kind party fields citing the exact same evidence span or narrow bbox."""
     collisions: list[Tuple[str, str, str]] = []
     items = [
         (k, f)
@@ -32,6 +57,8 @@ def find_duplicate_evidence_or_bbox_pairs(
         ev1 = collapse_ws(f1.evidence or "")
         for j in range(i + 1, len(items)):
             k2, f2 = items[j]
+            if not _same_party_field_kind(k1, k2):
+                continue
             v2 = collapse_ws(str(f2.value))
             ev2 = collapse_ws(f2.evidence or "")
             if v1 == v2 and frozenset({k1, k2}) in _BENIGN_SHARED_VALUE_PAIRS:
@@ -44,7 +71,6 @@ def find_duplicate_evidence_or_bbox_pairs(
                 and f2.bbox is not None
                 and f1.bbox == f2.bbox
                 and (f1.bbox[2] - f1.bbox[0]) <= 0.45
-                and "currency" not in {k1, k2}
             )
             if same_ev or (same_bbox and v1 != v2):
                 kind = "evidence" if same_ev else "bbox"
@@ -119,9 +145,15 @@ def compute_needs_review(
     ):
         return True
     if any(
-        "line_items_rows_without_cells:" in w or "ambiguous_date" in w or "duplicate_citation:" in w
+        "line_items_rows_without_cells:" in w
+        or "line_item_row_inconsistent:" in w
+        or "line_items_fragmented:" in w
+        or "ambiguous_date" in w
+        or "duplicate_citation:" in w
         for w in doc.warnings
     ):
+        return True
+    if any(li.checks.get("row_cell_misaligned") is True for li in doc.line_items):
         return True
     if any(f.checks.get("ambiguous_date") is True for f in doc.fields.values()):
         return True

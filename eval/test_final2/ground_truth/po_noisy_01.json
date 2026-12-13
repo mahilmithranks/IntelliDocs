@@ -1,0 +1,104 @@
+{
+  "file": "po_noisy_01.pdf",
+  "condition": "noisy",
+  "documents": [
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "po_number": "PO-2026-6749",
+        "po_date": "2026-04-10",
+        "buyer_name": "Stewart, Allen and Stark",
+        "buyer_address": "28085 Kaitlyn Wells Apt. 743, North Destinystad 95382",
+        "supplier_name": "Lopez-Richardson",
+        "supplier_address": "4511 Young Stravenue Suite 461, Thompsonfort 27724",
+        "bill_to": "28085 Kaitlyn Wells Apt. 743, North Destinystad 95382",
+        "ship_to": "Warehouse 1, South Pamelabury Industrial Park",
+        "delivery_date": "2026-05-01",
+        "payment_terms": "Net 30 Days",
+        "incoterms": "DDP",
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "1879.32",
+        "tax_total": "150.35",
+        "total_amount": "2029.67",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 1,
+        "po_date": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "supplier_name": 1,
+        "supplier_address": 1,
+        "bill_to": 1,
+        "ship_to": 1,
+        "delivery_date": 1,
+        "payment_terms": 1,
+        "incoterms": 1,
+        "currency": 1,
+        "requisition_number": null,
+        "subtotal": 1,
+        "tax_total": 1,
+        "total_amount": 1,
+        "approved_by": null
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-ENG",
+        "project_code": "PRJ-339",
+        "buyer_contact": "Peter Martinez"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "5",
+          "uom": "UNIT",
+          "unit_price": "117.50",
+          "amount": "587.50"
+        },
+        {
+          "item_code": "ITM-110",
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "quantity": "4",
+          "uom": "ROLL",
+          "unit_price": "8.00",
+          "amount": "32.00"
+        },
+        {
+          "item_code": "ITM-102",
+          "description": "Stainless Steel Flange 50mm",
+          "quantity": "6",
+          "uom": "NOS",
+          "unit_price": "4.00",
+          "amount": "24.00"
+        },
+        {
+          "item_code": "ITM-108",
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "quantity": "14",
+          "uom": "PCS",
+          "unit_price": "27.38",
+          "amount": "383.32"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "11",
+          "uom": "SET",
+          "unit_price": "77.50",
+          "amount": "852.50"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

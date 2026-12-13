@@ -1,14 +1,14 @@
 {
-  "request_id": "cf9082000c9d",
+  "request_id": "471efc1736a0",
   "filename": "grn_noisy_01.pdf",
   "num_pages": 1,
-  "processing_ms": 15613,
+  "processing_ms": 15477,
   "timings_ms": {
-    "ingest": 1,
-    "preprocess": 14877,
-    "classify": 455,
-    "extract": 270,
-    "guardrails": 10
+    "ingest": 2,
+    "preprocess": 14671,
+    "classify": 572,
+    "extract": 218,
+    "guardrails": 13
   },
   "pages": [
     {
@@ -36,7 +36,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "GRN No.: GRN-2026-273",
+          "evidence": "GRN No.:        GRN-2026-273",
           "bbox": [
             0.2341,
             0.1015,
@@ -60,7 +60,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "GRN Date: 22/09/2026",
+          "evidence": "GRN Date:       22/09/2026",
           "bbox": [
             0.2348,
             0.118,
@@ -84,7 +84,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Against PO: PO-2026-5685",
+          "evidence": "Against PO:     PO-2026-5685",
           "bbox": [
             0.2348,
             0.1345,
@@ -108,7 +108,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Supplier: Sandoval, Jackson and Johnston",
+          "evidence": "Supplier:       Sandoval, Jackson and Johnston",
           "bbox": [
             0.2348,
             0.1505,
@@ -156,7 +156,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Delivery Note: DN-828",
+          "evidence": "Delivery Note:  DN-828",
           "bbox": [
             0.6754,
             0.1505,
@@ -180,7 +180,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Received By: Michael Miller",
+          "evidence": "Received By:    Michael Miller",
           "bbox": [
             0.6747,
             0.1005,
@@ -204,7 +204,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Warehouse: WH-Central Dock 2",
+          "evidence": "Warehouse:      WH-Central Dock 2",
           "bbox": [
             0.6747,
             0.1175,
@@ -239,7 +239,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Inspection: Passed",
+          "evidence": "Inspection:     Passed",
           "bbox": [
             0.674,
             0.1335,
@@ -289,7 +289,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Gate Entry No: GATE-8253",
+          "evidence": "Gate Entry No:  GATE-8253",
           "bbox": [
             0.6761,
             0.168,
@@ -311,7 +311,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Carrier Name: Martin Logistics",
+          "evidence": "Carrier Name:   Martin Logistics",
           "bbox": [
             0.6747,
             0.1835,
@@ -333,7 +333,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "Shift Code: SHIFT-C",
+          "evidence": "Shift Code:     SHIFT-C",
           "bbox": [
             0.6747,
             0.2005,
@@ -355,7 +355,7 @@
           "row": 1,
           "page": 1,
           "confidence": 1.0,
-          "evidence": "ITM-110 Heavy Duty Pallet Wrapping Film ROLL 7 7 6 1 1 damaged seal",
+          "evidence": "ITM-110   Heavy Duty Pallet Wrapping Film   ROLL   7   7   6   1   1 damaged seal",
           "cells": {
             "item_code": "ITM-110",
             "description": "Heavy Duty Pallet Wrapping Film",
@@ -365,13 +365,17 @@
             "accepted_quantity": "6",
             "rejected_quantity": "1",
             "remarks": "1 damaged seal"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 2,
           "page": 1,
           "confidence": 1.0,
-          "evidence": "ITM-105 Shielded Power Cable 4-Core (50m) ROLL 5 4 4 0 OK",
+          "evidence": "ITM-105   Shielded Power Cable 4-Core (50m) ROLL   5   4   4   0   OK",
           "cells": {
             "item_code": "ITM-105",
             "description": "Shielded Power Cable 4-Core (50m)",
@@ -381,13 +385,17 @@
             "accepted_quantity": "4",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 3,
           "page": 1,
           "confidence": 1.0,
-          "evidence": "ITM-108 Pneumatic Actuator Cylinder 63mm PCS 9 9 9 0 OK",
+          "evidence": "ITM-108   Pneumatic Actuator Cylinder 63mm  PCS    9   9   9   0   OK",
           "cells": {
             "item_code": "ITM-108",
             "description": "Pneumatic Actuator Cylinder 63mm",
@@ -397,13 +405,17 @@
             "accepted_quantity": "9",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 4,
           "page": 1,
           "confidence": 1.0,
-          "evidence": "ITM-101 Industrial Servo Motor 2kW PCS 12 12 12 0 OK",
+          "evidence": "ITM-101   Industrial Servo Motor 2kW        PCS   12  12  12   0   OK",
           "cells": {
             "item_code": "ITM-101",
             "description": "Industrial Servo Motor 2kW",
@@ -413,6 +425,10 @@
             "accepted_quantity": "12",
             "rejected_quantity": "0",
             "remarks": "OK"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],

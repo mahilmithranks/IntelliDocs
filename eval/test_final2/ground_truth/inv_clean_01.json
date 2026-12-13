@@ -1,0 +1,104 @@
+{
+  "file": "inv_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1
+      ],
+      "fields": {
+        "invoice_number": "INV/25-7972",
+        "invoice_date": "2026-04-14",
+        "due_date": "2026-05-14",
+        "vendor_name": "Grant, Petersen and Barnes",
+        "vendor_address": "18132 Edward Fords Apt. 009, Rachelfort 88304",
+        "vendor_tax_id": "27CZXEY1205K8Z4",
+        "buyer_name": "Foley Group",
+        "buyer_address": "400 Hendrix Stravenue, South Robert 92762",
+        "buyer_tax_id": "19CFDQH7038E8Z0",
+        "po_reference": "PO-2026-830",
+        "currency": "INR",
+        "subtotal": "237480.00",
+        "tax_total": "42746.40",
+        "discount_total": null,
+        "shipping_charges": "450.00",
+        "total_amount": "280676.40",
+        "amount_due": "280676.40",
+        "payment_terms": "Net 15 Days",
+        "bank_details": "HDFC Bank, A/C 7868156214, IFSC HDFC0000619"
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": 1,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": 1,
+        "po_reference": 1,
+        "currency": 1,
+        "subtotal": 1,
+        "tax_total": 1,
+        "discount_total": null,
+        "shipping_charges": 1,
+        "total_amount": 1,
+        "amount_due": 1,
+        "payment_terms": 1,
+        "bank_details": 1
+      },
+      "discovered_fields": {
+        "salesperson": "Deanna Banks",
+        "project_code": "PRJ-590",
+        "customer_ref": "CUST-4192",
+        "e_way_bill_no": "EWB-77114075"
+      },
+      "line_items": [
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": "8412",
+          "quantity": "16",
+          "unit": "PCS",
+          "unit_price": "2190.00",
+          "tax_rate": "18%",
+          "amount": "35040.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": "8537",
+          "quantity": "17",
+          "unit": "NOS",
+          "unit_price": "5600.00",
+          "tax_rate": "18%",
+          "amount": "95200.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": "8504",
+          "quantity": "11",
+          "unit": "UNIT",
+          "unit_price": "9400.00",
+          "tax_rate": "18%",
+          "amount": "103400.00"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": "4821",
+          "quantity": "8",
+          "unit": "BOX",
+          "unit_price": "480.00",
+          "tax_rate": "18%",
+          "amount": "3840.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

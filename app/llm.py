@@ -8,6 +8,7 @@ import json
 import logging
 from pathlib import Path
 import re
+import time
 from typing import Any, Dict, List, Optional, Sequence, Type, TypeVar, Union
 
 from diskcache import Cache
@@ -15,12 +16,6 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from pydantic import BaseModel, ValidationError
-from tenacity import (
-    retry,
-    retry_if_exception,
-    stop_after_attempt,
-    wait_exponential,
-)
 
 from app.config import Settings, get_settings
 from app.models import (
@@ -176,6 +171,7 @@ class GeminiClient(LLMClient):
         )
         # Never log or store the key outside the SDK client
         self._client = genai.Client(api_key=cfg.gemini_api_key)
+        self._max_retry_backoff_s = max(0.0, float(cfg.max_retry_backoff_s))
 
     def _to_sdk_contents(self, parts: Sequence[PromptPart]) -> List[genai_types.Part]:
         """Convert prompt parts into google-genai SDK Part objects."""
@@ -189,31 +185,63 @@ class GeminiClient(LLMClient):
                 sdk_parts.append(genai_types.Part.from_text(text=str(p)))
         return sdk_parts
 
-    @retry(
-        retry=retry_if_exception(_is_retryable_api_error),
-        wait=wait_exponential(multiplier=1, min=2, max=20),
-        stop=stop_after_attempt(5),
-        reraise=True,
-    )
     def _invoke_with_backoff(
         self,
         system: str,
         contents: List[genai_types.Part],
         response_model: Type[BaseModel],
     ) -> str:
-        """Call Gemini generate_content with exponential backoff on 429/5xx errors."""
+        """Call Gemini generate_content with capped exponential backoff and INFO retry logs."""
         config = genai_types.GenerateContentConfig(
             system_instruction=system,
             temperature=0.0,
             response_mime_type="application/json",
             response_schema=response_model,
         )
-        resp = self._client.models.generate_content(
-            model=self.model_name,
-            contents=contents,
-            config=config,
-        )
-        return resp.text or ""
+        max_attempts = 5
+        total_backoff_s = 0.0
+        for attempt in range(max_attempts):
+            try:
+                resp = self._client.models.generate_content(
+                    model=self.model_name,
+                    contents=contents,
+                    config=config,
+                )
+                return resp.text or ""
+            except Exception as exc:
+                if not _is_retryable_api_error(exc):
+                    raise
+                if attempt >= max_attempts - 1:
+                    logger.info(
+                        "Gemini retry exhausted after %d attempts (%s): %s",
+                        max_attempts,
+                        type(exc).__name__,
+                        str(exc)[:160],
+                    )
+                    raise
+                remaining_budget = self._max_retry_backoff_s - total_backoff_s
+                if remaining_budget <= 0:
+                    logger.info(
+                        "Gemini retry backoff cap (%.1fs) reached on %s; failing fast.",
+                        self._max_retry_backoff_s,
+                        type(exc).__name__,
+                    )
+                    raise
+                raw_wait = min(20.0, float(2 ** (attempt + 1)))
+                sleep_s = min(raw_wait, remaining_budget)
+                total_backoff_s += sleep_s
+                logger.info(
+                    "Gemini retry attempt %d/%d after %.1fs backoff (total %.1fs/%.1fs) due to %s: %s",
+                    attempt + 1,
+                    max_attempts,
+                    sleep_s,
+                    total_backoff_s,
+                    self._max_retry_backoff_s,
+                    type(exc).__name__,
+                    str(exc)[:160],
+                )
+                time.sleep(sleep_s)
+        return ""
 
     def _call_uncached(
         self,

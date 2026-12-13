@@ -1,0 +1,336 @@
+{
+  "file": "mixed_clean_01.pdf",
+  "condition": "clean",
+  "documents": [
+    {
+      "document_type": "invoice",
+      "pages": [
+        1,
+        2
+      ],
+      "fields": {
+        "invoice_number": "INV-14134",
+        "invoice_date": "2026-03-12",
+        "due_date": null,
+        "vendor_name": "Flowers, Dunlap and Farley",
+        "vendor_address": "6630 Jeffrey Neck, Valdezstad 77236",
+        "vendor_tax_id": "DE337282463",
+        "buyer_name": "Anderson Group",
+        "buyer_address": "94742 Wolf Ferry Apt. 942, Jonesmouth 84425",
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": "EUR",
+        "subtotal": "2396.13",
+        "tax_total": "239.62",
+        "discount_total": "25.00",
+        "shipping_charges": null,
+        "total_amount": "2610.75",
+        "amount_due": "2610.75",
+        "payment_terms": "Immediate on Receipt",
+        "bank_details": null
+      },
+      "field_pages": {
+        "invoice_number": 1,
+        "invoice_date": 1,
+        "due_date": null,
+        "vendor_name": 1,
+        "vendor_address": 1,
+        "vendor_tax_id": 1,
+        "buyer_name": 1,
+        "buyer_address": 1,
+        "buyer_tax_id": null,
+        "po_reference": null,
+        "currency": 1,
+        "subtotal": 2,
+        "tax_total": 2,
+        "discount_total": 2,
+        "shipping_charges": null,
+        "total_amount": 2,
+        "amount_due": 2,
+        "payment_terms": 1,
+        "bank_details": null
+      },
+      "discovered_fields": {
+        "salesperson": "Thomas Weiss",
+        "project_code": "PRJ-994",
+        "customer_ref": "CUST-9347"
+      },
+      "line_items": [
+        {
+          "description": "Stainless Steel Flange 50mm",
+          "hsn_sac_code": null,
+          "quantity": "17",
+          "unit": "NOS",
+          "unit_price": "4.00",
+          "tax_rate": "10%",
+          "amount": "68.00"
+        },
+        {
+          "description": "VFD Drive 5.5HP Three Phase",
+          "hsn_sac_code": null,
+          "quantity": "3",
+          "unit": "UNIT",
+          "unit_price": "117.50",
+          "tax_rate": "10%",
+          "amount": "352.50"
+        },
+        {
+          "description": "Heavy Duty Pallet Wrapping Film",
+          "hsn_sac_code": null,
+          "quantity": "7",
+          "unit": "ROLL",
+          "unit_price": "8.00",
+          "tax_rate": "10%",
+          "amount": "56.00"
+        },
+        {
+          "description": "PLC I/O Expansion Module",
+          "hsn_sac_code": null,
+          "quantity": "6",
+          "unit": "NOS",
+          "unit_price": "70.00",
+          "tax_rate": "10%",
+          "amount": "420.00"
+        },
+        {
+          "description": "Optical Proximity Sensor M18",
+          "hsn_sac_code": null,
+          "quantity": "10",
+          "unit": "PCS",
+          "unit_price": "11.13",
+          "tax_rate": "10%",
+          "amount": "111.30"
+        },
+        {
+          "description": "Safety Light Curtain Pair",
+          "hsn_sac_code": null,
+          "quantity": "7",
+          "unit": "SET",
+          "unit_price": "77.50",
+          "tax_rate": "10%",
+          "amount": "542.50"
+        },
+        {
+          "description": "Shielded Power Cable 4-Core (50m)",
+          "hsn_sac_code": null,
+          "quantity": "17",
+          "unit": "ROLL",
+          "unit_price": "17.75",
+          "tax_rate": "10%",
+          "amount": "301.75"
+        },
+        {
+          "description": "Hydraulic Control Valve HV-40",
+          "hsn_sac_code": null,
+          "quantity": "4",
+          "unit": "PCS",
+          "unit_price": "34.38",
+          "tax_rate": "10%",
+          "amount": "137.52"
+        },
+        {
+          "description": "Pneumatic Actuator Cylinder 63mm",
+          "hsn_sac_code": null,
+          "quantity": "12",
+          "unit": "PCS",
+          "unit_price": "27.38",
+          "tax_rate": "10%",
+          "amount": "328.56"
+        },
+        {
+          "description": "Thermal Transfer Barcode Labels",
+          "hsn_sac_code": null,
+          "quantity": "13",
+          "unit": "BOX",
+          "unit_price": "6.00",
+          "tax_rate": "10%",
+          "amount": "78.00"
+        }
+      ],
+      "line_item_pages": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "document_type": "purchase_order",
+      "pages": [
+        3
+      ],
+      "fields": {
+        "po_number": "PO-2026-8610",
+        "po_date": "2026-09-23",
+        "buyer_name": "Walter, Fisher and Cardenas",
+        "buyer_address": "1409 Sara Spur, Thomasborough 90197",
+        "supplier_name": "Stevens Inc",
+        "supplier_address": "670 Russell Ford Suite 079, South Reneemouth 68028",
+        "bill_to": "1409 Sara Spur, Thomasborough 90197",
+        "ship_to": "Warehouse 1, Amandafort Industrial Park",
+        "delivery_date": "2026-10-10",
+        "payment_terms": "Net 30 Days",
+        "incoterms": "CIF",
+        "currency": "USD",
+        "requisition_number": null,
+        "subtotal": "3622.47",
+        "tax_total": "289.80",
+        "total_amount": "3912.27",
+        "approved_by": null
+      },
+      "field_pages": {
+        "po_number": 3,
+        "po_date": 3,
+        "buyer_name": 3,
+        "buyer_address": 3,
+        "supplier_name": 3,
+        "supplier_address": 3,
+        "bill_to": 3,
+        "ship_to": 3,
+        "delivery_date": 3,
+        "payment_terms": 3,
+        "incoterms": 3,
+        "currency": 3,
+        "requisition_number": null,
+        "subtotal": 3,
+        "tax_total": 3,
+        "total_amount": 3,
+        "approved_by": null
+      },
+      "discovered_fields": {
+        "department_code": "DEPT-LOG",
+        "project_code": "PRJ-585",
+        "buyer_contact": "Maria Jones"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-111",
+          "description": "VFD Drive 5.5HP Three Phase",
+          "quantity": "11",
+          "uom": "UNIT",
+          "unit_price": "117.50",
+          "amount": "1292.50"
+        },
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "quantity": "15",
+          "uom": "PCS",
+          "unit_price": "53.13",
+          "amount": "796.95"
+        },
+        {
+          "item_code": "ITM-112",
+          "description": "Safety Light Curtain Pair",
+          "quantity": "17",
+          "uom": "SET",
+          "unit_price": "77.50",
+          "amount": "1317.50"
+        },
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "quantity": "4",
+          "uom": "PCS",
+          "unit_price": "34.38",
+          "amount": "137.52"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "quantity": "13",
+          "uom": "BOX",
+          "unit_price": "6.00",
+          "amount": "78.00"
+        }
+      ],
+      "line_item_pages": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "document_type": "grn",
+      "pages": [
+        4
+      ],
+      "fields": {
+        "grn_number": "GRN-2026-555",
+        "grn_date": "2026-07-25",
+        "po_reference": "PO-2026-1898",
+        "supplier_name": "Miles-Lopez",
+        "supplier_invoice_number": "SINV-8200",
+        "delivery_note_number": "DN-966",
+        "received_by": "Dr. Frank Solis",
+        "warehouse_location": "WH-West Dock 4",
+        "vehicle_number": "MH-12-AB-9440",
+        "inspection_status": "Passed with minor remarks",
+        "remarks": "All cartons intact on arrival"
+      },
+      "field_pages": {
+        "grn_number": 4,
+        "grn_date": 4,
+        "po_reference": 4,
+        "supplier_name": 4,
+        "supplier_invoice_number": 4,
+        "delivery_note_number": 4,
+        "received_by": 4,
+        "warehouse_location": 4,
+        "vehicle_number": 4,
+        "inspection_status": 4,
+        "remarks": 4
+      },
+      "discovered_fields": {
+        "gate_entry_no": "GATE-8653",
+        "carrier_name": "Howard Logistics",
+        "shift_code": "SHIFT-B"
+      },
+      "line_items": [
+        {
+          "item_code": "ITM-101",
+          "description": "Industrial Servo Motor 2kW",
+          "ordered_quantity": "11",
+          "received_quantity": "11",
+          "accepted_quantity": "10",
+          "rejected_quantity": "1",
+          "uom": "PCS",
+          "remarks": "1 damaged..."
+        },
+        {
+          "item_code": "ITM-104",
+          "description": "Hydraulic Control Valve HV-40",
+          "ordered_quantity": "15",
+          "received_quantity": "14",
+          "accepted_quantity": "14",
+          "rejected_quantity": "0",
+          "uom": "PCS",
+          "remarks": "OK"
+        },
+        {
+          "item_code": "ITM-107",
+          "description": "Thermal Transfer Barcode Labels",
+          "ordered_quantity": "24",
+          "received_quantity": "24",
+          "accepted_quantity": "24",
+          "rejected_quantity": "0",
+          "uom": "BOX",
+          "remarks": "OK"
+        }
+      ],
+      "line_item_pages": [
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

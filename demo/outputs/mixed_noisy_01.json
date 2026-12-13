@@ -1,14 +1,14 @@
 {
-  "request_id": "be2b739594f7",
+  "request_id": "811d4d472ba7",
   "filename": "mixed_noisy_01.pdf",
   "num_pages": 5,
-  "processing_ms": 56900,
+  "processing_ms": 55064,
   "timings_ms": {
     "ingest": 6,
-    "preprocess": 54557,
-    "classify": 1378,
-    "extract": 901,
-    "guardrails": 58
+    "preprocess": 52895,
+    "classify": 1364,
+    "extract": 697,
+    "guardrails": 99
   },
   "pages": [
     {
@@ -125,7 +125,7 @@
         "vendor_name": {
           "value": "Howard, Allen and Edwards",
           "normalized_value": "Howard, Allen and Edwards",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 1,
           "evidence": "Howard, Allen and Edwards",
@@ -148,7 +148,7 @@
         "vendor_address": {
           "value": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
           "normalized_value": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 1,
           "evidence": "926 Carlson Viaduct Apt. 528, Port Jennifer 71223",
@@ -171,7 +171,7 @@
         "vendor_tax_id": {
           "value": "27IYOXQ5564N3ZX",
           "normalized_value": "27IYOXQ5564N3ZX",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 1,
           "evidence": "GSTIN: 27IYOXQ5564N3ZX",
@@ -195,7 +195,7 @@
         "buyer_name": {
           "value": "Winters and Sons",
           "normalized_value": "Winters and Sons",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 1,
           "evidence": "Winters and Sons",
@@ -218,7 +218,7 @@
         "buyer_address": {
           "value": "78916 Lewis Gateway, Kennedyville 86818",
           "normalized_value": "78916 Lewis Gateway, Kennedyville 86818",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 1,
           "evidence": "78916 Lewis Gateway, Kennedyville 86818",
@@ -241,7 +241,7 @@
         "buyer_tax_id": {
           "value": "29RNFTJ2469F8Z7",
           "normalized_value": "29RNFTJ2469F8Z7",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 1,
           "evidence": "Buyer GSTIN: 29RNFTJ2469F8Z7",
@@ -423,7 +423,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 2,
-          "evidence": "AmountDue: 4,17,226.00",
+          "evidence": "Amount Due: 4,17,226.00",
           "bbox": [
             0.8069,
             0.314,
@@ -447,7 +447,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "PaymentTerms: Net 15 Days",
+          "evidence": "Payment Terms: Net 15 Days",
           "bbox": [
             0.6733,
             0.157,
@@ -468,7 +468,7 @@
         "bank_details": {
           "value": "HDFC Bank, A/C 6354753650, IFSC HDFC0000376",
           "normalized_value": "HDFC Bank, A/C 6354753650, IFSC HDFC0000376",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 2,
           "evidence": "Bank Details: HDFC Bank, A/C 6354753650, IFSC HDFC0000376",
@@ -541,7 +541,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 1,
-          "evidence": "CustomerRef: CUST-6767",
+          "evidence": "Customer Ref: CUST-6767",
           "bbox": [
             0.6748,
             0.224,
@@ -584,8 +584,8 @@
         {
           "row": 1,
           "page": 1,
-          "confidence": 0.9668,
-          "evidence": "Shielded Power Cable 4-Core (50m) 8544 18 ROLL ₹1,420.00 18% ₹25,560.00",
+          "confidence": 1.0,
+          "evidence": "Shielded Power Cable 4-Core (50m) 8544 18 ROLL 1,420.00 18% 25,560.00",
           "cells": {
             "description": "Shielded Power Cable 4-Core (50m)",
             "hsn_sac_code": "8544",
@@ -594,13 +594,17 @@
             "unit_price": "1,420.00",
             "tax_rate": "18%",
             "amount": "25,560.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 2,
           "page": 1,
-          "confidence": 0.9654,
-          "evidence": "Optical Proximity Sensor M18 9031 8 PCS ₹890.00 18% ₹7,120.00",
+          "confidence": 0.995,
+          "evidence": "Optical Proximity Sensor M18 9031 8 PCS 890.00 18% 7,120.00",
           "cells": {
             "description": "Optical Proximity Sensor M18",
             "hsn_sac_code": "9031",
@@ -609,13 +613,17 @@
             "unit_price": "890.00",
             "tax_rate": "18%",
             "amount": "7,120.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 3,
           "page": 1,
-          "confidence": 0.9654,
-          "evidence": "PLC I/O Expansion Module 8537 10 NOS ₹5,600.00 18% ₹56,000.00",
+          "confidence": 0.995,
+          "evidence": "PLC I/O Expansion Module 8537 10 NOS 5,600.00 18% 56,000.00",
           "cells": {
             "description": "PLC I/O Expansion Module",
             "hsn_sac_code": "8537",
@@ -624,13 +632,17 @@
             "unit_price": "5,600.00",
             "tax_rate": "18%",
             "amount": "56,000.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 4,
           "page": 1,
-          "confidence": 0.9611,
-          "evidence": "VFD Drive 5.5HP Three Phase 8504 9 UNIT ₹9,400.00 18% ₹84,600.00",
+          "confidence": 0.9904,
+          "evidence": "VFD Drive 5.5HP Three Phase 8504 9 UNIT 9,400.00 18% 84,600.00",
           "cells": {
             "description": "VFD Drive 5.5HP Three Phase",
             "hsn_sac_code": "8504",
@@ -639,13 +651,17 @@
             "unit_price": "9,400.00",
             "tax_rate": "18%",
             "amount": "84,600.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 5,
           "page": 1,
-          "confidence": 0.9705,
-          "evidence": "CNC Precision Spindle Bearing 8482 15 SET 1,850.00 18% ₹27,750.00",
+          "confidence": 1.0,
+          "evidence": "CNC Precision Spindle Bearing 8482 15 SET 1,850.00 18% 27,750.00",
           "cells": {
             "description": "CNC Precision Spindle Bearing",
             "hsn_sac_code": "8482",
@@ -654,13 +670,17 @@
             "unit_price": "1,850.00",
             "tax_rate": "18%",
             "amount": "27,750.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 6,
           "page": 2,
-          "confidence": 0.9657,
-          "evidence": "Industrial Servo Motor 2kW 8501 11 PCS ₹4,250.00 18% ₹46,750.00",
+          "confidence": 0.9952,
+          "evidence": "Industrial Servo Motor 2kW 8501 11 PCS 4,250.00 18% 46,750.00",
           "cells": {
             "description": "Industrial Servo Motor 2kW",
             "hsn_sac_code": "8501",
@@ -669,13 +689,17 @@
             "unit_price": "4,250.00",
             "tax_rate": "18%",
             "amount": "46,750.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 7,
           "page": 2,
-          "confidence": 0.9704,
-          "evidence": "Heavy Duty Pallet Wrapping Film 3920 3 ROLL 640.00 18% ₹1,920.00",
+          "confidence": 1.0,
+          "evidence": "Heavy Duty Pallet Wrapping Film 3920 3 ROLL 640.00 18% 1,920.00",
           "cells": {
             "description": "Heavy Duty Pallet Wrapping Film",
             "hsn_sac_code": "3920",
@@ -684,12 +708,16 @@
             "unit_price": "640.00",
             "tax_rate": "18%",
             "amount": "1,920.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 8,
           "page": 2,
-          "confidence": 0.975,
+          "confidence": 1.0,
           "evidence": "Pneumatic Actuator Cylinder 63mm 8412 10 PCS 2,190.00 18% 21,900.00",
           "cells": {
             "description": "Pneumatic Actuator Cylinder 63mm",
@@ -699,13 +727,17 @@
             "unit_price": "2,190.00",
             "tax_rate": "18%",
             "amount": "21,900.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 9,
           "page": 2,
-          "confidence": 0.9661,
-          "evidence": "Thermal Transfer Barcode Labels 4821 15 BOX ₹480.00 18% ₹7,200.00",
+          "confidence": 0.9954,
+          "evidence": "Thermal Transfer Barcode Labels 4821 15 BOX 480.00 18% 7,200.00",
           "cells": {
             "description": "Thermal Transfer Barcode Labels",
             "hsn_sac_code": "4821",
@@ -714,13 +746,17 @@
             "unit_price": "480.00",
             "tax_rate": "18%",
             "amount": "7,200.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 10,
           "page": 2,
-          "confidence": 0.9702,
-          "evidence": "Safety Light Curtain Pair 8536 12 SET 6,200.00 18% ₹74,400.00",
+          "confidence": 1.0,
+          "evidence": "Safety Light Curtain Pair 8536 12 SET 6,200.00 18% 74,400.00",
           "cells": {
             "description": "Safety Light Curtain Pair",
             "hsn_sac_code": "8536",
@@ -729,6 +765,10 @@
             "unit_price": "6,200.00",
             "tax_rate": "18%",
             "amount": "74,400.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],
@@ -1290,7 +1330,7 @@
         "buyer_name": {
           "value": "Mcdaniel-Davila",
           "normalized_value": "Mcdaniel-Davila",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 4,
           "evidence": "Mcdaniel-Davila",
@@ -1313,7 +1353,7 @@
         "buyer_address": {
           "value": "3983 Jones Bypass, Kelseyshire 91199",
           "normalized_value": "3983 Jones Bypass, Kelseyshire 91199",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 4,
           "evidence": "3983 Jones Bypass, Kelseyshire 91199",
@@ -1336,7 +1376,7 @@
         "supplier_name": {
           "value": "Tapia, Blair and Hill",
           "normalized_value": "Tapia, Blair and Hill",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 4,
           "evidence": "Tapia, Blair and Hill",
@@ -1359,7 +1399,7 @@
         "supplier_address": {
           "value": "416 Margaret Trafficway Apt. 697, Jasonview 04114",
           "normalized_value": "416 Margaret Trafficway Apt. 697, Jasonview 04114",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 4,
           "evidence": "416 Margaret Trafficway Apt. 697, Jasonview 04114",
@@ -1382,10 +1422,10 @@
         "bill_to": {
           "value": "3983 Jones Bypass, Kelseyshire 91199",
           "normalized_value": "3983 Jones Bypass, Kelseyshire 91199",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Bill To: 3983 Jones Bypass, Kelseyshire 91199",
+          "evidence": "Bill To:\n3983 Jones Bypass, Kelseyshire 91199",
           "bbox": [
             0.0919,
             0.303,
@@ -1406,10 +1446,10 @@
         "ship_to": {
           "value": "Warehouse 5, Port Dustinborough Industrial Park",
           "normalized_value": "Warehouse 5, Port Dustinborough Industrial Park",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Ship To: Warehouse 5, Port Dustinborough Industrial Park",
+          "evidence": "Ship To:\nWarehouse 5, Port Dustinborough Industrial Park",
           "bbox": [
             0.1796,
             0.326,
@@ -1433,7 +1473,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Delivery Date: 30/01/2026",
+          "evidence": "Delivery Date:\n30/01/2026",
           "bbox": [
             0.2595,
             0.1475,
@@ -1457,7 +1497,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Payment Terms: Net 30 Days",
+          "evidence": "Payment Terms:\nNet 30 Days",
           "bbox": [
             0.2588,
             0.1795,
@@ -1492,7 +1532,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Currency: INR",
+          "evidence": "Currency:\nINR",
           "bbox": [
             0.2603,
             0.1655,
@@ -1516,7 +1556,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Requisition No: REQ-681",
+          "evidence": "Requisition No:\nREQ-681",
           "bbox": [
             0.2617,
             0.197,
@@ -1540,7 +1580,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 5,
-          "evidence": "Subtotal: 1,44,420.00",
+          "evidence": "Subtotal:\n1,44,420.00",
           "bbox": [
             0.8409,
             0.222,
@@ -1564,7 +1604,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 5,
-          "evidence": "Tax Total: 25,995.60",
+          "evidence": "Tax Total:\n25,995.60",
           "bbox": [
             0.853,
             0.24,
@@ -1588,7 +1628,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 5,
-          "evidence": "Total Amount: 1,70,415.60",
+          "evidence": "Total Amount:\n1,70,415.60",
           "bbox": [
             0.828,
             0.2565,
@@ -1638,7 +1678,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Department Code: DEPT-ENG",
+          "evidence": "Department Code:\nDEPT-ENG",
           "bbox": [
             0.2603,
             0.212,
@@ -1660,7 +1700,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Project Code: PRJ-749",
+          "evidence": "Project Code:\nPRJ-749",
           "bbox": [
             0.2603,
             0.2285,
@@ -1682,7 +1722,7 @@
           "confidence": 1.0,
           "status": "ok",
           "page": 4,
-          "evidence": "Buyer Contact: Catherine Dunn",
+          "evidence": "Buyer Contact:\nCatherine Dunn",
           "bbox": [
             0.2617,
             0.2445,
@@ -1704,126 +1744,162 @@
           "row": 1,
           "page": 4,
           "confidence": 0.9906,
-          "evidence": "ITM-109 Optical Proximity Sensor M18 11 PCS ₹890.00 ₹9,790.00",
+          "evidence": "ITM-109\tOptical Proximity Sensor M18\t11\tPCS\t₹890.00\t₹9,790.00",
           "cells": {
             "item_code": "ITM-109",
             "description": "Optical Proximity Sensor M18",
             "quantity": "11",
             "uom": "PCS",
-            "unit_price": "890.00",
-            "amount": "9,790.00"
+            "unit_price": "₹890.00",
+            "amount": "₹9,790.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 2,
           "page": 4,
           "confidence": 0.9911,
-          "evidence": "ITM-103 CNC Precision Spindle Bearing 9 SET ₹1,850.00 ₹16,650.00",
+          "evidence": "ITM-103\tCNC Precision Spindle Bearing\t9\tSET\t₹1,850.00\t₹16,650.00",
           "cells": {
             "item_code": "ITM-103",
             "description": "CNC Precision Spindle Bearing",
             "quantity": "9",
             "uom": "SET",
-            "unit_price": "1,850.00",
-            "amount": "16,650.00"
+            "unit_price": "₹1,850.00",
+            "amount": "₹16,650.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 3,
           "page": 4,
           "confidence": 0.9911,
-          "evidence": "ITM-107 Thermal Transfer Barcode Labels 11 BOX ₹480.00 ₹5,280.00",
+          "evidence": "ITM-107\tThermal Transfer Barcode Labels\t11\tBOX\t₹480.00\t₹5,280.00",
           "cells": {
             "item_code": "ITM-107",
             "description": "Thermal Transfer Barcode Labels",
             "quantity": "11",
             "uom": "BOX",
-            "unit_price": "480.00",
-            "amount": "5,280.00"
+            "unit_price": "₹480.00",
+            "amount": "₹5,280.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 4,
           "page": 4,
           "confidence": 0.9916,
-          "evidence": "ITM-108 Pneumatic Actuator Cylinder 63mm 11 PCS ₹2,190.00 ₹24,090.00",
+          "evidence": "ITM-108\tPneumatic Actuator Cylinder 63mm\t11\tPCS\t₹2,190.00\t₹24,090.00",
           "cells": {
             "item_code": "ITM-108",
             "description": "Pneumatic Actuator Cylinder 63mm",
             "quantity": "11",
             "uom": "PCS",
-            "unit_price": "2,190.00",
-            "amount": "24,090.00"
+            "unit_price": "₹2,190.00",
+            "amount": "₹24,090.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 5,
           "page": 4,
           "confidence": 0.9908,
-          "evidence": "ITM-111 VFD Drive 5.5HP Three Phase 3 UNIT ₹9,400.00 ₹28,200.00",
+          "evidence": "ITM-111\tVFD Drive 5.5HP Three Phase\t3\tUNIT\t₹9,400.00\t₹28,200.00",
           "cells": {
             "item_code": "ITM-111",
             "description": "VFD Drive 5.5HP Three Phase",
             "quantity": "3",
             "uom": "UNIT",
-            "unit_price": "9,400.00",
-            "amount": "28,200.00"
+            "unit_price": "₹9,400.00",
+            "amount": "₹28,200.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 6,
-          "page": 4,
-          "confidence": 0.8347,
-          "evidence": "ITM-101 Industrial Servo Motor 2kW 6 PCS ₹4,250.00 ₹25,500.00",
+          "page": 5,
+          "confidence": 0.9906,
+          "evidence": "ITM-101\tIndustrial Servo Motor 2kW\t6\tPCS\t₹4,250.00\t₹25,500.00",
           "cells": {
             "item_code": "ITM-101",
             "description": "Industrial Servo Motor 2kW",
             "quantity": "6",
             "uom": "PCS",
-            "unit_price": "4,250.00",
-            "amount": "25,500.00"
+            "unit_price": "₹4,250.00",
+            "amount": "₹25,500.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 7,
-          "page": 4,
-          "confidence": 0.8154,
-          "evidence": "ITM-104 Hydraulic Control Valve HV-40 7 PCS ₹2,750.00 ₹19,250.00",
+          "page": 5,
+          "confidence": 0.9911,
+          "evidence": "ITM-104\tHydraulic Control Valve HV-40\t7\tPCS\t₹2,750.00\t₹19,250.00",
           "cells": {
             "item_code": "ITM-104",
             "description": "Hydraulic Control Valve HV-40",
             "quantity": "7",
             "uom": "PCS",
-            "unit_price": "2,750.00",
-            "amount": "19,250.00"
+            "unit_price": "₹2,750.00",
+            "amount": "₹19,250.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 8,
-          "page": 4,
-          "confidence": 0.8037,
-          "evidence": "ITM-102 Stainless Steel Flange 50mm 9 NOS ₹320.00 ₹2,880.00",
+          "page": 5,
+          "confidence": 0.9902,
+          "evidence": "ITM-102\tStainless Steel Flange 50mm\t9\tNOS\t₹320.00\t₹2,880.00",
           "cells": {
             "item_code": "ITM-102",
             "description": "Stainless Steel Flange 50mm",
             "quantity": "9",
             "uom": "NOS",
-            "unit_price": "320.00",
-            "amount": "2,880.00"
+            "unit_price": "₹320.00",
+            "amount": "₹2,880.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         },
         {
           "row": 9,
-          "page": 4,
-          "confidence": 0.7991,
-          "evidence": "ITM-105 Shielded Power Cable 4-Core (50m) 9 ROLL ₹1,420.00 ₹12,780.00",
+          "page": 5,
+          "confidence": 0.9916,
+          "evidence": "ITM-105\tShielded Power Cable 4-Core (50m)\t9\tROLL\t₹1,420.00\t₹12,780.00",
           "cells": {
             "item_code": "ITM-105",
             "description": "Shielded Power Cable 4-Core (50m)",
             "quantity": "9",
             "uom": "ROLL",
-            "unit_price": "1,420.00",
-            "amount": "12,780.00"
+            "unit_price": "₹1,420.00",
+            "amount": "₹12,780.00"
+          },
+          "checks": {
+            "evidence_contiguous": true,
+            "row_cell_misaligned": false
           }
         }
       ],
@@ -1857,11 +1933,7 @@
       "warnings": [
         "Page 4 was rotated 180 degrees clockwise to upright",
         "Page 4 was deskewed by -3.50 degrees",
-        "Page 5 was deskewed by -5.96 degrees",
-        "Field 'subtotal': page_corrected from 4 to 5.",
-        "Field 'tax_total': page_corrected from 4 to 5.",
-        "Field 'total_amount': page_corrected from 4 to 5.",
-        "Field 'approved_by': page_corrected from 4 to 5."
+        "Page 5 was deskewed by -5.96 degrees"
       ]
     }
   ],

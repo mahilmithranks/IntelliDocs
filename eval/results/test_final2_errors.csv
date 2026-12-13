@@ -1,0 +1,8 @@
+file,doc_type,field,expected,predicted,confidence,status,evidence
+boe_noisy_01.pdf,bill_of_exchange,issue_date,2026-05-03,05/03/2026,0.92,ok,Bill Date: 05/03/2026
+boe_noisy_01.pdf,bill_of_exchange,maturity_date,2026-08-01,08/01/2026,0.92,ok,Settlement Date: 08/01/2026
+grn_clean_01.pdf,grn,grn_date,2026-10-08,08/10/2026,0.92,ok,Receipt Date: 08/10/2026
+inv_clean_02.pdf,invoice,vendor_address,"59661 Brown Parkways Apt. 811, East Joelchester 78965","59661 Brown Parkways Apt. 811, East Villabury 35090 Joelchester 78965",0.96,ok,"59661 Brown Parkways Apt. 811, East
+Villabury 35090 Joelchester 78965"
+inv_clean_02.pdf,invoice,buyer_address,"598 Jennifer Canyon Apt. 424, Villabury 35090","598 Jennifer Canyon Apt. 424,",1.0,ok,"598 Jennifer Canyon Apt. 424,"
+mixed_clean_01.pdf,invoice,invoice_date,2026-03-12,03/12/2026,0.92,ok,Bill Date: 03/12/2026
