@@ -54,9 +54,12 @@ def health() -> Dict[str, Any]:
     current = get_settings()
     kb = get_kb()
     kb.ensure_loaded()
-    active_model = (
-        current.gemini_model if current.llm_provider == "gemini" else current.llm_provider
-    )
+    if current.llm_provider == "gemini":
+        active_model = current.gemini_model
+    elif current.llm_provider == "groq":
+        active_model = current.groq_model
+    else:
+        active_model = current.llm_provider
     logger.debug("Health check requested")
     return {
         "status": "ok",

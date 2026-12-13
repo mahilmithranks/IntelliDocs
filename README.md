@@ -67,7 +67,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component details, design t
 - **OS:** Windows 10/11 (PowerShell)
 - **Python:** 3.10 (tested on Python 3.10.11)
 - **System dependencies:** None — PDF rendering, OpenCV preprocessing, RapidOCR, and ChromaDB embeddings are all `pip`-installed (no Tesseract or Poppler required).
-- **API key:** Google AI Studio `GEMINI_API_KEY` in `.env` (or `MOCK_LLM=true` for offline mode).
+- **API key:** Google AI Studio `GEMINI_API_KEY` in `.env` (or `MOCK_LLM=true` for offline mode). Optional fallback: set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL` (`qwen/qwen3.8-27b` for multimodal vision + strict JSON or `openai/gpt-oss-120b` for text-only + OCR fallback with a warning on scanned pages; **implemented and smoke-tested, not evaluated; accuracy is not claimed**).
 - **First online run:** ChromaDB downloads its default MiniLM ONNX embedding model (~80 MB) once and persists collections under `.chroma/`.
 
 ## Running the Service & API Examples
@@ -194,9 +194,11 @@ A single-page React + Vite inspection UI lives in [`frontend/`](frontend/).
   python -m pytest -v                 # full suite
   ```
 
-### Offline `MOCK_LLM` Mode
+### Offline `MOCK_LLM` Mode & Optional Groq Fallback
 
 Setting `MOCK_LLM=true` switches `app/llm.py` from `GeminiClient` to `MockClient`, which classifies pages using `schemas/*.json` keywords and extracts schema fields via generic regex matching without network calls or an API key. `MockClient` disables disk caching so mock outputs never contaminate `.cache/llm`.
+
+Setting `LLM_PROVIDER=groq` selects `GroqClient` behind the same `LLMClient` interface (using `httpx` against Groq's OpenAI-compatible Chat Completions endpoint with strict JSON Schema output, shared SHA-256 disk caching isolated by provider + model, `MAX_RETRY_BACKOFF_S`-capped backoff, 2 JSON repair retries, API-key redaction, and automatic fallback to text + OCR only with a warning when scanned pages hit a non-vision model such as `openai/gpt-oss-120b`). Note: Groq fallback is **implemented and smoke-tested, not evaluated; accuracy is not claimed**.
 
 ## Project Structure
 
@@ -223,7 +225,7 @@ IntelliDocs/
 │   ├── EVALUATION_REPORT.md
 │   ├── FINAL_CHECKLIST.md # Honest Section 15 audit
 │   ├── VIVA_NOTES.md      # Pitch, walkthrough, glossary & interview Q&A
-│   └── phase_reports/     # Phase-by-phase build reports (phase_0.md .. phase_12.md)
+│   └── phase_reports/     # Phase-by-phase build reports (phase_0.md .. phase_13.md)
 ├── tests/                 # Offline pytest suite (MOCK_LLM=true)
 ├── .env.example
 ├── requirements.txt

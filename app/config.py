@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-2.5-flash"
     llm_provider: str = "gemini"
     groq_api_key: Optional[str] = None
+    groq_model: str = "qwen/qwen3.8-27b"
     mock_llm: bool = False
 
     # Caching and storage

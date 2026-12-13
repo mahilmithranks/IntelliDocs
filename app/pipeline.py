@@ -47,6 +47,9 @@ def run_pipeline(
     resolved_kb = kb or get_kb()
     resolved_kb.ensure_loaded()
     resolved_llm = llm_client or get_llm_client(cfg)
+    if hasattr(resolved_llm, "used_ocr_fallback"):
+        resolved_llm.used_ocr_fallback = False
+        resolved_llm.vision_fallback_reason = None
 
     ingest_sub_timings: Dict[str, int] = {}
     with Timer("ingest_and_preprocess", request_id=req_id, logger=logger) as t_ingest:
@@ -114,7 +117,23 @@ def run_pipeline(
         deadline, request_id=req_id, stage="guardrails", timeout_s=timeout_s, t_start=t_total_start
     )
 
+    has_image_pages = any(p.mode.value == "image" for p in pages)
+    ocr_fallback_msg: Optional[str] = None
+    if has_image_pages and (
+        not getattr(resolved_llm, "supports_vision", True)
+        or getattr(resolved_llm, "used_ocr_fallback", False)
+    ):
+        ocr_fallback_msg = getattr(resolved_llm, "vision_fallback_reason", None) or (
+            f"Provider '{resolved_llm.provider_name}' model '{resolved_llm.model_name}' "
+            "does not support vision; scanned pages processed with text and OCR only."
+        )
+        top_warnings.append(ocr_fallback_msg)
+
     for vdoc in validated_docs:
+        if ocr_fallback_msg and any(
+            p.page_no in vdoc.pages and p.mode.value == "image" for p in pages
+        ):
+            vdoc.warnings.append(ocr_fallback_msg)
         for w in vdoc.warnings:
             if "line_items_rows_without_cells:" in w:
                 top_warnings.append(f"Document {vdoc.document_index}: {w}")
