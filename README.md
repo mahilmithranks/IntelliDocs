@@ -91,6 +91,23 @@ curl.exe --noproxy "*" -X POST "http://localhost:8000/extract" -F "file=@eval/da
 curl.exe --noproxy "*" --max-time 300 -X POST "http://localhost:8000/extract" -F "file=@eval/dataset/pdfs/mixed_noisy_01.pdf"
 ```
 
+## Web UI
+
+A single-page React + Vite inspection UI lives in [`frontend/`](frontend/).
+
+1. **Start the FastAPI backend first** (Terminal 1, from repo root):
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   python -m uvicorn app.main:app --reload
+   ```
+2. **Install dependencies and start the Vite dev server** (Terminal 2):
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+3. Open `http://localhost:5173/`. Vite proxies `/extract` (with a 6-minute timeout) and `/health` to `http://127.0.0.1:8000`, so drag-and-drop PDF upload, elapsed-time status, colour-coded confidence tables, evidence snippets, validation checks, and JSON download/inspection work without CORS configuration.
+
 ### Sample Response (shortened from `demo/outputs/inv_clean_01.json`)
 
 ```json
@@ -200,12 +217,13 @@ IntelliDocs/
 ├── demo/
 │   ├── DEMO.md            # Reproduction guide and 12-PDF summary table
 │   └── outputs/           # 12 ExtractionResponse JSON outputs
+├── frontend/              # Optional React + Vite single-page extraction inspector
 ├── docs/
 │   ├── ARCHITECTURE.md    # <=2-page architecture & design decisions note
 │   ├── EVALUATION_REPORT.md
 │   ├── FINAL_CHECKLIST.md # Honest Section 15 audit
 │   ├── VIVA_NOTES.md      # Pitch, walkthrough, glossary & interview Q&A
-│   └── phase_reports/     # Phase-by-phase build reports (phase_0.md .. phase_11.md)
+│   └── phase_reports/     # Phase-by-phase build reports (phase_0.md .. phase_12.md)
 ├── tests/                 # Offline pytest suite (MOCK_LLM=true)
 ├── .env.example
 ├── requirements.txt
