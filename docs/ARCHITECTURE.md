@@ -33,6 +33,7 @@ flowchart TD
 | Classification & Split | `app/classify.py` | Single multimodal call (`CLASSIFY_DPI=100`) combined with weighted schema keywords and Chroma profile similarity; `< 0.40` -> `unknown`. Splits whenever type changes or `starts_new_document=true`. |
 | LLM Extraction | `app/llm.py`, `app/extract.py`, `app/prompts.py` | `GeminiClient` (`google-genai`, `temperature=0`, `tenacity` backoff on 429/5xx, `diskcache` SHA-256 cache, 2 JSON repair retries, 1 empty-cell retry) + `MockClient`; chunks by `MAX_PAGES_PER_LLM_CALL=6`. |
 | Guardrails & Confidence | `app/guardrails.py`, `app/confidence.py`, `app/utils.py` | Fuzzy evidence/value grounding, label consistency, date/amount/currency/regex normalization, cross-field arithmetic, prompt-injection stripping, `bbox` lookup, confidence & `needs_review`. |
+| Web UI *(Phase 12)* | `frontend/` (React + Vite) | Single-page drag-and-drop PDF upload, Vite dev proxy (`/extract`, `/health` -> `127.0.0.1:8000`), elapsed timer, 6-minute timeout, error display (`request_id`), colour-coded field/discovered/line-item tables, evidence column, validation summary, and JSON export. |
 
 ## 3. Key Design Decisions & Trade-offs
 
@@ -64,5 +65,5 @@ where $g = 0.5\,\text{evidence\_score} + 0.5\,\text{value\_score}$ (or $0.8\,\te
 3. **Chroma ID includes section (`{doc_type}:{section}:{name}`):** Prevents ID collision on `grn.json`, which defines `remarks` in both `header` and `line_item`.
 4. **`MockClient` bypasses disk cache & FastAPI `lifespan`:** Prevents mock runs from polluting `.cache/llm`; replaced deprecated `@app.on_event("startup")` with `lifespan`.
 5. **Phase 8 hardening additions:** Added column-aware PyMuPDF ordering (`app/ingest.py`), empty-cell line-item repair retry (`app/extract.py`), deterministic label-consistency & duplicate-citation checks (`app/guardrails.py`, `app/confidence.py`), and `ambiguous_date` preservation over forced `DD/MM` guessing.
-6. **Deferred P2 items:** Optional React UI (Phase 12) and Groq fallback (Phase 13) remain unbuilt pending owner request.
+6. **Phase 12 React UI evidence view vs `bbox` overlay:** Implemented the Phase 12 single-page React + Vite UI (`frontend/`) using the Vite dev proxy rather than backend CORS middleware; intentionally displays quoted `evidence` strings instead of drawing `bbox` rectangles over the uploaded PDF because `bbox` coordinates refer to deskewed/rotated internal pages rather than the raw input file. Phase 13 (Groq fallback) remains unbuilt.
 
