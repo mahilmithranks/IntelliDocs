@@ -251,3 +251,6 @@ IntelliDocs/
 - **CPU scan latency & timeout limit:** Scanned pages take roughly **10 to 25 seconds per page** on CPU (`test_final2` averaged `22.5 s/page`, median `16 s/doc`), so **scans longer than about 12 pages may return HTTP `504` with the default `300` s timeout; raise `REQUEST_TIMEOUT_S` for long scans**. Digital pages default to `USE_VISION_FOR_TEXT_PAGES=false` and limit `COLUMN_ORDERING` strictly to header/party blocks.
 - **Uncached LLM variance & rate limits:** Determinism checks reflect the warm `.cache/llm` disk cache; live uncached Gemini calls can still vary across runs or hit `429`/`503` spikes (guarded by `MAX_RETRY_BACKOFF_S=60`, `WARMUP_ON_STARTUP=true`, and `REQUEST_TIMEOUT_S=300`).
 
+
+Done by Mahil Mithran K S
+
